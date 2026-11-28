@@ -1546,5 +1546,15 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "Hampton Roads restaurants fill quiet weeknight tables with creators matched by city inside the 757, one clear deliverable, and staff briefed before the visit."
+ },
+ "how-to-find-micro-influencers-in-miami.html": {
+  "audience": "businesses",
+  "dek": "Miami follows neighborhoods, in English and Spanish: find micro creators by neighborhood and category, ranked by local audience share over follower count.",
+  "topic": "working-with-creators"
+ },
+ "second-income-as-a-part-time-creator.html": {
+  "audience": "creators",
+  "dek": "Evenings and weekends are enough: a complete profile, a listed rate, comped visits for proof, and paid bookings that turn into a steady second income.",
+  "topic": "finding-work"
  }
 }
