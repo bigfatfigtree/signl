@@ -1566,5 +1566,15 @@
   "audience": "businesses",
   "dek": "New York is a stack of neighborhoods, not one market: micro creators borough by borough, ranked by local audience share over follower count.",
   "topic": "local-marketing"
+ },
+ "miami-gyms-and-fitness-studios-working-with-local-creators.html": {
+  "audience": "businesses",
+  "dek": "Miami gyms fill early and off-peak classes with creators who already train nearby, one clear deliverable per visit, and trial bookings as the scoreboard.",
+  "topic": "working-with-creators"
+ },
+ "what-creators-get-wrong-about-group-visits-and-plus-ones.html": {
+  "audience": "creators",
+  "dek": "Bring only who the booking names, order only what the comp covers, and brief your guest before you arrive: a comped visit is a job first and a treat second.",
+  "topic": "comped-visits"
  }
 }
