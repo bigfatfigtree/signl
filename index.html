@@ -123,7 +123,7 @@
      for the rest of the loop. The claim card sits below the hero,
      exactly as it was inside the metro hero. -->
 <section class="video-hero" aria-labelledby="hero-title">
-  <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-montage-poster.jpg?v=20261130a" data-src-desktop="assets/video/hero-montage-desktop.mp4?v=20261130a" data-src-mobile="assets/video/hero-montage-mobile.mp4?v=20261130a"></video>
+  <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-montage-poster.jpg?v=20261130a" data-src-desktop="assets/video/hero-montage-desktop.mp4?v=20261130a" data-src-mobile="assets/video/hero-montage-mobile.mp4?v=20261130b"></video>
   <div class="scrim" aria-hidden="true"></div>
   <div class="hero-text" id="heroText">
     <h1 id="hero-title">Local influencer marketing, <span class="grad-text">ranked by local reach.</span></h1>
@@ -1105,15 +1105,14 @@
 <script src="assets/get-app.js?v=1" defer></script>
 <script src="hero-metro.js?v=5"></script>
 <script>
-/* Video hero (2026-11-20): one full-quality encode serves every
-   screen (Jeff's order: full resolution, no lighter phone cut;
-   the ?v= tag forces a fresh fetch of the new encode), then
-   latch the headline on when the film reaches the cash
-   register (the fade starts at 4.61s) and keep it on for good,
+/* Video hero: desktop and phone each get their own encode of
+   the rotating creator montage (the ?v= tag forces a fresh
+   fetch of a new encode). The headline latches on immediately
+   (Jeff, 2026-11-30: no reason to wait) and stays on for good,
    including across loop restarts. */
 (function(){
   "use strict";
-  var TEXT_AT = 4.61;
+  var TEXT_AT = 0;
   var v = document.getElementById('heroVid');
   var t = document.getElementById('heroText');
   if(!v || !t) return;
