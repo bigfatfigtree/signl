@@ -1576,5 +1576,15 @@
   "audience": "creators",
   "dek": "Bring only who the booking names, order only what the comp covers, and brief your guest before you arrive: a comped visit is a job first and a treat second.",
   "topic": "comped-visits"
+ },
+ "what-to-post-between-brand-deals-staying-bookable.html": {
+  "audience": "creators",
+  "dek": "Your own local posts between bookings are the portfolio businesses actually judge: what to post, how often, and the line between your feed and free ads.",
+  "topic": "finding-work"
+ },
+ "how-much-do-local-influencers-charge-in-new-york-city.html": {
+  "audience": "businesses",
+  "dek": "A comped visit costs the experience itself, a paid booking runs at the creator's own rate from a $50 floor, and in New York the neighborhood share of the audience is what moves the price.",
+  "topic": "rates-and-pay"
  }
 }
