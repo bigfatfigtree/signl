@@ -1586,5 +1586,15 @@
   "audience": "businesses",
   "dek": "A comped visit costs the experience itself, a paid booking runs at the creator's own rate from a $50 floor, and in New York the neighborhood share of the audience is what moves the price.",
   "topic": "rates-and-pay"
+ },
+ "repeat-bookings-work-becoming-a-regular-creator.html": {
+  "audience": "creators",
+  "dek": "The second booking is earned by the first delivery: on time, as agreed, one useful follow-up, and a rhythm a business can plan around.",
+  "topic": "finding-work"
+ },
+ "how-to-find-micro-influencers-in-los-angeles.html": {
+  "audience": "businesses",
+  "dek": "LA micro creators by neighborhood pocket, from the Eastside to the Valley: local audience share ranked over follower count in a city nobody crosses for dinner.",
+  "topic": "working-with-creators"
  }
 }
