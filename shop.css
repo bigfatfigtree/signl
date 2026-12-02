@@ -806,3 +806,10 @@
 @media (min-width:681px) and (max-width:980px){
   .shopx .plans{grid-template-columns:1fr;max-width:620px;margin-left:auto;margin-right:auto;}
 }
+
+/* Sample tag (Build -266, 2026-12-01): every invented creator,
+   receipt, or results card on the marketing site carries this
+   label INSIDE the card, per Jeff's ruling — no real creators
+   and no real totals on the website, and nothing invented may
+   read as real. */
+.sample-tag{display:inline-block;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#10151b;background:#e8f6f0;border:1px solid #03c9ab;border-radius:999px;padding:3px 9px;margin:0 0 8px}
