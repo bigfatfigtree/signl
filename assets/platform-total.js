@@ -56,7 +56,7 @@
     fetch('https://app.magpielocal.com/api/public/totals', ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) { if (timer) clearTimeout(timer); if (!r.ok) throw new Error('bad'); return r.json(); })
       .then(function (data) {
-        var n = data && parseInt(data.localFollowers, 10);
+        var n = data && parseInt(data.totalFollowers, 10);
         if (n && isFinite(n) && n > 0) {
           target = n;
           if (finished) countEl.textContent = fmt(target);
