@@ -1596,5 +1596,15 @@
   "audience": "businesses",
   "dek": "LA micro creators by neighborhood pocket, from the Eastside to the Valley: local audience share ranked over follower count in a city nobody crosses for dinner.",
   "topic": "working-with-creators"
+ },
+ "what-creator-contracts-actually-say-plain-english.html": {
+  "audience": "creators",
+  "dek": "Deliverables, payment, usage, exclusivity, and cancellation, translated into plain language, with the clauses to question before signing.",
+  "topic": "rates-and-pay"
+ },
+ "how-to-find-micro-influencers-in-atlanta.html": {
+  "audience": "businesses",
+  "dek": "Atlanta creators by neighborhood, from the BeltLine to Buford Highway and beyond the Perimeter: local audience share ranked over follower count.",
+  "topic": "working-with-creators"
  }
 }
