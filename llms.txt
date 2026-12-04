@@ -1511,6 +1511,8 @@ Eight US markets are defined by the full city lists below. These lists are Magpi
 - Montreal
 - Vancouver
 - Calgary
+- Edmonton
+- Winnipeg
 
 - Toronto: Magpie's Canada founding market, covering the whole Greater Toronto Area: the city of Toronto plus Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Oakville, Burlington, Milton, Ajax, Pickering, Whitby, Oshawa, Newmarket, Aurora, Caledon and Georgetown. The founding roster forms neighborhood by neighborhood: Queen West, Ossington, Kensington Market, Yorkville, Liberty Village, Leslieville, Greektown on the Danforth and the Junction. Local businesses book local creators ranked by local audience share. Creators join free, start at 500 total followers across their platforms, and take comped visits (1 post + 1 story, with the goal of posting within 48 hours) or paid bookings at their own listed rate, keeping 97%. Market pages: https://magpielocal.com/toronto.html and https://magpielocal.com/markets/toronto.html
 
