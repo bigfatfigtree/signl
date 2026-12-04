@@ -1606,5 +1606,15 @@
   "audience": "businesses",
   "dek": "Atlanta creators by neighborhood, from the BeltLine to Buford Highway and beyond the Perimeter: local audience share ranked over follower count.",
   "topic": "working-with-creators"
+ },
+ "los-angeles-salons-and-spas-working-with-local-creators.html": {
+  "audience": "businesses",
+  "dek": "Quiet weekday chairs and off peak treatment rooms are the inventory: Los Angeles salons and spas fill them with creators picked by neighborhood local reach.",
+  "topic": "local-marketing"
+ },
+ "what-a-local-business-should-budget-for-creator-marketing.html": {
+  "audience": "businesses",
+  "dek": "Creator spend in three buckets: the comped experiences, paid bookings at the creator's own rate, and a published plan from $199 a month, judged at renewal by bookings, not likes.",
+  "topic": "local-marketing"
  }
 }
