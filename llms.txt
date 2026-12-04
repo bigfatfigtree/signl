@@ -1496,6 +1496,7 @@ Eight US markets are defined by the full city lists below. These lists are Magpi
 ### France
 
 - Paris
+- Côte d'Azur
 
 ### Spain
 
