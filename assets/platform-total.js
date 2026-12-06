@@ -45,25 +45,43 @@
     countEl.textContent = fmt(target);
   }
 
-  /* Live target: the app's platform totals. A failure (or a nonsense
-     answer) leaves the printed fallback standing. If the fetch lands
+  /* Live target: the app's platform totals. If the fetch lands
      after the animation already finished, the printed number updates
-     to the live one; the dots stay lit. */
+     to the live one; the dots stay lit.
+     2026-12-06 fix: the fetch RETRIES with backoff instead of
+     firing once. The old single attempt (15s abort, no retry) left
+     the printed fallback standing forever whenever the totals
+     request was slow or dropped — the desktop homepage showed the
+     stale Dec-3 fallback (31,289,780) while the live total was
+     39.5M+, reproduced by the daily health check and by delaying
+     the totals response past the abort in a local render. A
+     failure (or a nonsense answer) now schedules another attempt;
+     only when every attempt is spent does the fallback stand. */
   var finished = false;
-  try {
+  var gotLive = false;
+  function fetchTotals(attempt) {
+    if (gotLive) return;
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-    fetch('https://app.magpielocal.com/api/public/totals', ctrl ? { signal: ctrl.signal } : {})
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+    var opts = { cache: 'no-store' };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch('https://app.magpielocal.com/api/public/totals', opts)
       .then(function (r) { if (timer) clearTimeout(timer); if (!r.ok) throw new Error('bad'); return r.json(); })
       .then(function (data) {
         var n = data && parseInt(data.totalFollowers, 10);
         if (n && isFinite(n) && n > 0) {
+          gotLive = true;
           target = n;
           if (finished) countEl.textContent = fmt(target);
-        }
+        } else { throw new Error('bad'); }
       })
-      .catch(function () { if (timer) clearTimeout(timer); });
-  } catch (e) { /* fallback stands */ }
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        var delays = [2500, 6000, 12000, 25000];
+        if (attempt < delays.length) setTimeout(function () { fetchTotals(attempt + 1); }, delays[attempt]);
+      });
+  }
+  try { fetchTotals(0); } catch (e) { /* fallback stands */ }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) { finished = true; setFinal(); return; }
