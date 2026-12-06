@@ -66,8 +66,9 @@
     var opts = { cache: 'no-store' };
     if (ctrl) opts.signal = ctrl.signal;
     fetch('https://app.magpielocal.com/api/public/totals', opts)
-      .then(function (r) { if (timer) clearTimeout(timer); if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
       .then(function (data) {
+        if (timer) clearTimeout(timer);
         var n = data && parseInt(data.totalFollowers, 10);
         if (n && isFinite(n) && n > 0) {
           gotLive = true;
