@@ -70,6 +70,9 @@
 .lk-feed{display:grid;grid-template-columns:1fr;gap:24px}
 @media(min-width:860px){.lk-feed{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}}
 .lk-feed .lk-photo{height:230px}
+/* MCP section (prepared 2026-12-02; shipped with the Nashville launch, Build -278):
+   three-card grid on wide screens; reuses the usp- section system from usp.css. */
+@media(min-width:1000px){.mcp-grid{grid-template-columns:1fr 1fr 1fr}}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
@@ -698,7 +701,7 @@
       <div class="sec-head center">
         <div class="eyebrow">Founding plans</div>
         <h2>Three plans. Founding rates, locked.</h2>
-        <p>Every plan includes the full creator shelf in your city, comped and paid bookings, and counted visits. <strong>Founding businesses keep their rate while the plan stays active.</strong></p>
+        <p>Every plan includes the full creator shelf in your city, comped and paid bookings, counted visits, and the Magpie AI plug-in: run Magpie from Claude, ChatGPT, or your own AI tools. <strong>Founding businesses keep their rate while the plan stays active.</strong></p>
       </div>
 
       <div class="plans">
@@ -711,6 +714,7 @@
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Up to 5 creator visits</b> a month — about $40 a visit</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Comped visits or paid bookings at each creator's listed rate</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Every visit counted in the app</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>AI plug-in included: run Magpie from Claude, ChatGPT, or your own AI tools</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Unused visits roll one month, then expire</span></li>
           </ul>
           <a class="btn ghost" href="#apply">Apply with Self-Service</a>
@@ -726,6 +730,7 @@
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Up to 10 creator visits</b> a month — about $35 a visit</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Everything in Self-Service</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Built for paid work and reusing creators' posts in your ads</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>AI plug-in included: run Magpie from Claude, ChatGPT, or your own AI tools</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Unused visits roll one month, then expire</span></li>
           </ul>
           <a class="btn grad" href="#apply">Apply with Growth</a>
@@ -740,6 +745,7 @@
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Up to 20 creator visits</b> a month</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Everything in Growth</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Selection, scheduling, and follow-up handled for you</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>AI plug-in included: run Magpie from Claude, ChatGPT, or your own AI tools</span></li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Unused visits roll one month, then expire</span></li>
           </ul>
           <a class="btn ghost" href="#apply">Apply with Managed</a>
@@ -754,6 +760,30 @@
 </div>
 
 <div class="wrap">
+  <!-- ================= MCP / AI PLUG-IN (prepared 2026-12-02; shipped with the Nashville launch, Build -278) ================= -->
+  <section class="usp-sec" id="mcp" style="padding-top:56px">
+    <div class="usp-eyebrow">The Magpie MCP</div>
+    <h2>Your sellers never log into Magpie.</h2>
+    <p class="usp-lede">They run it from the AI they already use. Magpie connects to AI tools like Claude and ChatGPT through a standard plug called an MCP, which lets your AI do real work inside Magpie. No new dashboard to learn, no extra login to manage. Your sellers just ask, in plain words.</p>
+    <div class="usp-grid mcp-grid">
+      <div class="usp-card">
+        <h3><span class="usp-num">1.</span> Ask how strong a market is.</h3>
+        <p>&ldquo;How strong is my market on Magpie?&rdquo; Your AI answers with the market picture: the local reach ready to book, how much of that audience actually lives in the market, and which categories are covered. The picture a seller needs before a pitch, in seconds.</p>
+      </div>
+      <div class="usp-card">
+        <h3><span class="usp-num">2.</span> Ask to build the campaign.</h3>
+        <p>Describe the advertiser and the visit in plain words. The campaign is built inside Magpie as a draft, ready for the business to approve. Nothing goes live until a person approves it in Magpie.</p>
+      </div>
+      <div class="usp-card">
+        <h3><span class="usp-num">3.</span> Ask what it brought in.</h3>
+        <p>&ldquo;What did that campaign bring in?&rdquo; Back comes the counted receipt: the visits, the posts, and what customers spent. The same proof you would see in Magpie, just by asking.</p>
+      </div>
+    </div>
+    <div class="usp-free">
+      <p><strong>Included with Magpie, on every plan and every partnership.</strong> The plug-in works with Claude, ChatGPT, Copilot, Grok, or your own AI tools. And it is protected by design: it answers with market totals only, so the creator-by-creator data and creator contact details never leave Magpie.</p>
+    </div>
+  </section>
+
   <!-- ================= HOW IT RUNS ================= -->
   <section class="sec">
     <div class="sec-head">
