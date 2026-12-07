@@ -1646,5 +1646,10 @@
   "audience": "businesses",
   "dek": "Two honest lanes in the capital: a comped visit at the cost of the experience, or a paid booking at the creator's own listed rate from a $50 floor.",
   "topic": "rates-and-pay"
+ },
+ "when-a-500-dollar-post-outsells-a-50000-dollar-ad.html": {
+  "audience": "businesses",
+  "dek": "Two million impressions, 40 neighbors who cared. One local post, 2,160 neighbors who could walk in. The illustrative math a storefront should run before its next ad buy.",
+  "topic": "local-marketing"
  }
 }
