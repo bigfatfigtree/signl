@@ -1636,5 +1636,15 @@
   "audience": "businesses",
   "dek": "Toronto creators by neighborhood, from Kensington to Scarborough and the GTA edges: local audience share ranked over follower count.",
   "topic": "working-with-creators"
+ },
+ "what-good-disclosure-looks-like.html": {
+  "audience": "both",
+  "dek": "Paid, gifted, or sponsored: what each word means, when #ad is enough, and where the label has to sit on posts, reels, and stories.",
+  "topic": "comped-visits"
+ },
+ "how-much-do-local-influencers-charge-in-washington-dc.html": {
+  "audience": "businesses",
+  "dek": "Two honest lanes in the capital: a comped visit at the cost of the experience, or a paid booking at the creator's own listed rate from a $50 floor.",
+  "topic": "rates-and-pay"
  }
 }
