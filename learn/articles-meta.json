@@ -1651,5 +1651,15 @@
   "audience": "businesses",
   "dek": "Two million impressions, 40 neighbors who cared. One local post, 2,160 neighbors who could walk in. The illustrative math a storefront should run before its next ad buy.",
   "topic": "local-marketing"
+ },
+ "what-ugc-creators-charge.html": {
+  "audience": "businesses",
+  "dek": "Content only vs. content plus posting, the 90 day license, and the three things that move a quote, split in plain numbers.",
+  "topic": "rates-and-pay"
+ },
+ "toronto-gyms-and-studios-working-with-local-creators.html": {
+  "audience": "businesses",
+  "dek": "Off-peak classes are the inventory: Toronto gyms and studios fill them with creators who already train nearby, one deliverable per visit, trials as the scoreboard.",
+  "topic": "local-marketing"
  }
 }
