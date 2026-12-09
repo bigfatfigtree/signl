@@ -1661,5 +1661,15 @@
   "audience": "businesses",
   "dek": "Off-peak classes are the inventory: Toronto gyms and studios fill them with creators who already train nearby, one deliverable per visit, trials as the scoreboard.",
   "topic": "local-marketing"
+ },
+ "how-fitness-creators-get-booked-by-studios.html": {
+  "audience": "creators",
+  "dek": "Studios book creators they can picture in class: real training posts as proof, local reach as the headline number, and comped classes or paid bookings at your own rate.",
+  "topic": "finding-work"
+ },
+ "how-to-find-micro-influencers-in-austin.html": {
+  "audience": "businesses",
+  "dek": "Austin micro creators by neighborhood and niche, from East Austin food trucks to the Domain corridor: local audience share ranked over follower count.",
+  "topic": "working-with-creators"
  }
 }
