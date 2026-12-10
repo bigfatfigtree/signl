@@ -1675,3 +1675,14 @@ body:has(.mobile-nav.open) .site-head{
   .site-head .head-actions{gap:8px}
   .site-head .head-cta{padding:10px 16px;font-size:.82rem}
 }
+
+/* Audit nav item (Jeff, 2026-12-10, supersedes the placement in the
+   header-fit note above): the audit link no longer sits in the
+   main-nav. Renamed "Audit Your Brand", it lives in the header's
+   right-side group (.head-audit, before the Apply CTA) on desktop,
+   and in the mobile menu directly below "Get app", above "Sign in".
+   Hidden below 1240px, where the mobile menu carries it. */
+.head-audit{font-size:.82rem;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.85);text-decoration:none;white-space:nowrap}
+.site-head.over-hero .head-audit{color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.55),0 0 26px rgba(0,0,0,.35)}
+.head-audit:hover{color:#fff;text-decoration:underline}
+@media(max-width:1239px){.head-audit{display:none}}
