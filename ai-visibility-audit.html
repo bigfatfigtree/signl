@@ -56,6 +56,22 @@
 .av-form-sec .form-wrap{max-width:760px;margin:0 auto}
 .av-form-sec h2{text-align:center}
 .av-form-sec .av-lede{text-align:center;margin-left:auto;margin-right:auto}
+
+.av-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+@media(min-width:820px){.av-stats{grid-template-columns:repeat(4,1fr)}}
+.av-stat{background:#fff;border:1px solid #e6eaec;border-radius:20px;padding:22px 20px;box-shadow:0 6px 22px rgba(20,30,40,.06)}
+.av-bignum{font-size:clamp(40px,5vw,54px);line-height:1;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,#006afc,#03c9ab,#2fe07e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.av-stat p{font-size:14.5px;font-weight:600;color:#1c1e21;margin-top:8px;line-height:1.4}
+.av-stat span{display:block;font-size:13px;color:#8a9199;margin-top:3px;line-height:1.45}
+.av-card .av-bignum{font-size:44px}
+.av-card .av-short{font-size:15.5px;line-height:1.55;color:#5b636c;margin-top:6px}
+.av-card details{margin-top:14px;border-top:1px solid #eef1f2;padding-top:12px}
+.av-card summary{cursor:pointer;font-weight:700;font-size:14.5px;color:#019BFC;list-style:none}
+.av-card summary::-webkit-details-marker{display:none}
+.av-card summary::after{content:" +"}
+.av-card details[open ] summary::after{content:" \2212"}
+.av-card details p,.av-card details li{font-size:15px;line-height:1.6;color:#5b636c;margin-top:10px}
+.av-visible-note{font-size:14px;color:#3c434a;margin-top:12px;font-weight:600}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://magpielocal.com/ai-visibility-audit#webpage", "url": "https://magpielocal.com/ai-visibility-audit", "name": "Free AI Visibility Audit for Creators | Magpie", "description": "A free, private audit showing a creator how she appears on Google and in AI answers (ChatGPT, Perplexity, Gemini) when brands search for influencers in her city, plus her estimated local audience share.", "isPartOf": {"@id": "https://magpielocal.com/#website"}, "breadcrumb": {"@id": "https://magpielocal.com/ai-visibility-audit#breadcrumb"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": "https://magpielocal.com/ai-visibility-audit#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://magpielocal.com/"}, {"@type": "ListItem", "position": 2, "name": "For Creators", "item": "https://magpielocal.com/creators.html"}, {"@type": "ListItem", "position": 3, "name": "AI Visibility Audit", "item": "https://magpielocal.com/ai-visibility-audit"}]}</script>
@@ -115,6 +131,13 @@
         <a class="btn" href="#request">Request my free audit</a>
         <span class="av-note">Run by hand by our team. Back within one business day.</span>
       </div>
+      <div class="av-stats" aria-label="What the audit checks, at a glance">
+        <div class="av-stat"><div class="av-bignum">3&times;</div><p>Runs per prompt<span>On each AI surface, reported as a frequency, never a ranking</span></p></div>
+        <div class="av-stat"><div class="av-bignum">4</div><p>Buyer searches on Google<span>Three searches a brand runs, plus your own handle</span></p></div>
+        <div class="av-stat"><div class="av-bignum">5</div><p>Profile findability checks<span>City, name, contact route and local signals</span></p></div>
+        <div class="av-stat"><div class="av-bignum">1</div><p>Local number<span>Your estimated local audience share. An estimate, labeled as one</span></p></div>
+      </div>
+      <p class="av-visible-note">No composite score. No made-up ranking. Run by hand by our team, back within one business day.</p>
     </div>
   </section>
 
@@ -124,31 +147,47 @@
       <p class="av-lede">Four checks, all of them things a brand would actually do before shortlisting a creator. No composite score, no made-up ranking. Just the evidence, dated, with the actual answers shown.</p>
       <div class="av-cards">
         <div class="av-card">
-          <span class="av-num">1</span>
+          <div class="av-bignum">4</div>
           <h3>Your Google presence</h3>
-          <p>We run the searches a brand runs: &ldquo;best [your niche] influencers in [your city]&rdquo;, &ldquo;[your city] [your niche] creators&rdquo;, and &ldquo;[your niche] influencer [your city] for brands&rdquo;, plus your own handle as a control. We record whether you appear on the first page, and where: in a listicle, on your own profiles, in the news, or nowhere. Results are reported as of the date we ran them, from a stated US location, signed out, because Google results shift over time and by place.</p>
+          <p class="av-short">The searches a brand runs, plus your own handle as a control.</p>
+          <details>
+            <summary>See what this covers</summary>
+            <p>We run the searches a brand runs: &ldquo;best [your niche] influencers in [your city]&rdquo;, &ldquo;[your city] [your niche] creators&rdquo;, and &ldquo;[your niche] influencer [your city] for brands&rdquo;, plus your own handle as a control. We record whether you appear on the first page, and where: in a listicle, on your own profiles, in the news, or nowhere. Results are reported as of the date we ran them, from a stated US location, signed out, because Google results shift over time and by place.</p>
+          </details>
         </div>
         <div class="av-card">
-          <span class="av-num">2</span>
+          <div class="av-bignum">3&times;</div>
           <h3>What the AI answers say</h3>
-          <p>We ask the same questions on ChatGPT, Perplexity and Gemini, the surfaces brands actually use. AI answers change from run to run, so we run every prompt three times per surface and report a frequency, never a fake ranking: &ldquo;Named in 2 of 3 Perplexity answers and 0 of 3 ChatGPT answers.&rdquo; Your report shows the answers word for word, with the exact prompt, the surface, and the date, so you can see exactly who got named instead of you. If a surface cannot be run the same way three times, we leave it out and say so. We never invent an answer.</p>
+          <p class="av-short">Every prompt run three times per surface. A frequency, never a fake ranking.</p>
+          <details>
+            <summary>See what this covers</summary>
+            <p>We ask the same questions on ChatGPT, Perplexity and Gemini, the surfaces brands actually use. AI answers change from run to run, so we run every prompt three times per surface and report a frequency, never a fake ranking: &ldquo;Named in 2 of 3 Perplexity answers and 0 of 3 ChatGPT answers.&rdquo; Your report shows the answers word for word, with the exact prompt, the surface, and the date, so you can see exactly who got named instead of you. If a surface cannot be run the same way three times, we leave it out and say so. We never invent an answer.</p>
+          </details>
         </div>
         <div class="av-card">
-          <span class="av-num">3</span>
+          <div class="av-bignum">5</div>
           <h3>Whether your profiles are findable</h3>
-          <p>The simple things that decide whether search finds you at all:</p>
-          <ul>
+          <p class="av-short">The simple things that decide whether search finds you at all.</p>
+          <details>
+            <summary>See the five checks</summary>
+            <ul>
             <li>Your city in your bio on each platform, and in your name field where the platform allows it. The name field is what platform search actually indexes.</li>
             <li>The same handle and display name across Instagram, TikTok and YouTube.</li>
             <li>A contact route a brand can find in under 10 seconds: an email in your bio, or a link page that loads.</li>
             <li>Your city showing up in recent posts: location tags, local places named in captions.</li>
             <li>Whether searching your own handle returns your profiles, or someone else with a similar name.</li>
-          </ul>
+            </ul>
+          </details>
         </div>
         <div class="av-card">
-          <span class="av-num">4</span>
+          <div class="av-bignum">1</div>
           <h3>Your local number</h3>
-          <p>How much of your audience is actually in your city. Brands shortlist on two things: can I find her, and is her audience really here. Your report includes your estimated local follower share for your city. It is an estimate, and we label it as one: we estimate it from the location signals in your public follower and engagement data, the same method Magpie uses across the platform. It is never presented as an exact count.</p>
+          <p class="av-short">How much of your audience is actually in your city.</p>
+          <p class="av-visible-note">An estimate, labeled as one. Never an exact count.</p>
+          <details>
+            <summary>See how it is estimated</summary>
+            <p>How much of your audience is actually in your city. Brands shortlist on two things: can I find her, and is her audience really here. Your report includes your estimated local follower share for your city. It is an estimate, and we label it as one: we estimate it from the location signals in your public follower and engagement data, the same method Magpie uses across the platform. It is never presented as an exact count.</p>
+          </details>
         </div>
       </div>
     </div>
@@ -161,15 +200,27 @@
       <div class="av-steps">
         <div class="av-card">
           <h3>Where you show up</h3>
-          <p>The Google results and the captured AI answers, shown in full, not summarized away. The creators who got named instead of you are listed, because that is the part worth reading twice.</p>
+          <p class="av-short">The real results, and who got named instead of you.</p>
+          <details>
+            <summary>See more</summary>
+            <p>The Google results and the captured AI answers, shown in full, not summarized away. The creators who got named instead of you are listed, because that is the part worth reading twice.</p>
+          </details>
         </div>
         <div class="av-card">
           <h3>Why they got named</h3>
-          <p>The patterns visible in the answers: a city in the name field, a mention on a local listicle, a profile that plainly says who they serve. An explanation, not just a grade.</p>
+          <p class="av-short">The patterns behind the answers. An explanation, not just a grade.</p>
+          <details>
+            <summary>See more</summary>
+            <p>The patterns visible in the answers: a city in the name field, a mention on a local listicle, a profile that plainly says who they serve. An explanation, not just a grade.</p>
+          </details>
         </div>
         <div class="av-card">
           <h3>Your fix list</h3>
-          <p>Three to five concrete changes, in order, each tied to a check above, so you can see exactly what a re-run would move. Then your local number, and, at the very end, your Magpie founding claim with your handle and city already filled in.</p>
+          <p class="av-short">3 to 5 concrete changes, in order, each tied to a check above.</p>
+          <details>
+            <summary>See more</summary>
+            <p>Three to five concrete changes, in order, each tied to a check above, so you can see exactly what a re-run would move. Then your local number, and, at the very end, your Magpie founding claim with your handle and city already filled in.</p>
+          </details>
         </div>
       </div>
     </div>
