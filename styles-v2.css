@@ -1656,3 +1656,22 @@ body:has(.mobile-nav.open) .site-head{
 .appband .app-badge img.gp-img{width:192.3px;height:74.4px}
 .cta-app{margin-top:6px;text-align:center}
 .cta-app-line{font-size:13px;color:#A79E8D;font-weight:600;margin:0 0 10px}
+
+/* Header fit fix (2026-12-10, audit surfaces fix pass): adding the
+   "AI Audit" desktop link (and "Business Audit" on businesses.html)
+   pushed the flex:none header row past the 1240px wrap, so at 1280px
+   the page overflowed (scrollWidth 1337, 1465 on businesses) and the
+   Apply CTA was clipped. Reclaim the width inside the desktop header
+   only: tighter nav gaps, slightly smaller nav type with less
+   letter-spacing, tighter header gaps and CTA padding, and narrower
+   header side padding. The full nav still shows from 1240px up, the
+   AI Audit link stays in the desktop nav and in the mobile menu, and
+   nothing below 1240px (hamburger range) changes. */
+@media(min-width:1240px){
+  .site-head .wrap{padding:0 24px}
+  .site-head .head-in{gap:12px}
+  .site-head .main-nav{gap:9px}
+  .site-head .main-nav a{font-size:.74rem;letter-spacing:.07em;white-space:nowrap}
+  .site-head .head-actions{gap:8px}
+  .site-head .head-cta{padding:10px 16px;font-size:.82rem}
+}
