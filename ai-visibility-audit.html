@@ -129,7 +129,7 @@
       <p class="av-sub">Brands do not scroll Instagram hoping to find you. They Google, and they ask ChatGPT, Perplexity and Gemini: &ldquo;Who are the best creators in my city?&rdquo; Our AI Visibility Audit runs those exact searches for your city and your niche, and shows you the real answers, including who got named instead of you, and why.</p>
       <div class="av-cta-row">
         <a class="btn" href="#request">Request my free audit</a>
-        <span class="av-note">Run by hand by our team. Back within one business day.</span>
+        <span class="av-note">Built live when you submit, and shown on this screen.</span>
       </div>
       <div class="av-stats" aria-label="What the audit checks, at a glance">
         <div class="av-stat"><div class="av-bignum">3&times;</div><p>Runs per prompt<span>On each AI surface, reported as a frequency, never a ranking</span></p></div>
@@ -137,7 +137,7 @@
         <div class="av-stat"><div class="av-bignum">5</div><p>Profile findability checks<span>City, name, contact route and local signals</span></p></div>
         <div class="av-stat"><div class="av-bignum">1</div><p>Local number<span>Your estimated local audience share. An estimate, labeled as one</span></p></div>
       </div>
-      <p class="av-visible-note">No composite score. No made-up ranking. Run by hand by our team, back within one business day.</p>
+      <p class="av-visible-note">No composite score. No made-up ranking. Your full report is generated the moment you ask, and shown right here.</p>
     </div>
   </section>
 
@@ -196,7 +196,7 @@
   <section class="av-sec">
     <div class="wrap">
       <h2>What you get</h2>
-      <p class="av-lede">A one-page private report you can act on the same day. It is yours alone: audits are private, and nothing from yours ever appears on any public list.</p>
+      <p class="av-lede">A one-page private report, shown on this screen as soon as it is built and emailed to you as well. It is yours alone: audits are private, and nothing from yours ever appears on any public list.</p>
       <div class="av-steps">
         <div class="av-card">
           <h3>Where you show up</h3>
@@ -230,8 +230,8 @@
     <div class="wrap">
       <div class="av-honest">
         <h3>How it works, honestly</h3>
-        <p>Every audit is run by hand by a person on our team, using the same fixed set of searches and prompts for every creator. That is why we can promise real captured answers instead of a generated score, and it is why the turnaround is one business day, not one minute.</p>
-        <p>The audit is free, and there is no account to create. Fill in the form below and we will email your report to you within one business day. Questions first? Email us at <a href="mailto:hello@magpielocal.com">hello@magpielocal.com</a>.</p>
+        <p>When you submit, we run the audit live: the same fixed set of searches and AI prompts for every creator, run at that moment, plus checks on your public profiles. That is why we can show real captured answers instead of a generated score. Building it takes a few minutes, and this page waits with you and puts the full report on this screen the moment it is ready.</p>
+        <p>The audit is free, and there is no account to create. Fill in the form below, stay on this page, and your report appears here. We email you the link as well, so you can come back to it any time. Questions first? Email us at <a href="mailto:hello@magpielocal.com">hello@magpielocal.com</a>.</p>
       </div>
     </div>
   </section>
@@ -269,9 +269,12 @@
           <p class="form-hint">Your audit is private. We never publish it, share it, or add you to any public list. Your report goes only to the email above.</p>
         </form>
         <div class="form-success" role="status">
-          <h3>Request received. Your audit is in the queue.</h3>
-          <p>A person on our team will run your audit by hand and email your one-page report to you within one business day. It will show your Google results, the actual AI answers with who got named, your fix list, and your local number.</p>
-          <p>Want it faster to find later? Your Magpie founding claim is the second place brands find you, next to search. You can start it any time at <a href="https://app.magpielocal.com/claim?src=audit">app.magpielocal.com/claim</a>.</p>
+          <div id="audit-building">
+            <h3>Request received. Your audit is building.</h3>
+            <p>We are running your searches and AI prompts right now, live. It takes a few minutes, because every prompt runs three times and your public profiles get checked as well. Keep this page open: your full report appears right here, and we email you the link too.</p>
+            <p id="audit-building-status" class="form-hint">Starting your audit&hellip;</p>
+          </div>
+          <div id="audit-report"></div>
         </div>
       </div>
     </div>
@@ -343,5 +346,56 @@
 </footer>
 <script src="app.js?v=6"></script>
 <script src="assets/get-app.js?v=1" defer></script>
+<script>
+// AI Visibility Audit, instant report (2026-12-10): alongside the
+// Netlify Forms submission (the record), this posts the same fields
+// to the audit pipe, then polls until the full report is ready and
+// renders it in place on this screen. If the pipe is unreachable,
+// the Netlify submission still stands and the team runs the audit
+// from it; the status line says so honestly.
+(function () {
+  var form = document.querySelector('form[name="ai-visibility-audit"]');
+  if (!form) return;
+  var API = "https://app.magpielocal.com/.netlify/functions/audit-api";
+  var auditId = null, startedAt = null, pollTimer = null;
+  function field(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; }
+  function setStatus(t) { var el = document.getElementById("audit-building-status"); if (el) el.textContent = t; }
+  function showReport(html) {
+    var b = document.getElementById("audit-building");
+    var r = document.getElementById("audit-report");
+    if (b) b.style.display = "none";
+    if (r) { r.innerHTML = html; r.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+  function poll() {
+    if (!auditId) return;
+    fetch(API + "/fragment?id=" + encodeURIComponent(auditId))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.status === "ready" && d.html) { clearInterval(pollTimer); showReport(d.html); return; }
+        var mins = Math.floor((Date.now() - startedAt) / 60000);
+        if (mins >= 20) {
+          clearInterval(pollTimer);
+          setStatus("Still building. This is taking longer than usual.");
+          var r = document.getElementById("audit-report");
+          if (r) r.innerHTML = '<p>Your report will appear at its own page the moment it is ready, and we email you then too: <a href="' + API + "/report?id=" + encodeURIComponent(auditId) + '">your audit page</a>.</p>';
+          return;
+        }
+        setStatus(mins < 1 ? "Running your searches and AI prompts now\u2026" : "Still building\u2026 " + mins + (mins === 1 ? " minute" : " minutes") + " in. AI answers vary, so each prompt runs three times before we show you anything.");
+      })
+      .catch(function () { /* transient network error: keep polling */ });
+  }
+  form.addEventListener("submit", function () {
+    var payload = { name: field("name"), handle: field("handle"), city: field("city"), niche: field("niche"), email: field("email"), hp: "" };
+    startedAt = Date.now();
+    fetch(API + "/intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.id) { auditId = d.id; setStatus("Running your searches and AI prompts now\u2026"); pollTimer = setInterval(poll, 8000); poll(); }
+        else setStatus("Your request is in. We will email your report link as soon as it is ready.");
+      })
+      .catch(function () { setStatus("Your request is in. We will email your report link as soon as it is ready."); });
+  });
+})();
+</script>
 </body>
 </html>
