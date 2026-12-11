@@ -62,18 +62,18 @@
   .split .b{ background:#22303e; }
   .split .n{ font-size:30px; font-weight:850; line-height:1; }
   .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
-  /* race */
-  .racecard{ border:1px solid var(--line); border-radius:18px; padding:18px 16px 8px; background:var(--card);
-             box-shadow:0 8px 24px rgba(16,24,32,.05); }
-  .racerow{ padding:11px 0 13px; border-bottom:1px solid var(--line); }
-  .racerow:last-child{ border-bottom:none; }
-  .racerow .top{ display:flex; justify-content:space-between; align-items:baseline; }
-  .racerow .name{ font-size:15.5px; font-weight:700; }
-  .racerow .of{ font-size:13px; color:var(--muted); }
-  .racerow .of b{ color:var(--ink); font-size:16px; }
-  .bar{ height:8px; border-radius:8px; background:#eef2f5; margin-top:8px; overflow:hidden; }
-  .bar i{ display:block; height:100%; width:4%; border-radius:8px; background:var(--grad); }
-  .racefoot{ text-align:center; font-size:13.5px; color:var(--muted); line-height:1.55; padding:14px 8px 4px; }
+  /* market money */
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
   /* how it works */
   .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
             font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
@@ -147,17 +147,42 @@
     </div>
   </div>
 
-  <div class="seclabel">The Founding Country Race</div>
+  <div class="seclabel">The Money in Creators</div>
 
-  <section class="racecard">
-    <div class="racerow"><div class="top"><span class="name">Wales</span><span class="of"><b>0</b> of 50 founding creators</span></div><div class="bar"><i></i></div></div>
-    <div class="racerow"><div class="top"><span class="name">Scotland</span><span class="of"><b>0</b> of 50 founding creators</span></div><div class="bar"><i></i></div></div>
-    <div class="racerow"><div class="top"><span class="name">London &amp; the South</span><span class="of"><b>0</b> of 50 founding creators</span></div><div class="bar"><i></i></div></div>
-    <div class="racerow"><div class="top"><span class="name">North East</span><span class="of"><b>0</b> of 50 founding creators</span></div><div class="bar"><i></i></div></div>
-    <div class="racerow"><div class="top"><span class="name">Yorkshire</span><span class="of"><b>0</b> of 50 founding creators</span></div><div class="bar"><i></i></div></div>
-    <div class="racerow"><div class="top"><span class="name">Northern Ireland</span><span class="of"><b>0</b> of 50 founding creators</span></div><div class="bar"><i></i></div></div>
-    <div class="racefoot">The board starts empty. The day Nation signs, your regions race to 50 founding creators each, and your own stations get to cover the race.</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">£966m</div>
+    <div class="lbl" style="font-size:15.5px;">spent by UK brands on creator partnerships in 2025</div>
+    <div class="note">Forecast to pass £1.2bn in 2026. The fastest-growing line in UK advertising, growing at more than twice the rate of the rest of digital.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">£2.2bn</div>
+      <div class="lbl">added to the UK economy by YouTube creators alone</div>
+      <div class="note">In 2024, supporting 45,000 jobs. Creators are an industry now.</div>
+    </div>
+    <div class="card">
+      <div class="big">13%</div>
+      <div class="lbl">of UK small businesses have ever used a creator</div>
+      <div class="note">Just 1 in 8. The money flows to national brands and agencies. Local businesses are barely in it.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">And when local businesses do try it, it works</div>
+    <div class="note" style="font-size:13.5px;">88% of small businesses that have used a creator say it had a positive impact. The demand is proven. What local businesses have never had is an easy, local way in, sold by a name they already trust.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">What it could mean for Nation</div>
+    <div class="mrow"><span class="mk">Local businesses on Magpie across the UK</span><span class="mv">500</span></div>
+    <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">£250</span></div>
+    <div class="mrow"><span class="mk">Magpie revenue in the UK, per year</span><span class="mv">£1.5m</span></div>
+    <div class="mtotal"><div class="n">£975k</div><div class="w">a year to Nation, at your 65% share</div></div>
+    <div class="mdisc">Illustrative model, not a promise. The assumptions are the three lines above; the real figure depends on how fast Nation's teams sell it, and it grows with every business added.</div>
   </section>
+
+  <div class="src">Sources: IAB UK / IRM, UK creator partnerships study, September 2026 (£966m in 2025; £1.217bn forecast for 2026). Oxford Economics, YouTube's UK economic impact, 2024 (£2.2bn; 45,000 jobs). iwoca SME research, March 2024 (13% of SMEs have used an influencer; 88% of them report a positive impact).</div>
 
   <div class="seclabel">How It Works</div>
 
@@ -188,9 +213,8 @@
   </div>
 
   <section class="momentum">
-    <div class="big">600</div>
-    <div class="t">founding creators, almost there</div>
-    <div class="s">Creators are joining every day <span class="dot">•</span> launching city by city, country by country <span class="dot">•</span> one media partner per country</div>
+    <div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div>
+    <div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per country</div>
   </section>
 
   <section class="close">
