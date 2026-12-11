@@ -9,6 +9,20 @@ Standing rules for every `/for/<group>` partner page (Jeff, 2026-12-11):
 - Pages are noindex/nofollow, out of the sitemap, and unlinked.
 - The clone sources for new pages are `for/nation.html` and `for/caxton.html`;
   they already carry this standard.
+- **View tracking (Jeff, 2026-12-11, standing):** every `/for/` page (and
+  `/watch`) carries the first-party view beacon as the last thing before
+  `</body>`, verbatim as below. It fires a view event on load and an engaged
+  event at five seconds to the app endpoint (Build -319/-320), with no
+  cookies and no fingerprinting; views surface in the app's Admin under
+  Page Views, with approximate location (city level, never finer) and a
+  read marker for visits that stayed past the open. A page without the
+  beacon is not finished. The bench-8 generator emits it; clone sources
+  carry it.
+  ```html
+  <script>
+  (function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var u="https://app.magpielocal.com/api/page-view";function send(kind){try{var d=JSON.stringify({slug:s,kind:kind,referrer:document.referrer||""});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);}catch(e){}})();
+  </script>
+  ```
 - **Company-only framing (Jeff, 2026-12-11, standing):** a `/for/` page carries
   NO recipient personal name anywhere: no "Prepared for <person>" line, and the
   recipient decision-maker's name never appears in body copy, model text or

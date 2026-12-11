@@ -174,5 +174,8 @@
   <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
 
 </div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var u="https://app.magpielocal.com/api/page-view";function send(kind){try{var d=JSON.stringify({slug:s,kind:kind,referrer:document.referrer||""});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);}catch(e){}})();
+</script>
 </body>
 </html>
