@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Magpie: See the Platform</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  /* header */
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  /* headline */
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  /* video */
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  /* section labels */
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  /* cards */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  /* free card */
+  .freecard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .freecard .big{ font-size:52px; font-weight:850; line-height:1.05; letter-spacing:-1.5px;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .freecard .ft{ font-size:17px; font-weight:700; margin-top:10px; }
+  .freecard .fs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  /* how it works */
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  /* creator strip */
+  .creatorstrip{ margin-top:10px; border:1px solid var(--line); border-radius:18px; padding:18px 16px 16px;
+                 background:var(--card); box-shadow:0 8px 24px rgba(16,24,32,.05); }
+  .creatorstrip .cs-t{ font-size:16.5px; font-weight:800; text-align:center; }
+  .creatorstrip .cs-s{ font-size:13.5px; color:var(--muted); text-align:center; margin-top:5px; line-height:1.5; }
+  .csgrid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:14px; text-align:center; }
+  .csgrid .n{ font-size:23px; font-weight:850; letter-spacing:-.5px; }
+  .csgrid .n.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .csgrid .w{ font-size:11.5px; font-weight:650; color:var(--muted); margin-top:3px; line-height:1.35; }
+  /* momentum */
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  /* close */
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="assets/logo.png" alt="Magpie">
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Magpie</div>
+    <h1>Local businesses book<br><span class="grad">local creators.</span></h1>
+    <p class="sub">Magpie is the marketplace where a business finds the creators its own customers actually follow, books them in a few taps, and sees exactly what came back.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="assets/video/platform-walkthrough-poster.jpg" src="assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div>
+  </section>
+
+  <div class="seclabel">How It Works</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">See the real local numbers first</div>
+    <div class="note">Every creator shows how many of their followers actually live near the business, before anyone is chosen. Local reach first, follower count second.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Book the visit</div>
+    <div class="note">The creator comes in like a customer, on a comped visit or a paid booking at the creator's own listed rate, and posts about it to the local audience that follows them.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Get one counted receipt</div>
+    <div class="note">One simple report after the visit: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div>
+  </div></div>
+
+  <section class="creatorstrip">
+    <div class="cs-t">Creators, this is your side of it</div>
+    <div class="cs-s">Join free, set your own rate, and get booked by the businesses your followers already love.</div>
+    <div class="csgrid">
+      <div><div class="n grad">Free</div><div class="w">to join, always</div></div>
+      <div><div class="n">97%</div><div class="w">of your rate stays yours on paid bookings</div></div>
+      <div><div class="n grad">Paid</div><div class="w">once the booking is complete</div></div>
+    </div>
+  </section>
+
+  <div class="seclabel">For Businesses</div>
+
+  <section class="freecard">
+    <div class="big">Your first campaign is free.</div>
+    <div class="ft">Test it before you pay us anything</div>
+    <div class="fs">You cover the comp or the creator's rate you agree together. Magpie takes nothing on the first one.</div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">One receipt</div>
+      <div class="lbl">Counted results, all in one place</div>
+      <div class="note">The posts, the reach, and the customers counted from the visit. No guessing what the money did.</div>
+    </div>
+    <div class="card">
+      <div class="big">Vetted</div>
+      <div class="lbl">Every creator approved first</div>
+      <div class="note">Real people, real local audiences, reviewed and approved by us before they appear.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">Local first</div>
+      <div class="lbl">Real local numbers before you choose</div>
+      <div class="note">You see how many followers actually live nearby, up front, not after you have paid.</div>
+    </div>
+    <div class="card">
+      <div class="big">Rights</div>
+      <div class="lbl">Usage rights handled in the booking</div>
+      <div class="note">Want to reuse a creator's photos or videos in your own marketing? The permission is part of the booking.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:10px; text-align:center;">
+    <div class="big">$99 <span style="font-size:16px; font-weight:700; color:var(--muted);">a month to start</span></div>
+    <div class="lbl">Founding business plans</div>
+    <div class="note">If the first campaign works and you want to keep going, founding businesses joining now start at $99 a month.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="big">600</div>
+    <div class="t">founding creators, almost there</div>
+    <div class="s">Creators are joining every day <span class="dot">•</span> launching city by city, country by country <span class="dot">•</span> businesses booking the audiences that live next door</div>
+  </section>
+
+  <section class="close">
+    <h2>Questions? The next step is simple.</h2>
+    <p>Just reply to the email that sent you here. A real person reads it, and the full picture is ready to send back.</p>
+    <span class="reply">Reply to the email</span>
+  </section>
+
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+
+</div>
+</body>
+</html>
