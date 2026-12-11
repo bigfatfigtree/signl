@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Multimedia × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  /* header */
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  /* headline */
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  /* video */
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  /* section labels */
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  /* deal */
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  /* money flow */
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  /* market money */
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  /* how it works */
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  /* momentum */
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  /* close */
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Multimedia <span class="x">×</span> Magpie</div>
+    <div class="private">Prepared for <b>Kwasi Twum</b>, Multimedia Group.<br>A private page, made for Multimedia.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Independent Since 1995</div>
+    <h1>Joy FM started Ghana's private airwaves.<br><span class="grad">Here is what is next.</span></h1>
+    <p class="sub">In 1995 you launched Joy FM, Ghana's first private station, and built it into the country's largest independent media group. Magpie is the local creator market, and it belongs in the hands of the people who already own Ghana's local media.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div>
+  </section>
+
+  <div class="seclabel">The Deal</div>
+
+  <section class="zerocard">
+    <div class="zero">GH₵0</div>
+    <div class="zt">What Multimedia pays</div>
+    <div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Local businesses pay subscriptions</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">to Multimedia</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">of every Magpie cedi in Ghana</div>
+      <div class="note">Including businesses that sign up directly. If it is earned in Ghana, Multimedia shares in it.</div>
+    </div>
+    <div class="card">
+      <div class="big">Your side</div>
+      <div class="lbl">Airtime and a sales team</div>
+      <div class="note">Promotion across Joy FM, Adom FM, your TV channels and MyJoyOnline, and your teams offering Magpie alongside everything else they sell.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">The Money in Creators</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">46.8%</div>
+    <div class="lbl" style="font-size:15.5px;">of Ghanaian social media users follow influencers, the highest rate in the world</div>
+    <div class="note">Number one of 53 markets surveyed, against a worldwide average of about 23%. No audience on earth is more ready for creators.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">8.59m</div>
+      <div class="lbl">social media identities in Ghana</div>
+      <div class="note">A quarter of the population, and growing 10% a year. The audience is already there, on their phones, every day.</div>
+    </div>
+    <div class="card">
+      <div class="big">US$18.07m</div>
+      <div class="lbl">spent on social media advertising in Ghana in 2025</div>
+      <div class="note">Real money is moving. But it buys ads, not local creators, and almost none of it is organized for local businesses.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">The creator market itself is barely being counted</div>
+    <div class="note" style="font-size:13.5px;">Tracked influencer advertising in Ghana was measured at just US$1.01m in 2025, because almost every creator deal here happens informally, brand to creator, with no system behind it. The audience is world-leading. The organization does not exist yet. That is the gap Magpie fills.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">What it could mean for Multimedia</div>
+    <div class="rung">
+      <div class="rungtag">The starting point</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie across Ghana</span><span class="mv">100</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">GH₵2,500</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Ghana, per year</span><span class="mv">GH₵3m</span></div>
+      <div class="mtotal"><div class="n">GH₵1.95m</div><div class="w">a year to Multimedia, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">1.4%</span> of Ghana's social media advertising market, about GH₵217m in 2025</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">The higher end</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie across Ghana</span><span class="mv">400</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">GH₵2,500</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Ghana, per year</span><span class="mv">GH₵12m</span></div>
+      <div class="mtotal"><div class="n">GH₵7.8m</div><div class="w">a year to Multimedia, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">5.5%</span> of the same market</div>
+    </div>
+    <div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above; the market comparison uses Statista's US$18.07m Ghana social media advertising figure for 2025, converted at GH₵12 to US$1; the real figures depend on how fast Multimedia's teams sell it, and they grow with every business added.</div>
+  </section>
+
+  <div class="src">Sources: GWI, Q2 2025 survey, published in the Digital 2026 Global Overview Report (46.8% of Ghanaian social media users aged 16+ follow influencers, the highest of 53 markets). DataReportal, Digital 2026 Ghana (8.59m social media identities; 26.3m internet users, October 2025). Statista, via The High Street Journal, April 2025 (US$18.07m social media advertising and US$1.01m tracked influencer advertising in Ghana in 2025).</div>
+
+  <div class="seclabel">How It Works</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">A business sees real local numbers</div>
+    <div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">It books a creator</div>
+    <div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">It gets one counted receipt</div>
+    <div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Free</div>
+    <div class="lbl" style="font-size:15.5px;">A business's first campaign</div>
+    <div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div>
+    <div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per country</div>
+  </section>
+
+  <section class="close">
+    <h2>This page was made for Multimedia.<br>The Ghana seat is one partner only.</h2>
+    <p>If the shape of it interests you, the full picture is written up and ready to send. Just reply to Jeff's email and it is yours.</p>
+    <span class="reply">Reply to Jeff's email</span>
+  </section>
+
+  <div class="signoff">One media partner for every market or country</div>
+
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+
+</div>
+</body>
+</html>
