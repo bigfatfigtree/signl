@@ -18,6 +18,17 @@
   status = 301
   force = true
 
+# Claim-link heal (2026-12-10): follow-up emails on 2026-12-10 went
+# out with claim links on the SITE domain (magpielocal.com/claim),
+# but the claim page lives on the app. Send /claim to the app with
+# the query string (handle + market) preserved — Netlify passes the
+# original query through when the target carries none of its own.
+[[redirects]]
+  from = "/claim"
+  to = "https://app.magpielocal.com/claim"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
