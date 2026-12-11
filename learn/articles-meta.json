@@ -1681,5 +1681,15 @@
   "audience": "businesses",
   "dek": "Two honest lanes in a neighborhood city: a comped visit at the cost of the experience, or the creator's own listed rate from a $50 floor.",
   "topic": "rates-and-pay"
+ },
+ "turn-a-one-off-brand-deal-into-a-monthly-retainer.html": {
+  "audience": "creators",
+  "dek": "The second booking is the pitch: a fixed monthly package, your rate intact, one written page, and the rhythm that makes it renew.",
+  "topic": "rates-and-pay"
+ },
+ "how-to-find-micro-influencers-in-vancouver.html": {
+  "audience": "businesses",
+  "dek": "Vancouver creators by neighborhood, from the West End to Commercial Drive and the North Shore: local audience share ranked over follower count.",
+  "topic": "working-with-creators"
  }
 }
