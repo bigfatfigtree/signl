@@ -9,6 +9,34 @@ Standing rules for every `/for/<group>` partner page (Jeff, 2026-12-11):
 - Pages are noindex/nofollow, out of the sitemap, and unlinked.
 - The clone sources for new pages are `for/nation.html` and `for/caxton.html`;
   they already carry this standard.
+- **Company-only framing (Jeff, 2026-12-11, standing):** a `/for/` page carries
+  NO recipient personal name anywhere: no "Prepared for <person>" line, and the
+  recipient decision-maker's name never appears in body copy, model text or
+  captions. The header is the cobrand ("<Company> × Magpie") plus the line
+  "A private page, made for <Company>." (the Gannett pattern), so a page can
+  forward internally at the partner company without exposing anyone. The only
+  personal name on a page is Jeff's own identity block ("Jeff Rimmer,
+  Founder"), which is our side and stays. Historical facts about a company
+  are written without naming the recipient (e.g. "family-owned since its
+  founding in 1962", not "since <founder> founded it").
+- **Benchmark rule for markets with no creator-spend figure (Jeff,
+  2026-12-11, standing):** when a market publishes no official creator-spend
+  figure, the page says so plainly. Any sourced local proxy the page models
+  on (e.g. Irish social ad spend) stays as the model base and is labelled as
+  what it is, never dressed up as creator spend. The page then adds a
+  comparable-market benchmark: a properly sourced creator-spend figure from
+  the most comparable market with one (a regional or structural peer),
+  presented explicitly as a benchmark ("In the UK, a comparable market,
+  brands spent £966m on creator partnerships in 2025, about £14 per
+  person"), with the source and date in the sources line. A local-scale
+  figure derived from the benchmark is allowed only when labelled an
+  estimate with its method in one line ("scaled from the UK figure by
+  population, not a measured Irish number"). A benchmark is never presented
+  as the market's own number. Worked examples on live pages: Ireland pages
+  (bay, celtic, radiokerry) use the UK (IAB UK / IRM); Fiji uses New Zealand
+  (Statista via StopPress); Jamaica (nationwide) uses the UK plus the FAMA
+  Caribbean range; Ghana (multimedia) uses Nigeria (Dotts Media House)
+  alongside Ghana's own tracked US$1.01m influencer figure.
 - **Argument section (Jeff, 2026-12-11, standing):** every page carries a section
   labelled "Why Local Businesses Are Left Out", placed after the sources line and
   before "How It Works". Two cards:
