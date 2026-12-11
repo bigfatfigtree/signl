@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NOZ/mh:n MEDIEN × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button type="button" class="on" data-set="de" onclick="setLang('de')">Deutsch</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+  <div data-lang="de">
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">NOZ/mh:n <span class="x">×</span> Magpie</div><div class="private">Eine private Seite, gemacht für <b>NOZ/mh:n MEDIEN</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">Der Norden</div><h1>Der Norden liest die Zeitungen von NOZ/mh:n.<br><span class="grad">Hier ist die nächste Erlösquelle des Hauses.</span></h1><p class="sub">NOZ/mh:n MEDIEN ist die regionale Mediengruppe Norddeutschlands: die Neue Osnabrücker Zeitung, die Titel von sh:z und des Flensburger Tageblatts und eine Reihe lokaler Marken. Magpie ist der lokale Creator-Marktplatz, und er läuft genau über das, was NOZ/mh:n bereits hat: vertraute lokale Namen und Vertriebsteams in jeder Stadt.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Die Plattform live sehen</span><span class="d">3 Minuten</span></div></section>
+  <div class="watchlink">Jederzeit anzusehen unter <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">Die Vereinbarung</div>
+  <section class="zerocard"><div class="zero">0 €</div><div class="zt">Was NOZ/mh:n MEDIEN zahlt</div><div class="zs">Keine Einrichtungsgebühr. Keine Monatsgebühr. Keinerlei Kosten.<br>Das einzige Geld, das fließt, sind die Abonnements der Unternehmen.</div></section>
+  <section class="flow"><div class="step">Lokale Unternehmen zahlen Abonnements</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">an NOZ/mh:n MEDIEN</div></div><div class="b"><div class="n">35%</div><div class="w">an Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">von jedem Magpie-Euro in in Norddeutschland</div><div class="note">Einschließlich Unternehmen, die sich direkt anmelden. Alles, was in in Norddeutschland verdient wird, wird mit NOZ/mh:n MEDIEN geteilt. In in Norddeutschland besitzt NOZ/mh:n MEDIEN den Markt gemeinsam mit uns, exklusiv.</div></div><div class="card"><div class="big">Ihre Seite</div><div class="lbl">Zeitungen, Digital und ein Vertriebsteam</div><div class="note">Werbung über die Kanäle von NOZ/mh:n MEDIEN und Ihre Teams, die Magpie neben allem anderen anbieten, was sie verkaufen.</div></div></div>
+  <div class="seclabel">Das Geld der Creator</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">718 Mio. €</div><div class="lbl" style="font-size:15.5px;">Prognose für Influencer-Werbung in Deutschland 2025</div><div class="note">Marken bewegen echtes Geld zu Creatorn, innerhalb von 17,9 Mrd. € digitaler Werbung im Jahr. Fast nichts davon ist für lokale Unternehmen organisiert.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">17,9 Mrd. €</div><div class="lbl">digitaler Werbeumsatz in Deutschland</div><div class="note">2024, der zweitgrößte Markt Europas. Digital ist, wohin das Geld geht, und die Creator sind, wo das Publikum ist.</div></div><div class="card"><div class="big">27%</div><div class="lbl">der Social-Media-Nutzer haben ein Produkt auf Empfehlung eines Influencers gekauft</div><div class="note">Die Hälfte der Nutzer folgt Influencern. Die Nachfrage ist da.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Und das Publikum hört bereits auf Creator</div><div class="note" style="font-size:13.5px;">Mehr als ein Viertel der Social-Media-Nutzer in Deutschland hat schon gekauft, weil ein Influencer es empfohlen hat. Was lokale Unternehmen nie hatten, ist ein einfacher, lokaler Zugang, verkauft von einem Namen, dem sie bereits vertrauen.</div></div>
+  <section class="model"><div class="mt">Was das für NOZ/mh:n MEDIEN bedeuten könnte</div><div class="rung"><div class="rungtag">Der Ausgangspunkt</div><div class="mrow"><span class="mk">Lokale Unternehmen auf Magpie in in Norddeutschland</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Durchschnittliches Abonnement, pro Monat</span><span class="mv">200 €</span></div><div class="mrow"><span class="mk">Magpie-Umsatz in in Norddeutschland, pro Jahr</span><span class="mv">720.000 €</span></div><div class="mtotal"><div class="n">468.000 €</div><div class="w">pro Jahr an NOZ/mh:n MEDIEN, bei Ihrem Anteil von 65%</div></div><div class="mshare"><span class="sp">0,1%</span> des deutschen Marktes für Influencer-Werbung 2025 von rund 718 Mio. €</div></div><div class="rung"><div class="rungtag">Die höhere Stufe</div><div class="mrow"><span class="mk">Lokale Unternehmen auf Magpie in in Norddeutschland</span><span class="mv">1.200</span></div><div class="mrow"><span class="mk">Durchschnittliches Abonnement, pro Monat</span><span class="mv">200 €</span></div><div class="mrow"><span class="mk">Magpie-Umsatz in in Norddeutschland, pro Jahr</span><span class="mv">2,88 Mio. €</span></div><div class="mtotal"><div class="n">1,87 Mio. €</div><div class="w">pro Jahr an NOZ/mh:n MEDIEN, bei Ihrem Anteil von 65%</div></div><div class="mshare"><span class="sp">0,4%</span> desselben Marktes</div></div><div class="mdisc">Illustratives Modell, kein Versprechen. Die Annahmen stehen in den Zeilen oben; die echten Zahlen hängen davon ab, wie schnell die Teams von NOZ/mh:n MEDIEN es verkaufen, und sie wachsen mit jedem Unternehmen, das hinzukommt.</div></section>
+  <div class="src">Quellen: Statista, Schätzungen zur Influencer-Werbung in Deutschland, zitiert vom BVDW (rund 718 Mio. € für 2025). IAB Europe, AdEx Benchmark Report 2024 (17,9 Mrd. € digitale Werbung in Deutschland, 2024). Bitkom (27% der Social-Media-Nutzer haben ein Produkt auf Influencer-Empfehlung gekauft).</div>
+  <div class="seclabel">Warum Lokale Unternehmen Draußen Bleiben</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Das Creator-Geld ist für nationale Marken organisiert</div><div class="note" style="font-size:13.5px;">Für Influencer-Werbung in Deutschland werden 2025 rund 718 Mio. € prognostiziert. Dieses Geld ist für nationale Marken organisiert, die mit großen Creatorn arbeiten, über Agenturen und Plattformen. Ein lokales Unternehmen kann nicht mitmachen. Verträge werden nach Followerzahlen bepreist, ohne Zahlen für die eigene Stadt. Es kann die Creator, die dort leben, weder finden noch prüfen. Es hat weder Personal noch Zeit, Creator-Marketing selbst zu betreiben. Und die Nutzungsrechte sind ein juristisches Dickicht. Der am schnellsten wachsende Teil der Marketingausgaben geht an lokalen Unternehmen schlicht vorbei.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">NOZ/mh:n MEDIEN hat die Beziehung bereits</div><div class="note" style="font-size:13.5px;">NOZ/mh:n MEDIEN besitzt bereits das Vertrauen und die Vertriebsbeziehungen zu genau diesen Unternehmen. Magpie ist das Produkt, das sein Vertriebsteam ihnen endlich verkaufen kann: ein monatliches Abonnement für jeden lokalen Werbekunden, den NOZ/mh:n MEDIEN bereits betreut, wiederkehrend, mit dem Anteil von 65% für NOZ/mh:n MEDIEN. So bleibt das lokale Marketinggeld in in Norddeutschland wirksam, statt an die Plattformen abzufließen. Das ist völlig neu: Zum ersten Mal haben lokale Unternehmen einen Zugang zu Influencer- und Creator-Marketing, der für sie wirklich funktioniert, und in in Norddeutschland gibt es ihn nur über NOZ/mh:n MEDIEN.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Lokale Creator, gemessen an ihrem lokalen Publikum</div><div class="note" style="font-size:13.5px;">Nehmen wir ein Unternehmen mit einem einzigen Standort in Osnabrück. Im nationalen Modell zahlt es für einen Influencer, dessen Follower über das ganze Land verstreut sind, mit nur einer Handvoll in Osnabrück, Menschen, die nie zur Tür hereinkommen werden. Auf Magpie bucht es einen Creator, dessen Follower in Osnabrück sind, Nachbarn, die tatsächlich hereinkommen können. Die Creator von Magpie sind lokal, und Magpie zeigt dem Unternehmen, wie viel vom Publikum jedes Creators lokal ist, bevor es sich entscheidet. Creator werden nach dieser lokalen Reichweite gereiht, nicht nach ihrer gesamten Followerzahl.</div></div>
+  <div class="seclabel">So Funktioniert Es</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">Ein Unternehmen sieht echte lokale Zahlen</div><div class="note">Jeder Creator zeigt, wie viele seiner Follower tatsächlich in der Nähe leben, bevor das Unternehmen jemanden auswählt. Lokale Reichweite zuerst, Followerzahl danach.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Es bucht einen Creator</div><div class="note">Der Creator besucht das Unternehmen, erlebt es wie ein Kunde und postet für das lokale Publikum, das ihm folgt.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Es bekommt Ergebnisse, die es messen kann</div><div class="note">Ein einfacher Bericht: die Posts, die Reichweite und die daraus gezählten Kunden. Beurteilt nach Zahlen, nicht nach Versprechen.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Kostenlos</div><div class="lbl" style="font-size:15.5px;">Die erste Kampagne eines Unternehmens</div><div class="note">Das Unternehmen lädt den Creator weiterhin ein oder bezahlt ihn. Magpie nimmt bei der ersten nichts.</div></div>
+  <div class="seclabel">Wer Hinter Magpie Steht</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Gründer</div><div class="note" style="font-size:13.5px;">Jeff verantwortet seit über 12 Jahren die Digitalstrategie von Medienunternehmen. Er hat drei eigene Startups gegründet und mit Fortune-100-Unternehmen und globalen Influencern gearbeitet. Magpie liegt an der Schnittstelle von all dem: dem Mediengeschäft, dem Creator-Geschäft und dem lokalen Geschäft.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">Das Unternehmen hinter Magpie</div><div class="note">Magpie wird von Extra Medium LLC gebaut und betrieben, Jeffs Unternehmen mit Sitz in Virginia Beach, Virginia.</div></div><div class="card"><div class="big">Was Magpie ist</div><div class="lbl">Der lokale Creator-Marktplatz</div><div class="note">Unternehmen buchen geprüfte, freigegebene lokale Creator, sehen das tatsächliche lokale Publikum jedes Creators, bevor sie wählen, wobei Creator nach dieser lokalen Reichweite gereiht werden statt nach ihrer gesamten Followerzahl, erhalten einen ROI, den sie nachverfolgen können, und die Nutzungsrechte werden für sie geregelt.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Wie das Partnermodell funktioniert</div><div class="note" style="font-size:13.5px;">Magpie eröffnet einen Markt nach dem anderen, mit einem einzigen Medienpartner in jedem. Der Partner zahlt nichts und erhält 65% von jedem Magpie-Euro in seinen Märkten, einschließlich der Unternehmen, die sich direkt anmelden. Die Seite des Partners ist Werbung auf seinen eigenen Kanälen und sein Vertriebsteam, das Magpie neben den anderen Medienprodukten anbietet, die es verkauft. Es ist eine Umsatzbeteiligung, kein Kauf, und der Partner kann sie Markt für Markt ausbauen.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creator kommen jeden Tag dazu</div><div class="s">Start Stadt für Stadt, Land für Land <span class="dot">•</span> ein Medienpartner pro Markt</div></section>
+  <section class="close"><h2>Diese Seite wurde für NOZ/mh:n MEDIEN gemacht.<br>Jeder Markt gehört einem einzigen Partner.</h2><p>Wenn Ihnen die Form zusagt, liegt die vollständige Darstellung geschrieben und versandbereit vor. Senden Sie einfach eine E-Mail, und sie gehört Ihnen.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">E-Mail senden</a></section>
+  <div class="signoff">Ein Medienpartner für jeden Markt und jedes Land</div>
+  <div class="foot">Magpie hat seinen Sitz in Virginia Beach und startet in Städten und Ländern auf der ganzen Welt.<br>Diese Seite ist privat und nicht gelistet.</div>
+  </div>
+  <div data-lang="en" hidden>
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">NOZ/mh:n <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>NOZ/mh:n MEDIEN</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">Northern Germany</div><h1>The North reads NOZ/mh:n's newspapers.<br><span class="grad">Here is the group's next revenue line.</span></h1><p class="sub">NOZ/mh:n MEDIEN is northern Germany's regional media group: the Neue Osnabrücker Zeitung, the sh:z and Flensburger Tageblatt titles and a set of local brands. Magpie is the local creator marketplace, and it runs on exactly what NOZ/mh:n already has, trusted local names and sales teams in every town.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">The Deal</div>
+  <section class="zerocard"><div class="zero">0 €</div><div class="zt">What NOZ/mh:n MEDIEN pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+  <section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to NOZ/mh:n MEDIEN</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie euro in in northern Germany</div><div class="note">Including businesses that sign up directly. If it is earned in in northern Germany, NOZ/mh:n MEDIEN shares in it. In in northern Germany, NOZ/mh:n MEDIEN owns the market with us, exclusively.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">Newspapers, digital and a sales team</div><div class="note">Promotion across the channels of NOZ/mh:n MEDIEN, and your teams offering Magpie alongside everything else they sell.</div></div></div>
+  <div class="seclabel">The Money in Creators</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">€718m</div><div class="lbl" style="font-size:15.5px;">forecast for influencer advertising in Germany in 2025</div><div class="note">Brands are moving real money to creators, inside €17.9 billion of digital advertising a year. Almost none of it is organized for local businesses.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">€17.9bn</div><div class="lbl">of digital advertising revenue in Germany</div><div class="note">In 2024, Europe's second-largest market. Digital is where the money is going, and creators are where the audiences are.</div></div><div class="card"><div class="big">27%</div><div class="lbl">of social media users have bought a product on an influencer's recommendation</div><div class="note">Half of all users follow influencers. The demand is there.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">And the audience is already listening to creators</div><div class="note" style="font-size:13.5px;">More than a quarter of social media users in Germany have bought something because an influencer recommended it. What local businesses have never had is an easy, local way in, sold by a name they already trust.</div></div>
+  <section class="model"><div class="mt">What it could mean for NOZ/mh:n MEDIEN</div><div class="rung"><div class="rungtag">The starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in in northern Germany</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">€200</span></div><div class="mrow"><span class="mk">Magpie revenue in in northern Germany, per year</span><span class="mv">€720k</span></div><div class="mtotal"><div class="n">€468k</div><div class="w">a year to NOZ/mh:n MEDIEN, at your 65% share</div></div><div class="mshare"><span class="sp">0.1%</span> of the roughly €718 million German influencer advertising market in 2025</div></div><div class="rung"><div class="rungtag">The higher end</div><div class="mrow"><span class="mk">Local businesses on Magpie in in northern Germany</span><span class="mv">1,200</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">€200</span></div><div class="mrow"><span class="mk">Magpie revenue in in northern Germany, per year</span><span class="mv">€2.88m</span></div><div class="mtotal"><div class="n">€1.87m</div><div class="w">a year to NOZ/mh:n MEDIEN, at your 65% share</div></div><div class="mshare"><span class="sp">0.4%</span> of the same market</div></div><div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above; the real figures depend on how fast the teams of NOZ/mh:n MEDIEN sell it, and they grow with every business added.</div></section>
+  <div class="src">Sources: Statista estimates for influencer advertising in Germany, as cited by BVDW (around €718 million for 2025). IAB Europe, 2024 AdEx Benchmark Report (€17.9 billion of digital advertising in Germany, 2024). Bitkom (27% of social media users have bought a product on an influencer's recommendation).</div>
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div><div class="note" style="font-size:13.5px;">Influencer advertising in Germany is forecast at around €718 million for 2025. That money is organized for national brands working with big creators, through agencies and platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own town. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest-growing slice of marketing spend passes local businesses by.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">NOZ/mh:n MEDIEN already holds the relationship</div><div class="note" style="font-size:13.5px;">NOZ/mh:n MEDIEN already holds the trust and the sales relationships with exactly those businesses. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser NOZ/mh:n MEDIEN already serves, recurring, at the 65% share of NOZ/mh:n MEDIEN. It keeps local marketing money working in in northern Germany instead of leaking to the platforms. This is brand new: for the first time, local businesses have a way into influencer and creator marketing that actually works for them, and in in northern Germany it exists only through NOZ/mh:n MEDIEN.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Local creators, measured on their local audience</div><div class="note" style="font-size:13.5px;">Take a business with one location in Osnabrück. Under the national model, it pays for an influencer whose followers are scattered across the country, with only a handful in Osnabrück, people who will never walk in. On Magpie, it books a creator whose followers are in Osnabrück, neighbors who can actually walk in the door. Magpie's creators are local, and Magpie shows the business how much of each creator's audience is local before it chooses. Creators are ranked on that local reach, not on their total follower count.</div></div>
+  <div class="seclabel">How It Works</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign</div><div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div></div>
+  <div class="seclabel">Who Is Behind Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">The company behind Magpie</div><div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div></div><div class="card"><div class="big">What Magpie is</div><div class="lbl">The local creator marketplace</div><div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">How the partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie euro in its markets, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase, and the partner can grow it market by market.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div></section>
+  <section class="close"><h2>This page was made for NOZ/mh:n MEDIEN.<br>Every market is one partner only.</h2><p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+  <div class="signoff">One media partner for every market or country</div>
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+</body>
+</html>

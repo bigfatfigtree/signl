@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La Dépêche du Midi × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button type="button" class="on" data-set="fr" onclick="setLang('fr')">Français</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+  <div data-lang="fr">
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">La Dépêche du Midi <span class="x">×</span> Magpie</div><div class="private">Une page privée, réalisée pour <b>La Dépêche du Midi</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">L'Occitanie</div><h1>L'Occitanie lit La Dépêche depuis des générations.<br><span class="grad">Voici sa prochaine source de revenus.</span></h1><p class="sub">Le Groupe La Dépêche du Midi est le groupe de presse de l'Occitanie : La Dépêche, Midi Libre et les titres régionaux que la région lit chaque jour. Magpie est la place de marché locale des créateurs, et elle fonctionne exactement sur ce que le groupe possède déjà : des noms locaux de confiance et des équipes commerciales dans chaque ville.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Voir la plateforme en vrai</span><span class="d">3 minutes</span></div></section>
+  <div class="watchlink">À voir à tout moment sur <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">L'Accord</div>
+  <section class="zerocard"><div class="zero">0 €</div><div class="zt">Ce que paie La Dépêche du Midi</div><div class="zs">Aucun frais initial. Aucun frais mensuel. Aucun coût d'aucune sorte.<br>Le seul argent qui circule, ce sont les abonnements payés par les entreprises.</div></section>
+  <section class="flow"><div class="step">Les entreprises locales paient des abonnements</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">pour La Dépêche du Midi</div></div><div class="b"><div class="n">35%</div><div class="w">pour Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">de chaque euro de Magpie en en Occitanie</div><div class="note">Y compris les entreprises qui s'inscrivent directement. Si c'est gagné en en Occitanie, La Dépêche du Midi en reçoit sa part. En en Occitanie, La Dépêche du Midi détient le marché avec nous, en exclusivité.</div></div><div class="card"><div class="big">Votre part</div><div class="lbl">Presse, digital et une équipe commerciale</div><div class="note">La promotion sur les supports de La Dépêche du Midi, et vos équipes qui proposent Magpie à côté de tout ce qu'elles vendent déjà.</div></div></div>
+  <div class="seclabel">L'Argent des Créateurs</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">587 M€</div><div class="lbl" style="font-size:15.5px;">investis en marketing d'influence en France en 2025</div><div class="note">Les marques déplacent de vrais budgets vers les créateurs, au sein de 12,4 milliards d'euros de publicité digitale par an. Presque rien de tout cela n'est organisé pour les entreprises locales.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">12,4 Md€</div><div class="lbl">de publicité digitale en France</div><div class="note">En 2025, en hausse de 11% sur un an. Le digital est là où va l'argent, et les créateurs sont là où sont les audiences.</div></div><div class="card"><div class="big">75%</div><div class="lbl">des consommateurs ont acheté un produit grâce à une campagne d'influence</div><div class="note">Et 69% font davantage confiance aux créateurs qu'à la publicité traditionnelle.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Et le public écoute déjà les créateurs</div><div class="note" style="font-size:13.5px;">Trois consommateurs sur quatre ont déjà acheté sous l'impulsion d'un créateur. Ce que les entreprises locales n'ont jamais eu, c'est une voie d'accès simple et locale, vendue par un nom auquel elles font déjà confiance.</div></div>
+  <section class="model"><div class="mt">Ce que cela pourrait signifier pour La Dépêche du Midi</div><div class="rung"><div class="rungtag">Le point de départ</div><div class="mrow"><span class="mk">Entreprises locales sur Magpie en en Occitanie</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">200 €</span></div><div class="mrow"><span class="mk">Revenus de Magpie en en Occitanie, par an</span><span class="mv">720 000 €</span></div><div class="mtotal"><div class="n">468 000 €</div><div class="w">par an pour La Dépêche du Midi, avec votre part de 65%</div></div><div class="mshare"><span class="sp">0,1%</span> du marché français du marketing d'influence de 2025, de 587 millions d'euros</div></div><div class="rung"><div class="rungtag">Le niveau supérieur</div><div class="mrow"><span class="mk">Entreprises locales sur Magpie en en Occitanie</span><span class="mv">1 200</span></div><div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">200 €</span></div><div class="mrow"><span class="mk">Revenus de Magpie en en Occitanie, par an</span><span class="mv">2,88 M€</span></div><div class="mtotal"><div class="n">1,87 M€</div><div class="w">par an pour La Dépêche du Midi, avec votre part de 65%</div></div><div class="mshare"><span class="sp">0,5%</span> du même marché</div></div><div class="mdisc">Modèle illustratif, et non une promesse. Les hypothèses sont les lignes ci-dessus ; les chiffres réels dépendent de la vitesse à laquelle les équipes de La Dépêche du Midi le vendront, et ils grandissent avec chaque entreprise ajoutée.</div></section>
+  <div class="src">Sources : ARPP et France Pub, étude sur les investissements en marketing d'influence, 2e édition, avril 2026 (587 millions d'euros en 2025). SRI, UDECAM et Oliver Wyman, Observatoire de l'e-pub (12,4 milliards d'euros de publicité digitale en 2025). Reech, étude 2025 (75% des consommateurs ont acheté un produit grâce à une campagne d'influence).</div>
+  <div class="seclabel">Pourquoi les Entreprises Locales Restent à l'Écart</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">L'argent des créateurs est organisé pour les marques nationales</div><div class="note" style="font-size:13.5px;">Les marques ont investi 587 millions d'euros en marketing d'influence en France en 2025. Cet argent est organisé pour des marques nationales qui travaillent avec de grands créateurs, via des agences et des plateformes. Une entreprise locale ne peut pas y accéder. Les tarifs sont fixés au nombre d'abonnés, sans aucun chiffre pour sa propre ville. Elle ne peut ni trouver ni évaluer les créateurs qui vivent près de chez elle. Elle n'a ni le personnel ni le temps de mener elle-même un marketing de créateurs. Et les droits d'utilisation sont un casse-tête juridique. La part des dépenses marketing qui croît le plus vite passe tout simplement à côté des entreprises locales.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">La Dépêche du Midi détient déjà la relation</div><div class="note" style="font-size:13.5px;">La Dépêche du Midi détient déjà la confiance et les relations commerciales avec exactement ces entreprises. Magpie est le produit que son équipe commerciale peut enfin leur vendre : un abonnement mensuel pour chaque annonceur local que La Dépêche du Midi sert déjà, récurrent, avec la part de 65% de La Dépêche du Midi. L'argent du marketing local continue de travailler en en Occitanie, au lieu de fuir vers les plateformes. C'est entièrement nouveau : pour la première fois, les entreprises locales disposent d'une voie d'accès au marketing d'influence et de créateurs qui fonctionne vraiment pour elles, et en en Occitanie, elle n'existe qu'à travers La Dépêche du Midi.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Des créateurs locaux, mesurés à leur audience locale</div><div class="note" style="font-size:13.5px;">Prenons une entreprise avec un seul établissement à Toulouse. Dans le modèle national, elle paie un influenceur dont les abonnés sont éparpillés dans tout le pays, avec seulement une poignée à Toulouse, des gens qui ne franchiront jamais sa porte. Sur Magpie, elle réserve un créateur dont les abonnés sont à Toulouse, des voisins qui peuvent réellement entrer. Les créateurs de Magpie sont locaux, et Magpie montre à l'entreprise quelle part de l'audience de chaque créateur est locale avant qu'elle choisisse. Les créateurs sont classés sur cette portée locale, et non sur leur nombre total d'abonnés.</div></div>
+  <div class="seclabel">Comment Ça Marche</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">L'entreprise voit de vrais chiffres locaux</div><div class="note">Chaque créateur montre combien de ses abonnés vivent réellement à proximité, avant que l'entreprise choisisse qui que ce soit. La portée locale d'abord, le nombre d'abonnés ensuite.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Elle réserve un créateur</div><div class="note">Le créateur se rend sur place, vit l'entreprise comme un client et publie pour l'audience locale qui le suit.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Elle obtient un retour qu'elle peut vraiment mesurer</div><div class="note">Un rapport simple : les publications, la portée et les clients comptés à partir d'elles. Jugé sur des chiffres, pas sur des promesses.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Gratuit</div><div class="lbl" style="font-size:15.5px;">La première campagne de l'entreprise</div><div class="note">L'entreprise continue d'inviter ou de payer le créateur. Magpie ne prend rien sur la première.</div></div>
+  <div class="seclabel">Qui Est Derrière Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Fondateur</div><div class="note" style="font-size:13.5px;">Jeff dirige la stratégie digitale d'entreprises de médias depuis plus de 12 ans. Il a lancé trois startups à lui et travaillé avec des entreprises du Fortune 100 et des influenceurs mondiaux. Magpie se situe à l'intersection de tout cela : le business des médias, le business des créateurs et le business local.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">La société derrière Magpie</div><div class="note">Magpie est construit et exploité par Extra Medium LLC, la société de Jeff, basée à Virginia Beach, en Virginie.</div></div><div class="card"><div class="big">Ce qu'est Magpie</div><div class="lbl">La place de marché locale des créateurs</div><div class="note">Les entreprises réservent des créateurs locaux vérifiés et approuvés, voient l'audience locale réelle de chaque créateur avant de choisir, les créateurs étant classés sur cette portée locale plutôt que sur leur nombre total d'abonnés, obtiennent un retour mesurable et ont les droits d'utilisation gérés pour elles.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Comment fonctionne le modèle de partenariat</div><div class="note" style="font-size:13.5px;">Magpie ouvre un marché à la fois, avec un seul partenaire média dans chacun. Le partenaire ne paie rien et perçoit 65% de chaque euro de Magpie dans ses marchés, y compris les entreprises qui s'inscrivent directement. La part du partenaire, c'est la promotion sur ses propres supports et son équipe commerciale qui propose Magpie à côté des autres actifs médias qu'elle vend. C'est un partage de revenus, pas un achat, et le partenaire peut le faire grandir marché par marché.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Des créateurs nous rejoignent chaque jour</div><div class="s">Lancement ville par ville, pays par pays <span class="dot">•</span> un partenaire média par marché</div></section>
+  <section class="close"><h2>Cette page a été réalisée pour La Dépêche du Midi.<br>La place de l'Occitanie est pour un seul partenaire.</h2><p>Si le format vous intéresse, le dossier complet est rédigé et prêt à être envoyé. Envoyez simplement un e-mail et il est à vous.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Envoyer un e-mail</a></section>
+  <div class="signoff">Un partenaire média pour chaque marché ou pays</div>
+  <div class="foot">Magpie est basé à Virginia Beach et se lance dans des villes et des pays du monde entier.<br>Cette page est privée et non référencée.</div>
+  </div>
+  <div data-lang="en" hidden>
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">La Dépêche du Midi <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>La Dépêche du Midi</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">Occitanie</div><h1>Occitanie has read La Dépêche for generations.<br><span class="grad">Here is its next revenue line.</span></h1><p class="sub">Groupe La Dépêche du Midi is the press group of Occitanie: La Dépêche, Midi Libre and the regional titles the region reads every day. Magpie is the local creator marketplace, and it runs on exactly what the group already has, trusted local names and sales teams in every town.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">The Deal</div>
+  <section class="zerocard"><div class="zero">0 €</div><div class="zt">What La Dépêche du Midi pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+  <section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to La Dépêche du Midi</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie euro in in Occitanie</div><div class="note">Including businesses that sign up directly. If it is earned in in Occitanie, La Dépêche du Midi shares in it. In in Occitanie, La Dépêche du Midi owns the market with us, exclusively.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">Press, digital and a sales team</div><div class="note">Promotion across the channels of La Dépêche du Midi, and your teams offering Magpie alongside everything else they sell.</div></div></div>
+  <div class="seclabel">The Money in Creators</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">€587m</div><div class="lbl" style="font-size:15.5px;">invested in influencer marketing in France in 2025</div><div class="note">Brands are moving real budgets to creators, inside €12.4 billion of digital advertising a year. Almost none of it is organized for local businesses.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">€12.4bn</div><div class="lbl">of digital advertising in France</div><div class="note">In 2025, up 11% year on year. Digital is where the money is going, and creators are where the audiences are.</div></div><div class="card"><div class="big">75%</div><div class="lbl">of consumers have bought a product driven by an influencer campaign</div><div class="note">And 69% trust content creators more than traditional advertising.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">And the audience is already listening to creators</div><div class="note" style="font-size:13.5px;">Three in four consumers have already bought on a creator's recommendation. What local businesses have never had is an easy, local way in, sold by a name they already trust.</div></div>
+  <section class="model"><div class="mt">What it could mean for La Dépêche du Midi</div><div class="rung"><div class="rungtag">The starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in in Occitanie</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">€200</span></div><div class="mrow"><span class="mk">Magpie revenue in in Occitanie, per year</span><span class="mv">€720k</span></div><div class="mtotal"><div class="n">€468k</div><div class="w">a year to La Dépêche du Midi, at your 65% share</div></div><div class="mshare"><span class="sp">0.1%</span> of the €587 million French influencer marketing market in 2025</div></div><div class="rung"><div class="rungtag">The higher end</div><div class="mrow"><span class="mk">Local businesses on Magpie in in Occitanie</span><span class="mv">1,200</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">€200</span></div><div class="mrow"><span class="mk">Magpie revenue in in Occitanie, per year</span><span class="mv">€2.88m</span></div><div class="mtotal"><div class="n">€1.87m</div><div class="w">a year to La Dépêche du Midi, at your 65% share</div></div><div class="mshare"><span class="sp">0.5%</span> of the same market</div></div><div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above; the real figures depend on how fast the teams of La Dépêche du Midi sell it, and they grow with every business added.</div></section>
+  <div class="src">Sources: ARPP and France Pub, influencer investment study, 2nd edition, April 2026 (€587 million in 2025). SRI, UDECAM and Oliver Wyman, Observatoire de l'e-pub (€12.4 billion of digital advertising in 2025). Reech, 2025 study (75% of consumers have bought a product driven by an influencer campaign).</div>
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div><div class="note" style="font-size:13.5px;">Brands invested €587 million in influencer marketing in France in 2025. That money is organized for national brands working with big creators, through agencies and platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own town. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest-growing slice of marketing spend passes local businesses by.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">La Dépêche du Midi already holds the relationship</div><div class="note" style="font-size:13.5px;">La Dépêche du Midi already holds the trust and the sales relationships with exactly those businesses. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser La Dépêche du Midi already serves, recurring, at the 65% share of La Dépêche du Midi. It keeps local marketing money working in in Occitanie instead of leaking to the platforms. This is brand new: for the first time, local businesses have a way into influencer and creator marketing that actually works for them, and in in Occitanie it exists only through La Dépêche du Midi.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Local creators, measured on their local audience</div><div class="note" style="font-size:13.5px;">Take a business with one location in Toulouse. Under the national model, it pays for an influencer whose followers are scattered across the country, with only a handful in Toulouse, people who will never walk in. On Magpie, it books a creator whose followers are in Toulouse, neighbors who can actually walk in the door. Magpie's creators are local, and Magpie shows the business how much of each creator's audience is local before it chooses. Creators are ranked on that local reach, not on their total follower count.</div></div>
+  <div class="seclabel">How It Works</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign</div><div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div></div>
+  <div class="seclabel">Who Is Behind Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">The company behind Magpie</div><div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div></div><div class="card"><div class="big">What Magpie is</div><div class="lbl">The local creator marketplace</div><div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">How the partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie euro in its markets, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase, and the partner can grow it market by market.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div></section>
+  <section class="close"><h2>This page was made for La Dépêche du Midi.<br>The Occitanie seat is one partner only.</h2><p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+  <div class="signoff">One media partner for every market or country</div>
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+</body>
+</html>

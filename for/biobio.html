@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radio Bío Bío × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button type="button" class="on" data-set="es" onclick="setLang('es')">Español</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+  <div data-lang="es">
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Radio Bío Bío <span class="x">×</span> Magpie</div><div class="private">Una página privada, hecha para <b>Radio Bío Bío</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">Desde Concepción para Chile</div><h1>Chile confía en Radio Bío Bío como en pocas voces.<br><span class="grad">Aquí está su siguiente línea de ingresos.</span></h1><p class="sub">Radio Bío Bío es la voz de radio más confiable de Chile, nacida en Concepción y escuchada en todo el país. Magpie es el mercado local de creadores, y funciona exactamente sobre lo que Radio Bío Bío ya tiene: un nombre de confianza y equipos que hablan con los negocios de cada ciudad.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Vea la plataforma en vivo</span><span class="d">3 minutos</span></div></section>
+  <div class="watchlink">Véalo cuando quiera en <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">El Acuerdo</div>
+  <section class="zerocard"><div class="zero">$0</div><div class="zt">Lo que paga Radio Bío Bío</div><div class="zs">Sin cuota inicial. Sin cuota mensual. Ningún costo de ningún tipo.<br>El único dinero que se mueve es el de las suscripciones que pagan los negocios.</div></section>
+  <section class="flow"><div class="step">Los negocios locales pagan suscripciones</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">para Radio Bío Bío</div></div><div class="b"><div class="n">35%</div><div class="w">para Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">de cada peso de Magpie en en el Biobío y Ñuble</div><div class="note">Incluidos los negocios que se registran directamente. Si se genera en en el Biobío y Ñuble, Radio Bío Bío participa en ello. En en el Biobío y Ñuble, Radio Bío Bío es dueño del mercado con nosotros, en exclusiva.</div></div><div class="card"><div class="big">Su parte</div><div class="lbl">Radio y un equipo de ventas</div><div class="note">Promoción en los canales de Radio Bío Bío y sus equipos ofreciendo Magpie junto a todo lo demás que venden.</div></div></div>
+  <div class="seclabel">El Dinero de los Creadores</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">US$63 M</div><div class="lbl" style="font-size:15.5px;">de publicidad con influencers en Chile, pronóstico para 2025</div><div class="note">Las marcas están moviendo dinero real a los creadores, dentro de $543.669 millones de pesos de inversión publicitaria digital en 2025. Casi nada de eso está organizado para los negocios locales.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">$543.669 M</div><div class="lbl">millones de pesos de inversión publicitaria digital en Chile</div><div class="note">En 2025 fue el 54,0% de la inversión en medios medida. Lo digital es hacia donde va el dinero, y los creadores son donde están las audiencias.</div></div><div class="card"><div class="big">81,7%</div><div class="lbl">de la población chilena está en redes sociales</div><div class="note">16,2 millones de identidades en redes sociales en octubre de 2025. La audiencia ya está ahí.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Y la audiencia ya escucha a los creadores</div><div class="note" style="font-size:13.5px;">Con 16,2 millones de personas en redes sociales, la demanda está demostrada. Lo que los negocios locales nunca han tenido es una vía fácil y local de entrada, vendida por un nombre en el que ya confían.</div></div>
+  <section class="model"><div class="mt">Lo que podría significar para Radio Bío Bío</div><div class="rung"><div class="rungtag">El punto de partida</div><div class="mrow"><span class="mk">Negocios locales en Magpie en en el Biobío y Ñuble</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Suscripción promedio, por mes</span><span class="mv">$200.000</span></div><div class="mrow"><span class="mk">Ingresos de Magpie en en el Biobío y Ñuble, por año</span><span class="mv">$720 millones</span></div><div class="mtotal"><div class="n">$468 millones</div><div class="w">al año para Radio Bío Bío, con su participación del 65%</div></div><div class="mshare"><span class="sp">1,2%</span> del mercado chileno de publicidad con influencers, de cerca de $60.000 millones de pesos</div></div><div class="rung"><div class="rungtag">El nivel más alto</div><div class="mrow"><span class="mk">Negocios locales en Magpie en en el Biobío y Ñuble</span><span class="mv">1.200</span></div><div class="mrow"><span class="mk">Suscripción promedio, por mes</span><span class="mv">$200.000</span></div><div class="mrow"><span class="mk">Ingresos de Magpie en en el Biobío y Ñuble, por año</span><span class="mv">$2.880 millones</span></div><div class="mtotal"><div class="n">$1.872 millones</div><div class="w">al año para Radio Bío Bío, con su participación del 65%</div></div><div class="mshare"><span class="sp">4,8%</span> del mismo mercado</div></div><div class="mdisc">Modelo ilustrativo, no una promesa. Los supuestos son las líneas de arriba; las cifras reales dependen de la rapidez con que vendan los equipos de Radio Bío Bío, y crecen con cada negocio que se suma.</div></section>
+  <div class="src">Fuentes: Statista, Influencer Advertising Chile (pronóstico de US$63,24 millones para 2025). AAM, Asociación Agencias de Medios (inversión digital de $543.669 millones de pesos en 2025, el 54,0% de la inversión en medios medida). DataReportal, Digital 2026: Chile (16,2 millones de identidades en redes sociales, octubre de 2025, el 81,7% de la población).</div>
+  <div class="seclabel">Por Qué los Negocios Locales Quedan Fuera</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">El dinero de los creadores está organizado para las marcas nacionales</div><div class="note" style="font-size:13.5px;">El gasto en publicidad con influencers en Chile se pronostica en US$63 millones para 2025, cerca de $60.000 millones de pesos. Ese dinero está organizado para marcas nacionales que trabajan con grandes creadores, a través de agencias y plataformas. Un negocio local no puede entrar. Los acuerdos se precian por número de seguidores, sin cifras de su propia ciudad. No puede encontrar ni evaluar a los creadores que viven ahí. No tiene personal, ni tiempo, para hacer marketing de creadores por su cuenta. Y los derechos de uso son un enredo legal. La parte del gasto en marketing que más rápido crece simplemente pasa de largo para los negocios locales.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Radio Bío Bío ya tiene la relación</div><div class="note" style="font-size:13.5px;">Radio Bío Bío ya tiene la confianza y las relaciones comerciales con exactamente esos negocios. Magpie es el producto que su equipo de ventas por fin puede venderles: una suscripción mensual para cada anunciante local al que Radio Bío Bío ya atiende, recurrente, con la participación del 65% de Radio Bío Bío. Mantiene el dinero del marketing local trabajando en en el Biobío y Ñuble, en lugar de fugarse a las plataformas. Es algo completamente nuevo: por primera vez, los negocios locales tienen una vía de entrada al marketing de influencers y creadores que de verdad funciona para ellos, y en en el Biobío y Ñuble existe solo a través de Radio Bío Bío.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Creadores locales, medidos por su audiencia local</div><div class="note" style="font-size:13.5px;">Piense en un negocio con un solo local en Concepción. Con el modelo nacional, paga por un influencer cuyos seguidores están repartidos por todo el país, con solo un puñado en Concepción, gente que nunca va a entrar por la puerta. En Magpie, contrata a un creador cuyos seguidores están en Concepción, vecinos que sí pueden entrar. Los creadores de Magpie son locales, y Magpie muestra al negocio cuánta audiencia de cada creador es local antes de que elija. Los creadores se ordenan por ese alcance local, no por su número total de seguidores.</div></div>
+  <div class="seclabel">Cómo Funciona</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">El negocio ve cifras locales reales</div><div class="note">Cada creador muestra cuántos de sus seguidores viven realmente cerca, antes de que el negocio elija a alguien. Primero el alcance local, después el número de seguidores.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Contrata a un creador</div><div class="note">El creador visita el negocio, lo vive como un cliente y publica para la audiencia local que lo sigue.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Recibe un retorno que sí puede medir</div><div class="note">Un informe simple: las publicaciones, el alcance y los clientes contados a partir de ellas. Se juzga por cifras, no por promesas.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Gratis</div><div class="lbl" style="font-size:15.5px;">La primera campaña del negocio</div><div class="note">El negocio sigue invitando o pagando al creador. Magpie no se queda con nada en la primera.</div></div>
+  <div class="seclabel">Quién Está Detrás de Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Fundador</div><div class="note" style="font-size:13.5px;">Jeff ha dirigido la estrategia digital de empresas de medios durante más de 12 años. Ha lanzado tres startups propias y ha trabajado con empresas Fortune 100 e influencers globales. Magpie está en la intersección de todo eso: el negocio de los medios, el negocio de los creadores y el negocio local.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">La empresa detrás de Magpie</div><div class="note">Magpie está construida y operada por Extra Medium LLC, la empresa de Jeff, con sede en Virginia Beach, Virginia.</div></div><div class="card"><div class="big">Qué es Magpie</div><div class="lbl">El mercado local de creadores</div><div class="note">Los negocios contratan creadores locales verificados y aprobados, ven la audiencia local real de cada creador antes de elegir, con los creadores ordenados por ese alcance local y no por su total de seguidores, obtienen un retorno que pueden medir y tienen los derechos de uso resueltos.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Cómo funciona el modelo de socio</div><div class="note" style="font-size:13.5px;">Magpie abre un mercado a la vez, con un solo socio de medios en cada uno. El socio no paga nada y se queda con el 65% de cada peso de Magpie en sus mercados, incluidos los negocios que se registran directamente. La parte del socio es la promoción en sus propios canales y su equipo de ventas ofreciendo Magpie junto a los demás activos de medios que vende. Es una participación en los ingresos, no una compra, y el socio puede crecer mercado a mercado.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creadores sumándose cada día</div><div class="s">Lanzando ciudad por ciudad, país por país <span class="dot">•</span> un socio de medios por mercado</div></section>
+  <section class="close"><h2>Esta página fue hecha para Radio Bío Bío.<br>El Biobío primero, y Chile entero como premio.</h2><p>Si el formato le interesa, el panorama completo está escrito y listo para enviarse. Solo envíe un correo y es suyo.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Enviar un correo</a></section>
+  <div class="signoff">Un socio de medios para cada mercado o país</div>
+  <div class="foot">Magpie tiene su sede en Virginia Beach y está lanzando en ciudades y países de todo el mundo.<br>Esta página es privada y no aparece en listados.</div>
+  </div>
+  <div data-lang="en" hidden>
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Radio Bío Bío <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>Radio Bío Bío</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">From Concepción to All of Chile</div><h1>Chile trusts Radio Bío Bío like few other voices.<br><span class="grad">Here is its next revenue line.</span></h1><p class="sub">Radio Bío Bío is Chile's most trusted radio voice, born in Concepción and heard across the whole country. Magpie is the local creator market, and it runs on exactly what Radio Bío Bío already has, a trusted name and teams that talk to the businesses of every town.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">The Deal</div>
+  <section class="zerocard"><div class="zero">$0</div><div class="zt">What Radio Bío Bío pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+  <section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to Radio Bío Bío</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie peso in in Biobío and Ñuble</div><div class="note">Including businesses that sign up directly. If it is earned in in Biobío and Ñuble, Radio Bío Bío shares in it. In in Biobío and Ñuble, Radio Bío Bío owns the market with us, exclusively.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">Radio and a sales team</div><div class="note">Promotion across the channels of Radio Bío Bío, and your teams offering Magpie alongside everything else they sell.</div></div></div>
+  <div class="seclabel">The Money in Creators</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">US$63m</div><div class="lbl" style="font-size:15.5px;">of influencer advertising in Chile, forecast for 2025</div><div class="note">Brands are moving real money to creators, inside CLP 543,669 million of digital advertising investment in 2025. Almost none of it is organized for local businesses.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">CLP 543,669m</div><div class="lbl">million pesos of digital advertising investment in Chile</div><div class="note">In 2025 it was 54.0% of measured media investment. Digital is where the money is going, and creators are where the audiences are.</div></div><div class="card"><div class="big">81.7%</div><div class="lbl">of Chile's population is on social media</div><div class="note">16.2 million social media user identities in October 2025. The audience is already there.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">And the audience is already listening to creators</div><div class="note" style="font-size:13.5px;">With 16.2 million people on social media, the demand is proven. What local businesses have never had is an easy, local way in, sold by a name they already trust.</div></div>
+  <section class="model"><div class="mt">What it could mean for Radio Bío Bío</div><div class="rung"><div class="rungtag">The starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in in Biobío and Ñuble</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">CLP 200,000</span></div><div class="mrow"><span class="mk">Magpie revenue in in Biobío and Ñuble, per year</span><span class="mv">CLP 720m</span></div><div class="mtotal"><div class="n">CLP 468m</div><div class="w">a year to Radio Bío Bío, at your 65% share</div></div><div class="mshare"><span class="sp">1.2%</span> of the Chilean influencer advertising market, around CLP 60 billion</div></div><div class="rung"><div class="rungtag">The higher end</div><div class="mrow"><span class="mk">Local businesses on Magpie in in Biobío and Ñuble</span><span class="mv">1,200</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">CLP 200,000</span></div><div class="mrow"><span class="mk">Magpie revenue in in Biobío and Ñuble, per year</span><span class="mv">CLP 2,880m</span></div><div class="mtotal"><div class="n">CLP 1,872m</div><div class="w">a year to Radio Bío Bío, at your 65% share</div></div><div class="mshare"><span class="sp">4.8%</span> of the same market</div></div><div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above; the real figures depend on how fast the teams of Radio Bío Bío sell it, and they grow with every business added.</div></section>
+  <div class="src">Sources: Statista, Influencer Advertising Chile (forecast of US$63.24 million for 2025). AAM, Asociación Agencias de Medios (digital investment of CLP 543,669 million in 2025, 54.0% of measured media investment). DataReportal, Digital 2026: Chile (16.2 million social media user identities, October 2025, 81.7% of the population).</div>
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div><div class="note" style="font-size:13.5px;">Influencer advertising spend in Chile is forecast at US$63 million for 2025, around CLP 60 billion. That money is organized for national brands working with big creators, through agencies and platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own town. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest-growing slice of marketing spend passes local businesses by.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Radio Bío Bío already holds the relationship</div><div class="note" style="font-size:13.5px;">Radio Bío Bío already holds the trust and the sales relationships with exactly those businesses. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser Radio Bío Bío already serves, recurring, at the 65% share of Radio Bío Bío. It keeps local marketing money working in in Biobío and Ñuble instead of leaking to the platforms. This is brand new: for the first time, local businesses have a way into influencer and creator marketing that actually works for them, and in in Biobío and Ñuble it exists only through Radio Bío Bío.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Local creators, measured on their local audience</div><div class="note" style="font-size:13.5px;">Take a business with one location in Concepción. Under the national model, it pays for an influencer whose followers are scattered across the country, with only a handful in Concepción, people who will never walk in. On Magpie, it books a creator whose followers are in Concepción, neighbors who can actually walk in the door. Magpie's creators are local, and Magpie shows the business how much of each creator's audience is local before it chooses. Creators are ranked on that local reach, not on their total follower count.</div></div>
+  <div class="seclabel">How It Works</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign</div><div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div></div>
+  <div class="seclabel">Who Is Behind Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">The company behind Magpie</div><div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div></div><div class="card"><div class="big">What Magpie is</div><div class="lbl">The local creator marketplace</div><div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">How the partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie peso in its markets, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase, and the partner can grow it market by market.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div></section>
+  <section class="close"><h2>This page was made for Radio Bío Bío.<br>Biobío first, and the whole of Chile as the prize.</h2><p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+  <div class="signoff">One media partner for every market or country</div>
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+</body>
+</html>

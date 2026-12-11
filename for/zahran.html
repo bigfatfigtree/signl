@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rede Centro América × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button type="button" class="on" data-set="pt" onclick="setLang('pt')">Português</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+  <div data-lang="pt">
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Rede Centro América <span class="x">×</span> Magpie</div><div class="private">Uma página privada, feita para a <b>Rede Centro América de Comunicação</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">Goiás e o Centro-Oeste</div><h1>Goiás assiste à TV Anhanguera há gerações.<br><span class="grad">Aqui está a próxima receita do grupo.</span></h1><p class="sub">A Rede Centro América de Comunicação é o grupo por trás da TV Anhanguera, de O Popular e de uma rede de emissoras em Goiás e no Centro-Oeste, nomes que fazem parte da vida da região. A Magpie é o mercado local de criadores, e funciona exatamente sobre o que o grupo já tem: nomes locais de confiança e equipes de vendas em cada cidade.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Veja a plataforma funcionando</span><span class="d">3 minutos</span></div></section>
+  <div class="watchlink">Assista quando quiser em <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">O Acordo</div>
+  <section class="zerocard"><div class="zero">R$0</div><div class="zt">O que Rede Centro América paga</div><div class="zs">Sem taxa inicial. Sem mensalidade. Nenhum custo de qualquer tipo.<br>O único dinheiro que se move é o das assinaturas pagas pelas empresas.</div></section>
+  <section class="flow"><div class="step">Empresas locais pagam assinaturas</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">para Rede Centro América</div></div><div class="b"><div class="n">35%</div><div class="w">para a Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">de cada real da Magpie em em Goiás e no Centro-Oeste</div><div class="note">Incluindo empresas que se cadastram diretamente. Se o valor é gerado em em Goiás e no Centro-Oeste, Rede Centro América participa dele. Em em Goiás e no Centro-Oeste, Rede Centro América é dono do mercado conosco, com exclusividade.</div></div><div class="card"><div class="big">A sua parte</div><div class="lbl">Televisão, rádio, jornais e uma equipe de vendas</div><div class="note">Divulgação nos canais de Rede Centro América e as suas equipes oferecendo a Magpie junto a tudo o que já vendem.</div></div></div>
+  <div class="seclabel">O Dinheiro dos Criadores</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">R$ 2,47 bi</div><div class="lbl" style="font-size:15.5px;">em publicidade com influenciadores no Brasil</div><div class="note">As marcas estão movendo dinheiro real para os criadores: foram US$ 458 milhões em 2024, dentro de R$ 42,7 bilhões de publicidade digital em 2025. Quase nada disso é organizado para empresas locais.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">R$ 42,7 bi</div><div class="lbl">de publicidade digital no Brasil</div><div class="note">Em 2025, com alta de 12,7% sobre o ano anterior. O digital é para onde o dinheiro vai, e os criadores são onde as audiências estão.</div></div><div class="card"><div class="big">70,4%</div><div class="lbl">da população brasileira está nas redes sociais</div><div class="note">150 milhões de identidades em redes sociais em outubro de 2025. A audiência já está lá.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">E a audiência já ouve os criadores</div><div class="note" style="font-size:13.5px;">Com 150 milhões de pessoas nas redes sociais, a demanda está demonstrada. O que as empresas locais nunca tiveram é um caminho fácil e local de entrada, vendido por um nome em que já confiam.</div></div>
+  <section class="model"><div class="mt">O que isso pode significar para Rede Centro América</div><div class="rung"><div class="rungtag">O ponto de partida</div><div class="mrow"><span class="mk">Empresas locais na Magpie em em Goiás e no Centro-Oeste</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Assinatura média, por mês</span><span class="mv">R$ 1.000</span></div><div class="mrow"><span class="mk">Receita da Magpie em em Goiás e no Centro-Oeste, por ano</span><span class="mv">R$ 3,6 mi</span></div><div class="mtotal"><div class="n">R$ 2,34 mi</div><div class="w">por ano para Rede Centro América, com a sua participação de 65%</div></div><div class="mshare"><span class="sp">0,1%</span> do mercado brasileiro de publicidade com influenciadores, de cerca de R$ 2,47 bilhões</div></div><div class="rung"><div class="rungtag">O patamar mais alto</div><div class="mrow"><span class="mk">Empresas locais na Magpie em em Goiás e no Centro-Oeste</span><span class="mv">1.200</span></div><div class="mrow"><span class="mk">Assinatura média, por mês</span><span class="mv">R$ 1.000</span></div><div class="mrow"><span class="mk">Receita da Magpie em em Goiás e no Centro-Oeste, por ano</span><span class="mv">R$ 14,4 mi</span></div><div class="mtotal"><div class="n">R$ 9,36 mi</div><div class="w">por ano para Rede Centro América, com a sua participação de 65%</div></div><div class="mshare"><span class="sp">0,6%</span> do mesmo mercado</div></div><div class="mdisc">Modelo ilustrativo, não é uma promessa. As premissas são as linhas acima; os números reais dependem da velocidade com que as equipes de Rede Centro América venderem, e crescem a cada empresa que entra.</div></section>
+  <div class="src">Fontes: Statista, Advertising in Brazil (investimento em publicidade com influenciadores de US$ 458,18 milhões em 2024). IAB Brasil e IBOPE, Digital AdSpend (R$ 42,7 bilhões de publicidade digital em 2025). DataReportal, Digital 2026: Brazil (150 milhões de identidades em redes sociais, outubro de 2025, 70,4% da população).</div>
+  <div class="seclabel">Por Que as Empresas Locais Ficam de Fora</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">O dinheiro dos criadores é organizado para marcas nacionais</div><div class="note" style="font-size:13.5px;">As marcas investiram US$ 458 milhões em publicidade com influenciadores no Brasil em 2024, cerca de R$ 2,47 bilhões. Esse dinheiro é organizado para marcas nacionais que trabalham com grandes criadores, por meio de agências e plataformas. Uma empresa local não consegue entrar. Os contratos são precificados pelo número de seguidores, sem nenhum número da sua própria cidade. Ela não consegue encontrar nem avaliar os criadores que moram lá. Não tem equipe, nem tempo, para fazer marketing de criadores por conta própria. E os direitos de uso são um emaranhado jurídico. A fatia do investimento em marketing que mais cresce simplesmente passa ao largo das empresas locais.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Rede Centro América já tem o relacionamento</div><div class="note" style="font-size:13.5px;">Rede Centro América já tem a confiança e o relacionamento comercial com exatamente essas empresas. A Magpie é o produto que a sua equipe de vendas finalmente pode oferecer a elas: uma assinatura mensal para cada anunciante local que Rede Centro América já atende, recorrente, com a participação de 65% de Rede Centro América. Isso mantém o dinheiro do marketing local trabalhando em em Goiás e no Centro-Oeste, em vez de vazar para as plataformas. É algo totalmente novo: pela primeira vez, as empresas locais têm um caminho para o marketing de influenciadores e criadores que realmente funciona para elas, e em em Goiás e no Centro-Oeste ele existe apenas por meio de Rede Centro América.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Criadores locais, medidos pela audiência local</div><div class="note" style="font-size:13.5px;">Pense em uma empresa com um único endereço em Goiânia. No modelo nacional, ela paga por um influenciador cujos seguidores estão espalhados por todo o país, com apenas um punhado em Goiânia, pessoas que nunca vão entrar pela porta. Na Magpie, ela contrata um criador cujos seguidores estão em Goiânia, vizinhos que realmente podem entrar. Os criadores da Magpie são locais, e a Magpie mostra à empresa quanto da audiência de cada criador é local antes de ela escolher. Os criadores são classificados por esse alcance local, e não pelo número total de seguidores.</div></div>
+  <div class="seclabel">Como Funciona</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A empresa vê números locais reais</div><div class="note">Cada criador mostra quantos dos seus seguidores realmente moram por perto, antes de a empresa escolher alguém. Alcance local primeiro, número de seguidores depois.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Ela contrata um criador</div><div class="note">O criador visita o local, vive a experiência como cliente e publica para a audiência local que o segue.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Ela recebe um retorno que dá para medir</div><div class="note">Um relatório simples: as publicações, o alcance e os clientes contados a partir delas. Julgado por números, não por promessas.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Grátis</div><div class="lbl" style="font-size:15.5px;">A primeira campanha da empresa</div><div class="note">A empresa ainda cobre a experiência ou paga o criador. A Magpie não fica com nada na primeira.</div></div>
+  <div class="seclabel">Quem Está por Trás da Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Fundador</div><div class="note" style="font-size:13.5px;">Jeff comanda a estratégia digital de empresas de mídia há mais de 12 anos. Ele lançou três startups próprias e trabalhou com empresas da Fortune 100 e influenciadores globais. A Magpie está na interseção de tudo isso: o negócio de mídia, o negócio de criadores e o negócio local.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">A empresa por trás da Magpie</div><div class="note">A Magpie é construída e operada pela Extra Medium LLC, a empresa de Jeff, sediada em Virginia Beach, Virgínia.</div></div><div class="card"><div class="big">O que é a Magpie</div><div class="lbl">O mercado local de criadores</div><div class="note">As empresas contratam criadores locais avaliados e aprovados, veem a audiência local real de cada criador antes de escolher, com os criadores classificados por esse alcance local e não pelo total de seguidores, acompanham um retorno que dá para medir e têm os direitos de uso resolvidos por elas.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Como funciona o modelo de parceria</div><div class="note" style="font-size:13.5px;">A Magpie abre um mercado de cada vez, com um único parceiro de mídia em cada um. O parceiro não paga nada e fica com 65% de cada real da Magpie nos seus mercados, incluindo empresas que se cadastram diretamente. A parte do parceiro é a divulgação nos seus próprios canais e a sua equipe de vendas oferecendo a Magpie junto aos outros produtos de mídia que vende. É uma participação na receita, não uma compra, e o parceiro pode crescer mercado a mercado.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Criadores entrando todos os dias</div><div class="s">Lançando cidade a cidade, país a país <span class="dot">•</span> um parceiro de mídia por mercado</div></section>
+  <section class="close"><h2>Esta página foi feita para a Rede Centro América.<br>A cadeira de Goiás é de um único parceiro.</h2><p>Se o formato fizer sentido para você, o panorama completo está escrito e pronto para enviar. Basta enviar um e-mail e ele é seu.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Enviar um e-mail</a></section>
+  <div class="signoff">Um parceiro de mídia para cada mercado ou país</div>
+  <div class="foot">A Magpie é sediada em Virginia Beach e está lançando em cidades e países ao redor do mundo.<br>Esta página é privada e não está listada.</div>
+  </div>
+  <div data-lang="en" hidden>
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Rede Centro América <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>Rede Centro América de Comunicação</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">Goiás and the Centro-Oeste</div><h1>Goiás has watched TV Anhanguera for generations.<br><span class="grad">Here is the group's next revenue line.</span></h1><p class="sub">Rede Centro América de Comunicação is the group behind TV Anhanguera, O Popular and a network of stations across Goiás and the Centro-Oeste, names that are part of life in the region. Magpie is the local creator market, and it runs on exactly what the group already has, trusted local names and sales teams in every town.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">The Deal</div>
+  <section class="zerocard"><div class="zero">R$0</div><div class="zt">What Rede Centro América pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+  <section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to Rede Centro América</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie real in in Goiás and the Centro-Oeste</div><div class="note">Including businesses that sign up directly. If it is earned in in Goiás and the Centro-Oeste, Rede Centro América shares in it. In in Goiás and the Centro-Oeste, Rede Centro América owns the market with us, exclusively.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">Television, radio, press and a sales team</div><div class="note">Promotion across the channels of Rede Centro América, and your teams offering Magpie alongside everything else they sell.</div></div></div>
+  <div class="seclabel">The Money in Creators</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">R$2.47bn</div><div class="lbl" style="font-size:15.5px;">of influencer advertising in Brazil</div><div class="note">Brands are moving real money to creators: US$458 million in 2024, inside R$42.7 billion of digital advertising in 2025. Almost none of it is organized for local businesses.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">R$42.7bn</div><div class="lbl">of digital advertising in Brazil</div><div class="note">In 2025, up 12.7% on the year before. Digital is where the money is going, and creators are where the audiences are.</div></div><div class="card"><div class="big">70.4%</div><div class="lbl">of Brazil's population is on social media</div><div class="note">150 million social media user identities in October 2025. The audience is already there.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">And the audience is already listening to creators</div><div class="note" style="font-size:13.5px;">With 150 million people on social media, the demand is proven. What local businesses have never had is an easy, local way in, sold by a name they already trust.</div></div>
+  <section class="model"><div class="mt">What it could mean for Rede Centro América</div><div class="rung"><div class="rungtag">The starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in in Goiás and the Centro-Oeste</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">R$1,000</span></div><div class="mrow"><span class="mk">Magpie revenue in in Goiás and the Centro-Oeste, per year</span><span class="mv">R$3.6m</span></div><div class="mtotal"><div class="n">R$2.34m</div><div class="w">a year to Rede Centro América, at your 65% share</div></div><div class="mshare"><span class="sp">0.1%</span> of the Brazilian influencer advertising market, around R$2.47 billion</div></div><div class="rung"><div class="rungtag">The higher end</div><div class="mrow"><span class="mk">Local businesses on Magpie in in Goiás and the Centro-Oeste</span><span class="mv">1,200</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">R$1,000</span></div><div class="mrow"><span class="mk">Magpie revenue in in Goiás and the Centro-Oeste, per year</span><span class="mv">R$14.4m</span></div><div class="mtotal"><div class="n">R$9.36m</div><div class="w">a year to Rede Centro América, at your 65% share</div></div><div class="mshare"><span class="sp">0.6%</span> of the same market</div></div><div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above; the real figures depend on how fast the teams of Rede Centro América sell it, and they grow with every business added.</div></section>
+  <div class="src">Sources: Statista, Advertising in Brazil (influencer advertising spend of US$458.18 million in 2024). IAB Brasil and IBOPE, Digital AdSpend (R$42.7 billion of digital advertising in 2025). DataReportal, Digital 2026: Brazil (150 million social media user identities, October 2025, 70.4% of the population).</div>
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div><div class="note" style="font-size:13.5px;">Brands spent US$458 million on influencer advertising in Brazil in 2024, around R$2.47 billion. That money is organized for national brands working with big creators, through agencies and platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own town. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest-growing slice of marketing spend passes local businesses by.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Rede Centro América already holds the relationship</div><div class="note" style="font-size:13.5px;">Rede Centro América already holds the trust and the sales relationships with exactly those businesses. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser Rede Centro América already serves, recurring, at the 65% share of Rede Centro América. It keeps local marketing money working in in Goiás and the Centro-Oeste instead of leaking to the platforms. This is brand new: for the first time, local businesses have a way into influencer and creator marketing that actually works for them, and in in Goiás and the Centro-Oeste it exists only through Rede Centro América.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Local creators, measured on their local audience</div><div class="note" style="font-size:13.5px;">Take a business with one location in Goiânia. Under the national model, it pays for an influencer whose followers are scattered across the country, with only a handful in Goiânia, people who will never walk in. On Magpie, it books a creator whose followers are in Goiânia, neighbors who can actually walk in the door. Magpie's creators are local, and Magpie shows the business how much of each creator's audience is local before it chooses. Creators are ranked on that local reach, not on their total follower count.</div></div>
+  <div class="seclabel">How It Works</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign</div><div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div></div>
+  <div class="seclabel">Who Is Behind Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">The company behind Magpie</div><div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div></div><div class="card"><div class="big">What Magpie is</div><div class="lbl">The local creator marketplace</div><div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">How the partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie real in its markets, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase, and the partner can grow it market by market.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div></section>
+  <section class="close"><h2>This page was made for Rede Centro América.<br>The Goiás seat is one partner only.</h2><p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+  <div class="signoff">One media partner for every market or country</div>
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+</body>
+</html>
