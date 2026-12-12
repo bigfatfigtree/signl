@@ -16,6 +16,87 @@ if (GA_ID) {
 }
 function trackEvent(name, params) { if (window.gtag) gtag('event', name, params || {}); }
 
+/* ---------- Heat maps (Microsoft Clarity) ----------
+   Jeff's call (2026-12-11): Clarity carries the heat maps
+   and session recordings for the public website; our own
+   first-party system below carries sources and conversions.
+   To activate: create the free Clarity project for
+   magpielocal.com at clarity.microsoft.com (signed in with
+   Jeff's Microsoft account) and paste the project ID between
+   the quotes below, then push. Until then, nothing loads.
+   The partner pages under /for/ are NEVER Clarity-tracked:
+   they stay on our own partner tracker only. */
+var CLARITY_ID = '';
+if (CLARITY_ID && window.location.pathname.indexOf('/for/') !== 0) {
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', CLARITY_ID);
+}
+
+/* ---------- Site traffic (first-party) ----------
+   One beacon per page view to our own app: a random visitor
+   id in a first-party cookie on the parent domain (mp_vid,
+   30 days) plus a per-visit id in session storage, the entry
+   referrer, the UTM parameters and the page path. The app
+   joins application starts and submissions back to the
+   visit through the visitor cookie, which is how Admin's
+   Site Traffic section knows which source produced which
+   signup. No fingerprinting, nothing cross-site. Partner
+   pages under /for/ are excluded: they run the partner
+   tracker only. */
+(function () {
+  try {
+    var path = window.location.pathname || '/';
+    if (path.indexOf('/for/') === 0 || path === '/for') return;
+    function rid() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return String(Date.now()) + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    }
+    function getCookie(n) {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+    var vid = getCookie('mp_vid');
+    if (!vid) { try { vid = window.localStorage.getItem('mp_vid') || ''; } catch (e) { vid = ''; } }
+    if (!vid) vid = rid();
+    try {
+      document.cookie = 'mp_vid=' + encodeURIComponent(vid) + '; Max-Age=2592000; Path=/; Domain=.magpielocal.com; SameSite=Lax; Secure';
+      window.localStorage.setItem('mp_vid', vid);
+    } catch (e) { /* storage or cookie unavailable: the visit still reports, unjoined */ }
+    var sid = '';
+    try {
+      sid = window.sessionStorage.getItem('mp_sid') || '';
+      if (!sid) { sid = rid(); window.sessionStorage.setItem('mp_sid', sid); }
+    } catch (e) { sid = rid(); }
+    var q = new URLSearchParams(window.location.search);
+    var payload = {
+      sid: sid, vid: vid, page: path,
+      referrer: document.referrer || '',
+      utm: { source: q.get('utm_source') || '', medium: q.get('utm_medium') || '', campaign: q.get('utm_campaign') || '' }
+    };
+    if (q.get('pvtest') === '1') payload.t = 1;
+    fetch('https://app.magpielocal.com/api/site-visit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload), keepalive: true
+    }).catch(function () { /* analytics never breaks a page */ });
+    // Conversion signals for the site's own forms (the
+    // business application form below): start and submit,
+    // carrying the same visitor id the app joins on.
+    window.mpSiteConversion = function (flow, stage) {
+      try {
+        var body = { flow: flow, stage: stage, vid: vid, sid: sid };
+        if (q.get('pvtest') === '1') body.t = 1;
+        fetch('https://app.magpielocal.com/api/site-conversion', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body), keepalive: true
+        }).catch(function () { /* analytics never breaks a form */ });
+      } catch (e) { /* analytics never breaks a form */ }
+    };
+  } catch (e) { /* analytics never breaks a page */ }
+})();
+
 // Shared JS: mobile nav + application forms. Forms submit to Netlify
 // (real lead capture on the deployed site). Success is shown only after
 // Netlify confirms the submission; a failure keeps the form in place and
@@ -80,6 +161,13 @@ function trackEvent(name, params) { if (window.gtag) gtag('event', name, params 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.getAttribute('data-sending') === '1') return;
+      // Site Traffic (2026-12-11): a business application
+      // submit attempt is the funnel's started event, once
+      // per form, however the send itself turns out.
+      if (form.getAttribute('data-signl-form') === 'business_applications' && !form.getAttribute('data-mp-started')) {
+        form.setAttribute('data-mp-started', '1');
+        if (window.mpSiteConversion) window.mpSiteConversion('business', 'started');
+      }
 
       var wrap = form.closest('.form-wrap');
       var success = wrap ? wrap.querySelector('.form-success') : null;
@@ -155,6 +243,9 @@ function trackEvent(name, params) { if (window.gtag) gtag('event', name, params 
         })
         .then(function () {
           trackEvent('form_submit', { form_name: formName });
+          // Site Traffic (2026-12-11): a confirmed business
+          // application is the funnel's submitted event.
+          if (isBusinessApplication && window.mpSiteConversion) window.mpSiteConversion('business', 'submitted');
           showSuccess();
         })
         .catch(function () { showError(); });
