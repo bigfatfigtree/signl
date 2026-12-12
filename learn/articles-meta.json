@@ -1691,5 +1691,15 @@
   "audience": "businesses",
   "dek": "Vancouver creators by neighborhood, from the West End to Commercial Drive and the North Shore: local audience share ranked over follower count.",
   "topic": "working-with-creators"
+ },
+ "the-creator-invoice-checklist.html": {
+  "audience": "creators",
+  "dek": "Nine lines on every invoice: a unique number, one priced line per deliverable, usage as its own line, and a written out due date.",
+  "topic": "rates-and-pay"
+ },
+ "austin-restaurants-best-way-to-work-with-local-creators.html": {
+  "audience": "businesses",
+  "dek": "Weeknight tables and food truck lines are the inventory: Austin creators booked by local reach, one clear deliverable, honest posts within 48 hours.",
+  "topic": "local-marketing"
  }
 }
