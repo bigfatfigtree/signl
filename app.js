@@ -26,7 +26,7 @@ function trackEvent(name, params) { if (window.gtag) gtag('event', name, params 
    the quotes below, then push. Until then, nothing loads.
    The partner pages under /for/ are NEVER Clarity-tracked:
    they stay on our own partner tracker only. */
-var CLARITY_ID = '';
+var CLARITY_ID = 'zrpra3ssqc';
 if (CLARITY_ID && window.location.pathname.indexOf('/for/') !== 0) {
   (function (c, l, a, r, i, t, y) {
     c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
