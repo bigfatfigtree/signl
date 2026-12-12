@@ -11,16 +11,21 @@ Standing rules for every `/for/<group>` partner page (Jeff, 2026-12-11):
   they already carry this standard.
 - **View tracking (Jeff, 2026-12-11, standing):** every `/for/` page (and
   `/watch`) carries the first-party view beacon as the last thing before
-  `</body>`, verbatim as below. It fires a view event on load and an engaged
-  event at five seconds to the app endpoint (Build -319/-320), with no
+  `</body>`, verbatim as below. Beacon v4 (Build -324) gives every view a
+  session: it fires a view event on load, an engaged event at five
+  seconds, a heartbeat every 15 seconds while the tab is visible, and a
+  final event when the page hides or closes, each carrying the session
+  id and the visitor's accumulated visible seconds, so the app knows how
+  long each view actually lasted (dwell is capped at 30 minutes). No
   cookies and no fingerprinting; views surface in the app's Admin under
-  Page Views, with approximate location (city level, never finer) and a
-  read marker for visits that stayed past the open. A page without the
-  beacon is not finished. The bench-8 generator emits it; clone sources
-  carry it.
+  Partner Viewer (the section was renamed from Page Views in -324; the
+  endpoint stays /admin/page-views), with approximate location (city
+  level, never finer) and the stay in plain words on the timeline. A
+  page without the beacon is not finished. The bench-8 generator emits
+  it; clone sources carry it.
   ```html
   <script>
-  (function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";function send(kind){try{var d=JSON.stringify({slug:s,kind:kind,referrer:document.referrer||"",t:T?1:0});if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);}catch(e){}})();
+  (function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
   </script>
   ```
 - **Company-only framing (Jeff, 2026-12-11, standing):** a `/for/` page carries
