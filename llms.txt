@@ -1534,6 +1534,7 @@ Eight US markets are defined by the full city lists below. These lists are Magpi
 - New York City, New York
 - Boston, Massachusetts
 - Charlottesville, Virginia
+- Honolulu, Hawaii
 
 ### United Kingdom
 
