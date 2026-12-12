@@ -1525,6 +1525,8 @@ Eight US markets are defined by the full city lists below. These lists are Magpi
 - San Juan, Puerto Rico
 - Fayetteville, North Carolina
 - Milwaukee, Wisconsin
+- New York City, New York
+- Boston, Massachusetts
 - Charlottesville, Virginia
 
 ### United Kingdom
@@ -1617,6 +1619,14 @@ Eight US markets are defined by the full city lists below. These lists are Magpi
 ### South Korea
 
 - Seoul
+
+### South Africa
+
+- Cape Town
+- Johannesburg
+- Durban
+- Pretoria
+- Stellenbosch
 
 New cities keep joining the list: anyone can sign up from any city at https://app.magpielocal.com, including cities not listed here, and unlisted sign-ups count toward opening their city.
 
