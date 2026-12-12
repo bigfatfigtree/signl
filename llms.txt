@@ -1634,6 +1634,15 @@ Eight US markets are defined by the full city lists below. These lists are Magpi
 - Durban
 - Pretoria
 - Stellenbosch
+- Gqeberha
+
+### Brazil
+
+- São Paulo
+
+### Colombia
+
+- Bogotá
 
 New cities keep joining the list: anyone can sign up from any city at https://app.magpielocal.com, including cities not listed here, and unlisted sign-ups count toward opening their city.
 
