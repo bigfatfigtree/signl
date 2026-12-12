@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grupo Jovem Pan × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button type="button" class="on" data-set="pt" onclick="setLang('pt')">Português</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+  <div data-lang="pt">
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Grupo Jovem Pan <span class="x">×</span> Magpie</div><div class="private">Uma página privada, feita para o <b>Grupo Jovem Pan</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">São Paulo, um só parceiro</div><h1>São Paulo ouve e assiste ao Grupo Jovem Pan.<br><span class="grad">Aqui está o mercado local que pode ser seu.</span></h1><p class="sub">O Grupo Jovem Pan é uma das grandes casas de mídia do Brasil: rádio, televisão e marcas digitais que alcançam o país inteiro, com equipes de vendas que já atendem os negócios de São Paulo todos os dias. A Magpie é o mercado local de criadores, e funciona exatamente sobre isso: marcas locais de confiança e as equipes que vendem para elas.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Veja a plataforma ao vivo</span><span class="d">3 minutos</span></div></section>
+  <div class="watchlink">Veja quando quiser em <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">O Acordo</div>
+  <section class="zerocard"><div class="zero">R$ 0</div><div class="zt">O que o Grupo Jovem Pan paga</div><div class="zs">Sem taxa inicial. Sem mensalidade. Nenhum custo de nenhum tipo.<br>O único dinheiro que se move é o das assinaturas que os negócios pagam.</div></section>
+  <section class="flow"><div class="step">Os negócios locais pagam assinaturas</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">para o Grupo Jovem Pan</div></div><div class="b"><div class="n">35%</div><div class="w">para a Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">de cada real da Magpie em São Paulo</div><div class="note">Incluindo os negócios que se cadastram diretamente. Se a receita é gerada em São Paulo, o Grupo Jovem Pan participa dela. O Grupo Jovem Pan é dono do mercado conosco em São Paulo, com exclusividade.</div></div><div class="card"><div class="big">Sua parte</div><div class="lbl">Rádio, televisão, digital e uma equipe de vendas</div><div class="note">Promoção nos canais do Grupo Jovem Pan e suas equipes oferecendo a Magpie junto com os demais ativos de mídia que vendem.</div></div></div>
+  <div class="seclabel">O Dinheiro dos Criadores</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">R$ 37,9 bi</div><div class="lbl" style="font-size:15.5px;">de publicidade digital no Brasil em 2024</div><div class="note">As marcas já investem R$ 37,9 bilhões por ano em publicidade digital no Brasil, e cerca de 53% disso vai para as redes sociais, onde vivem os criadores. Quase nada desse dinheiro está organizado para os negócios locais.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">R$ 26,3 bi</div><div class="lbl">o mercado publicitário total do Brasil em 2024</div><div class="note">Crescimento de 12,17% no ano. O Painel Cenp-Meios cobre apenas o investimento que passa por agências, então o mercado real é maior do que esse número.</div></div><div class="card"><div class="big grad">53%</div><div class="lbl">do investimento digital vai para as redes sociais</div><div class="note">Cerca de R$ 20 bilhões por ano. É para onde o dinheiro está indo, e os criadores são onde as audiências estão.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">E não existe um número oficial para o gasto com criadores</div><div class="note" style="font-size:13.5px;">Nem o Brasil nem São Paulo publicam um valor oficial de gasto com criadores, e esta página não vai inventar um. Como referência de um mercado comparável, as marcas nos Estados Unidos gastaram US$ 10,52 bilhões em parcerias com criadores em 2025, cerca de US$ 31 por pessoa. Ajustado pelo tamanho da população de São Paulo, isso daria algo em torno de US$ 380 milhões por ano. É uma estimativa feita a partir do número americano, ajustada pela população, e não um número medido no Brasil. A demanda está comprovada. O que os negócios locais nunca tiveram é uma forma fácil e local de entrar, vendida por um nome em que já confiam.</div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:34px;">R$ 1.149 / R$ 2.009 / R$ 4.019</div><div class="lbl" style="font-size:15.5px;">O que um negócio paga, por mês</div><div class="note">Três planos mensais para um negócio de São Paulo escolher. Esse preço é a assinatura do negócio, nunca um custo para o parceiro. O Grupo Jovem Pan não paga nada e fica com 65% de cada real.</div></div>
+  <section class="model"><div class="mt">O que isso pode significar para o Grupo Jovem Pan</div><div class="rung"><div class="rungtag">O ponto de partida</div><div class="mrow"><span class="mk">Negócios locais na Magpie em São Paulo</span><span class="mv">150</span></div><div class="mrow"><span class="mk">Assinatura média, por mês (plano de entrada)</span><span class="mv">R$ 1.149</span></div><div class="mrow"><span class="mk">Receita da Magpie em São Paulo, por ano</span><span class="mv">R$ 2.068.200</span></div><div class="mtotal"><div class="n">R$ 1.344.330</div><div class="w">por ano para o Grupo Jovem Pan, com sua participação de 65%</div></div><div class="mshare"><span class="sp">65%</span> de toda a receita da Magpie no mercado, incluindo os cadastros diretos</div></div><div class="rung"><div class="rungtag">O próximo nível</div><div class="mrow"><span class="mk">Negócios locais na Magpie em São Paulo</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Assinatura média, por mês (plano de entrada)</span><span class="mv">R$ 1.149</span></div><div class="mrow"><span class="mk">Receita da Magpie em São Paulo, por ano</span><span class="mv">R$ 4.136.400</span></div><div class="mtotal"><div class="n">R$ 2.688.660</div><div class="w">por ano para o Grupo Jovem Pan, com sua participação de 65%</div></div><div class="mshare"><span class="sp">65%</span> da mesma receita, que cresce a cada negócio que entra</div></div><div class="mdisc">Modelo ilustrativo, não é uma promessa. Os pressupostos são as linhas acima: 150 ou 300 negócios, uma assinatura média de R$ 1.149 por mês, que é o plano de entrada entre os planos publicados para negócios de R$ 1.149, R$ 2.009 e R$ 4.019, e a divisão de 65/35. Usar o plano de entrada como média mantém o modelo conservador. Os valores reais dependem da velocidade com que as equipes do Grupo Jovem Pan vendem, e crescem com cada negócio que se soma.</div></section>
+  <div class="src">Fontes: Painel Cenp-Meios, CENP, março de 2025 (mercado publicitário total de R$ 26,3 bilhões em 2024, alta de 12,17%; cobre apenas o investimento que passa por agências). Digital AdSpend 2025, IAB Brasil com Kantar IBOPE Media (publicidade digital de R$ 37,9 bilhões em 2024, alta de 8%; redes sociais com cerca de 53% do digital). eMarketer, março de 2025 (gasto com marketing de influência nos Estados Unidos de US$ 10,52 bilhões em 2025, usado apenas como referência de mercado comparável). Nenhuma fonte oficial publica um valor de gasto com criadores para o Brasil ou para São Paulo.</div>
+  <div class="seclabel">Por Que os Negócios Locais Ficam de Fora</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">O dinheiro dos criadores está organizado para as marcas nacionais</div><div class="note" style="font-size:13.5px;">Para começar com honestidade: não existe um número oficial de gasto com criadores no Brasil nem em São Paulo, então ninguém sabe o tamanho exato desse mercado. O que se sabe é o que está acima: R$ 37,9 bilhões em publicidade digital em 2024, com cerca de metade indo para as redes sociais. Esse dinheiro está organizado para marcas nacionais que trabalham com grandes criadores, por meio de agências e plataformas. Um negócio local não consegue entrar. Os acordos são precificados por número de seguidores, sem nenhuma cifra da sua própria cidade. Um negócio com um único endereço é convidado a pagar por um influenciador nacional cujos seguidores estão espalhados por todo o país, com apenas um punhado em São Paulo. Ele não consegue encontrar nem avaliar os criadores que moram ali. Não tem equipe, nem tempo, para fazer marketing com criadores por conta própria. E os direitos de uso são um emaranhado jurídico. A fatia do gasto de marketing que mais cresce simplesmente passa ao largo dos negócios locais.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">O Grupo Jovem Pan já tem a relação</div><div class="note" style="font-size:13.5px;">O Grupo Jovem Pan já tem a confiança e as relações comerciais com exatamente esses negócios. A Magpie é o produto que sua equipe de vendas finalmente pode vender a eles: uma assinatura mensal para cada anunciante local que o Grupo Jovem Pan já atende, recorrente, com a participação de 65% do Grupo Jovem Pan. Isso mantém o dinheiro do marketing local trabalhando em São Paulo, em vez de vazar para as plataformas. Os criadores da Magpie são locais, e cada um mostra a audiência que realmente tem em São Paulo antes de o negócio escolher. Eles são ordenados por esse alcance local, e não pelo número total de seguidores, então o negócio contrata alguém cujos seguidores são vizinhos que podem de fato entrar pela porta. É a primeira vez que os negócios locais têm uma forma de entrar que realmente funciona para eles, e em São Paulo ela existe somente através do Grupo Jovem Pan.</div></div>
+  <div class="seclabel">Como Funciona</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">O negócio vê números locais reais</div><div class="note">Cada criador mostra quantos dos seus seguidores realmente moram por perto, antes de o negócio escolher alguém. Primeiro o alcance local, depois o número de seguidores.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Ele contrata um criador</div><div class="note">O criador visita o negócio, vive a experiência como cliente e publica para a audiência local que o segue.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Ele recebe um retorno que consegue medir</div><div class="note">Um relatório simples: as publicações, o alcance e os clientes contados a partir delas. Julgado por números, não por promessas.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Grátis</div><div class="lbl" style="font-size:15.5px;">A primeira campanha do negócio</div><div class="note">O negócio continua recebendo ou pagando o criador. A Magpie não fica com nada na primeira campanha.</div></div>
+  <div class="seclabel">Quem Está Por Trás da Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Fundador</div><div class="note" style="font-size:13.5px;">Jeff comanda a estratégia digital de empresas de mídia há mais de 12 anos. Ele lançou três startups próprias e trabalhou com empresas da Fortune 100 e influenciadores globais. A Magpie está na interseção de tudo isso: o negócio de mídia, o negócio de criadores e o negócio local.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">A empresa por trás da Magpie</div><div class="note">A Magpie é construída e operada pela Extra Medium LLC, a empresa de Jeff, com sede em Virginia Beach, Virgínia.</div></div><div class="card"><div class="big">O que é a Magpie</div><div class="lbl">O mercado local de criadores</div><div class="note">Os negócios contratam criadores locais verificados e aprovados, veem a audiência local real de cada criador antes de escolher, com os criadores ordenados por esse alcance local e não pelo total de seguidores, recebem um retorno que conseguem medir e têm os direitos de uso resolvidos.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Como funciona o modelo de parceiro</div><div class="note" style="font-size:13.5px;">A Magpie abre um mercado de cada vez, com um único parceiro de mídia em cada um. O parceiro não paga nada e fica com 65% de cada real da Magpie no seu mercado, incluindo os negócios que se cadastram diretamente. A parte do parceiro é a promoção nos seus próprios canais e sua equipe de vendas oferecendo a Magpie junto com os demais ativos de mídia que vende. É uma participação na receita, não uma compra.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Criadores entrando todos os dias</div><div class="s">Lançando cidade por cidade, país por país <span class="dot">•</span> um parceiro de mídia por mercado</div></section>
+  <section class="close"><h2>Esta página foi feita para o Grupo Jovem Pan.<br>O lugar de São Paulo é de um único parceiro.</h2><p>Se o formato interessa, o panorama completo está escrito e pronto para ser enviado. Basta enviar um e-mail e ele é seu.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Enviar um e-mail</a></section>
+  <div class="signoff">Um parceiro de mídia para cada mercado ou país</div>
+  <div class="foot">A Magpie tem sede em Virginia Beach e está lançando em cidades e países ao redor do mundo.<br>Esta página é privada e não aparece em listagens.</div>
+  </div>
+  <div data-lang="en" hidden>
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Grupo Jovem Pan <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>Grupo Jovem Pan</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">São Paulo, One Partner</div><h1>São Paulo listens to and watches Grupo Jovem Pan.<br><span class="grad">Here is the local market it can own next.</span></h1><p class="sub">Grupo Jovem Pan is one of Brazil's major media houses: radio, television and digital brands that reach the whole country, with sales teams who already call on businesses across São Paulo every day. Magpie is the local creator market, and it runs on exactly that: trusted local brands and the teams who sell for them.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">The Deal</div>
+  <section class="zerocard"><div class="zero">R$ 0</div><div class="zt">What Grupo Jovem Pan pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+  <section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to Grupo Jovem Pan</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie real in São Paulo</div><div class="note">Including businesses that sign up directly. If it is earned in São Paulo, Grupo Jovem Pan shares in it. Grupo Jovem Pan owns the market with us in São Paulo, exclusively.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">Radio, television, digital and a sales team</div><div class="note">Promotion across the channels of Grupo Jovem Pan, and your teams offering Magpie alongside the other media assets they sell.</div></div></div>
+  <div class="seclabel">The Money in Creators</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">R$ 37.9B</div><div class="lbl" style="font-size:15.5px;">of digital advertising in Brazil in 2024</div><div class="note">Brands already invest R$ 37.9 billion a year in digital advertising in Brazil, and roughly 53% of it goes to social media, where creators live. Almost none of that money is organized for local businesses.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">R$ 26.3B</div><div class="lbl">Brazil's total advertising market in 2024</div><div class="note">Up 12.17% on the year. The Cenp-Meios panel covers only spend that passes through agencies, so the real market is larger than this figure.</div></div><div class="card"><div class="big grad">53%</div><div class="lbl">of digital spend goes to social media</div><div class="note">About R$ 20 billion a year. That is where the money is going, and creators are where the audiences are.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">And there is no official creator spend figure</div><div class="note" style="font-size:13.5px;">Neither Brazil nor São Paulo publishes an official creator spend figure, and this page will not invent one. As a comparable market benchmark, US brands spent $10.52 billion on creator partnerships in 2025, about $31 per person. Scaled to the population of São Paulo, that would be roughly $380 million a year. That is an estimate scaled from the US figure by population, not a measured Brazilian number. The demand is proven. What local businesses have never had is an easy, local way in, sold by a name they already trust.</div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:34px;">R$ 1,149 / R$ 2,009 / R$ 4,019</div><div class="lbl" style="font-size:15.5px;">What a business pays, per month</div><div class="note">Three monthly plans a São Paulo business can choose from. That pricing is the business's subscription, never a partner cost. Grupo Jovem Pan pays nothing and takes 65% of every real.</div></div>
+  <section class="model"><div class="mt">What it could mean for Grupo Jovem Pan</div><div class="rung"><div class="rungtag">The starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in São Paulo</span><span class="mv">150</span></div><div class="mrow"><span class="mk">Average subscription, per month (entry tier)</span><span class="mv">R$ 1,149</span></div><div class="mrow"><span class="mk">Magpie revenue in São Paulo, per year</span><span class="mv">R$ 2,068,200</span></div><div class="mtotal"><div class="n">R$ 1,344,330</div><div class="w">a year to Grupo Jovem Pan, at your 65% share</div></div><div class="mshare"><span class="sp">65%</span> of all Magpie revenue in the market, including direct signups</div></div><div class="rung"><div class="rungtag">The next rung</div><div class="mrow"><span class="mk">Local businesses on Magpie in São Paulo</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Average subscription, per month (entry tier)</span><span class="mv">R$ 1,149</span></div><div class="mrow"><span class="mk">Magpie revenue in São Paulo, per year</span><span class="mv">R$ 4,136,400</span></div><div class="mtotal"><div class="n">R$ 2,688,660</div><div class="w">a year to Grupo Jovem Pan, at your 65% share</div></div><div class="mshare"><span class="sp">65%</span> of the same revenue, growing with every business added</div></div><div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above: 150 or 300 businesses, an average subscription of R$ 1,149 a month, which is the entry tier inside the published R$ 1,149, R$ 2,009 and R$ 4,019 business plans, and the 65/35 split. Using the entry tier as the average keeps the model conservative. The real figures depend on how fast the teams of Grupo Jovem Pan sell it, and they grow with every business added.</div></section>
+  <div class="src">Sources: Painel Cenp-Meios, CENP, March 2025 (total advertising market of R$ 26.3 billion in 2024, up 12.17%; covers agency-passed spend only). Digital AdSpend 2025, IAB Brasil with Kantar IBOPE Media (digital advertising of R$ 37.9 billion in 2024, up 8%; social media at roughly 53% of digital). eMarketer, March 2025 (US influencer marketing spend of $10.52 billion in 2025, used only as a comparable market benchmark). No official source publishes a creator spend figure for Brazil or São Paulo.</div>
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div><div class="note" style="font-size:13.5px;">To be plain about it: there is no official creator spend figure for Brazil or for São Paulo, so nobody knows the exact size of that market. What is known is above: R$ 37.9 billion of digital advertising in 2024, with about half of it going to social media. That money is organized for national brands working with big creators, through agencies and platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own city. A business with one location is asked to pay for a national influencer whose followers are scattered across the whole country, with only a handful in São Paulo. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest-growing slice of marketing spend passes local businesses by.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Grupo Jovem Pan already holds the relationship</div><div class="note" style="font-size:13.5px;">Grupo Jovem Pan already holds the trust and the sales relationships with exactly those businesses. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser Grupo Jovem Pan already serves, recurring, at the 65% share of Grupo Jovem Pan. It keeps local marketing money working in São Paulo instead of leaking to the platforms. Magpie's creators are local, and each one shows the audience they actually have in São Paulo before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbors who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in São Paulo it exists only through Grupo Jovem Pan.</div></div>
+  <div class="seclabel">How It Works</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign</div><div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div></div>
+  <div class="seclabel">Who Is Behind Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">The company behind Magpie</div><div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div></div><div class="card"><div class="big">What Magpie is</div><div class="lbl">The local creator marketplace</div><div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">How the partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie dollar in its market, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div></section>
+  <section class="close"><h2>This page was made for Grupo Jovem Pan.<br>The São Paulo seat is one partner only.</h2><p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+  <div class="signoff">One media partner for every market or country</div>
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+}
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
