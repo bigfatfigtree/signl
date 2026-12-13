@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mediengruppe Bayern × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Mediengruppe Bayern <span class="x">×</span> Magpie</div>
+    <div class="private">Eine private Seite, erstellt für die <b>Mediengruppe Bayern</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Bayern, ein Partner</div>
+    <h1>Bayern liest und hört die Titel der Mediengruppe Bayern.<br><span class="grad">Hier ist der lokale Markt, den sie als Nächstes besitzen kann.</span></h1>
+    <p class="sub">Die Mediengruppe Bayern ist ein familiengeführtes Haus und nach der Übernahme der Mediengruppe Oberfranken im November 2025 der größte regionale Verlag Bayerns. Ihre Titel erreichen die Menschen in Regensburg, Ingolstadt, Passau, Bamberg, Coburg, im Raum Bayreuth, in Bad Kissingen und in weiten Teilen Bayerns außerhalb Münchens. Magpie ist der lokale Creator Marktplatz, und er läuft genau über das, was die Gruppe bereits hat: vertraute lokale Namen und Vertriebsteams in jeder Stadt.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Die Plattform live sehen</span><span class="d">3 Minuten</span></div>
+  </section>
+  <div class="watchlink">Jederzeit ansehen unter <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Das Angebot</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">Was die Mediengruppe Bayern zahlt</div>
+    <div class="zs">Keine Vorabgebühr. Keine Monatsgebühr. Keine Kosten jeglicher Art.<br>Das einzige Geld, das fließt, sind die Abonnements der Unternehmen.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Lokale Unternehmen zahlen Abonnements</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">an die Mediengruppe Bayern</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">an Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">von jedem Magpie Euro in ihren bayerischen Märkten</div>
+      <div class="note">Einschließlich der Unternehmen, die sich direkt anmelden. Was in diesen Märkten verdient wird, daran hat die Gruppe Anteil. Die Mediengruppe Bayern besitzt den Markt mit uns, exklusiv.</div>
+    </div>
+    <div class="card">
+      <div class="big">Ihre Seite</div>
+      <div class="lbl">Werbereichweite und ein Vertriebsteam</div>
+      <div class="note">Werbegewicht auf den eigenen Kanälen der Gruppe und ihre Vertriebsteams, die Magpie neben den anderen Medienprodukten anbieten, die sie verkaufen.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Das Geld in Creators</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">27,88 Mrd. €</div>
+    <div class="lbl" style="font-size:15.5px;">Netto Werbeeinnahmen in Deutschland</div>
+    <div class="note">Online steht für 56,6 Prozent davon. Das sind nationale Zahlen des ZAW für 2025, eine veröffentlichte regionale Aufteilung gibt es nicht. Der größte Teil dieses Online Geldes geht an globale Plattformen, nicht an lokale Medien oder lokale Unternehmen.</div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€183 / €321 / €643</div>
+    <div class="lbl" style="font-size:15.5px;">Was ein Unternehmen zahlt, pro Monat</div>
+    <div class="note">Drei monatliche Tarife, aus denen ein Unternehmen wählen kann, umgerechnet aus den Gründungspreisen von US$199, US$349 und US$699 bei einem angenommenen Kurs von €0,92 pro US$1. Diese Preise sind das Abonnement des Unternehmens, niemals Kosten für den Partner. Die Mediengruppe Bayern zahlt nichts und erhält 65 Prozent von jedem Euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Was es für die Mediengruppe Bayern bedeuten könnte</div>
+    <div class="rung">
+      <div class="rungtag">Der Ausgangspunkt</div>
+      <div class="mrow"><span class="mk">Lokale Unternehmen auf Magpie in ihren Märkten</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Abonnement, pro Monat</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Magpie Umsatz in ihren Märkten, pro Jahr</span><span class="mv">€658.800</span></div>
+      <div class="mtotal"><div class="n">€428.220</div><div class="w">pro Jahr an die Mediengruppe Bayern, bei ihrem Anteil von 65%</div></div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Die nächste Stufe</div>
+      <div class="mrow"><span class="mk">Lokale Unternehmen auf Magpie in ihren Märkten</span><span class="mv">1.000</span></div>
+      <div class="mrow"><span class="mk">Abonnement, pro Monat</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Magpie Umsatz in ihren Märkten, pro Jahr</span><span class="mv">€2.196.000</span></div>
+      <div class="mtotal"><div class="n">€1.427.400</div><div class="w">pro Jahr an die Mediengruppe Bayern, bei ihrem Anteil von 65%</div></div>
+    </div>
+    <div class="mdisc">Illustratives Modell, kein Versprechen. Die Annahmen stehen in den Zeilen oben: 300 oder 1.000 Unternehmen, ein Abonnement von €183 pro Monat auf der untersten Stufe der veröffentlichten Gründungstarife, und die Aufteilung von 65 zu 35. Die tatsächlichen Zahlen hängen davon ab, wie schnell die Vertriebsteams der Gruppe Magpie verkaufen, und sie wachsen mit jedem Unternehmen, das hinzukommt.</div>
+  </section>
+
+  <div class="src">Quellen: ZAW, Werbemarkt 2025 (Netto Werbeeinnahmen in Deutschland von 27,88 Mrd. Euro, Online Anteil 56,6 Prozent, nationale Zahlen ohne veröffentlichte regionale Aufteilung). Wechselkurs Annahme €0,92 pro US$1 für die Tarif Umrechnung.</div>
+
+  <div class="seclabel">Warum lokale Unternehmen außen vor bleiben</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Das Creator Geld ist für nationale Marken organisiert</div>
+    <div class="note" style="font-size:13.5px;">Creator Ausgaben sind für nationale Marken organisiert, die mit großen Creators arbeiten, über Agenturen und globale Plattformen. Ein lokales Unternehmen kann daran nicht teilnehmen. Preise richten sich nach Follower Zahlen, ohne Zahlen für die eigene Stadt oder Region. Ein Unternehmen mit einem Standort soll für einen nationalen Influencer zahlen, dessen Follower überall verstreut sind und von denen nur wenige in seiner eigenen Stadt leben. Es kann die Creators, die dort leben, weder finden noch prüfen. Es hat kein Personal und keine Zeit, Creator Marketing selbst zu betreiben. Und die Nutzungsrechte sind ein rechtliches Durcheinander. Der am schnellsten wachsende Teil der Marketingausgaben geht an lokalen Unternehmen vorbei.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Die Mediengruppe Bayern hält bereits die Beziehung</div>
+    <div class="note" style="font-size:13.5px;">Die Mediengruppe Bayern hält bereits das Vertrauen und die Vertriebsbeziehungen zu genau diesen Unternehmen, über ihre Titel in Regensburg, Ingolstadt, Passau, Bamberg, Coburg, im Raum Bayreuth, in Bad Kissingen und in weiten Teilen Bayerns außerhalb Münchens. Magpie ist das Produkt, das ihre Vertriebsteams ihnen endlich verkaufen können: ein monatliches Abonnement für jeden lokalen Werbekunden, den die Gruppe bereits betreut, wiederkehrend, mit einem Anteil von 65% für die Gruppe. So bleibt lokales Marketinggeld in Bayern, statt an die globalen Plattformen zu fließen. Die Creators von Magpie sind lokal, und jeder zeigt das Publikum, das er tatsächlich in seiner eigenen Stadt hat, bevor ein Unternehmen eine Wahl trifft. Sie werden nach dieser lokalen Reichweite gereiht, nicht nach ihrer gesamten Follower Zahl, also bucht ein Unternehmen jemanden, dessen Follower Nachbarn sind, die tatsächlich zur Tür hereinkommen können. Zum ersten Mal haben lokale Unternehmen einen Weg, der für sie wirklich funktioniert, und in diesen Märkten gibt es ihn nur über die Mediengruppe Bayern.</div>
+  </div>
+
+  <div class="seclabel">So funktioniert es</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Ein Unternehmen sieht echte lokale Zahlen</div>
+    <div class="note">Jeder Creator zeigt, wie viele seiner Follower tatsächlich in der Nähe leben, bevor das Unternehmen jemanden auswählt. Lokale Reichweite zuerst, Follower Zahl danach.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Es bucht einen Creator</div>
+    <div class="note">Der Creator besucht das Unternehmen, erlebt es wie ein Kunde und postet darüber für das lokale Publikum, das ihm folgt.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Es erhält einen ROI, den es wirklich prüfen kann</div>
+    <div class="note">Ein einfacher Bericht: die Posts, die Reichweite und die Kunden, die daraus gezählt wurden. Beurteilt nach Zahlen, nicht nach Versprechen.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Kostenlos</div>
+    <div class="lbl" style="font-size:15.5px;">Die erste Kampagne eines Unternehmens ist kostenlos</div>
+    <div class="note">Das Unternehmen vergütet oder bezahlt den Creator weiterhin. Magpie nimmt bei der ersten Kampagne nichts.</div>
+  </div>
+
+  <div class="seclabel">Wer hinter Magpie steht</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff betreibt seit über 12 Jahren digitale Strategie für Medienunternehmen. Er hat drei eigene Startups gegründet und mit Fortune 100 Unternehmen und globalen Influencern gearbeitet. Magpie steht an der Schnittstelle von allem: dem Mediengeschäft, dem Creator Geschäft und dem lokalen Unternehmen.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Das Unternehmen hinter Magpie</div>
+      <div class="note">Magpie wird von Extra Medium LLC gebaut und betrieben, Jeffs Unternehmen mit Sitz in Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Was Magpie ist</div>
+      <div class="lbl">Der lokale Creator Marktplatz</div>
+      <div class="note">Unternehmen buchen geprüfte, freigegebene lokale Creators, sehen das tatsächliche lokale Publikum jedes Creators, bevor sie wählen, wobei Creators nach dieser lokalen Reichweite gereiht werden statt nach der gesamten Follower Zahl, erhalten einen ROI, den sie verfolgen können, und die Nutzungsrechte werden für sie geregelt.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">So funktioniert das Partnermodell</div>
+    <div class="note" style="font-size:13.5px;">Magpie eröffnet einen Markt nach dem anderen, mit einem Medienpartner in jedem Markt. Der Partner zahlt nichts und erhält 65% von jedem Magpie Euro in seinem Markt, einschließlich der Unternehmen, die sich direkt anmelden. Die Seite des Partners ist Werbung auf den eigenen Kanälen und sein Vertriebsteam, das Magpie neben den anderen Medienprodukten anbietet, die es verkauft. Es ist eine Umsatzbeteiligung, kein Kauf.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">Die Plattform läuft heute in Euro, die Mediengruppe Bayern finanziert also keine Währungsumstellung.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators kommen jeden Tag hinzu</div>
+    <div class="s">Start Stadt für Stadt, Land für Land <span class="dot">•</span> ein Medienpartner pro Markt</div>
+  </section>
+
+  <section class="close">
+    <h2>Diese Seite wurde für die Mediengruppe Bayern erstellt.<br>Der bayerische Sitz ist nur für einen Partner vorgesehen.</h2>
+    <p>Wenn Sie die Form davon interessiert, liegt das vollständige Bild schriftlich vor und kann Ihnen zugesandt werden. Senden Sie einfach eine E-Mail und es gehört Ihnen.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Ein Medienpartner für jeden Markt oder jedes Land</div>
+
+  <div class="foot">Magpie hat seinen Sitz in Virginia Beach und startet in Städten und Ländern auf der ganzen Welt.<br>Diese Seite ist privat und nicht gelistet.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
