@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Russmedia × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Russmedia <span class="x">×</span> Magpie</div>
+    <div class="private">Eine private Seite, erstellt für <b>Russmedia</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Westösterreich, ein Partner</div>
+    <h1>Innsbruck, Tirol und Vorarlberg hören und lesen Russmedia.<br><span class="grad">Hier ist der lokale Markt, der als Nächstes dazugehören kann.</span></h1>
+    <p class="sub">Russmedia ist das Medienhaus des Westens: die Vorarlberger Nachrichten, die Tiroler Tageszeitung und starke digitale Marken, mit Verkaufsteams, die die Betriebe in Innsbruck, Bregenz, Dornbirn und ganz Tirol und Vorarlberg schon heute betreuen. Magpie ist der lokale Creator Marktplatz, und er läuft genau darüber: ein vertrauter lokaler Name und das Verkaufsteam dahinter.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Die Plattform live sehen</span><span class="d">3 Minuten</span></div>
+  </section>
+  <div class="watchlink">Jederzeit ansehen unter <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Die Vereinbarung</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">Was Russmedia zahlt</div>
+    <div class="zs">Keine Startgebühr. Keine Monatsgebühr. Keine Kosten irgendwelcher Art.<br>Das einzige Geld, das sich bewegt, sind die Abonnements der Betriebe.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Lokale Betriebe zahlen Abonnements</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">an Russmedia</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">an Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">von jedem Magpie Euro in Westösterreich</div>
+      <div class="note">Auch von Betrieben, die sich direkt anmelden. Wird es in Westösterreich verdient, ist Russmedia daran beteiligt. Russmedia besitzt den Markt mit uns, exklusiv, für Innsbruck und Tirol sowie Bregenz, Dornbirn und Vorarlberg, mit einer einzigen Unterschrift für ganz Westösterreich.</div>
+    </div>
+    <div class="card">
+      <div class="big">Ihre Seite</div>
+      <div class="lbl">Werbegewicht und ein Verkaufsteam</div>
+      <div class="note">Werbegewicht auf den Kanälen von Russmedia, und das Verkaufsteam bietet Magpie zusammen mit den anderen Medienprodukten an, die es verkauft.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Das Geld bei den Creators</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">86%</div>
+    <div class="lbl" style="font-size:15.5px;">der digitalen Werbeausgaben Österreichs verlassen das Land</div>
+    <div class="note">Von 3,24 Milliarden Euro digitaler Werbung in Österreich fließen 86 Prozent an internationale Plattformen ab. Nur rund 266 Millionen Euro bleiben bei österreichischen Publishern. Der gesamte Werbemarkt liegt bei rund 7,7 Milliarden Euro.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">€3,24 Mrd.</div>
+      <div class="lbl">digitale Werbeausgaben in Österreich</div>
+      <div class="note">Digital ist der Teil des Marktes, der wächst, und Creators sind dort, wo die Aufmerksamkeit ist.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">€266 Mio.</div>
+      <div class="lbl">bleiben bei österreichischen Publishern</div>
+      <div class="note">Der Rest geht an internationale Plattformen. Genau dieses Geld kann ein lokales Abo Produkt zurück in die Region holen.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€183 / €321 / €643</div>
+    <div class="lbl" style="font-size:15.5px;">Was ein Betrieb zahlt, pro Monat</div>
+    <div class="note">Drei Monatspläne, aus denen ein Betrieb in Westösterreich wählen kann, umgerechnet aus den Standard Gründungspreisen von US$199, US$349 und US$699 bei einem angenommenen Kurs von €0,92 pro US$1. Dieser Preis ist das Abonnement des Betriebs, niemals ein Preis für den Partner. Russmedia zahlt nichts und erhält 65 Prozent von jedem Euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Was es für Russmedia bedeuten könnte</div>
+    <div class="rung">
+      <div class="rungtag">Der Ausgangspunkt</div>
+      <div class="mrow"><span class="mk">Lokale Betriebe auf Magpie in Westösterreich</span><span class="mv">200</span></div>
+      <div class="mrow"><span class="mk">Abonnement, pro Monat</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Magpie Umsatz in Westösterreich, pro Jahr</span><span class="mv">€439.200</span></div>
+      <div class="mtotal"><div class="n">€285.480</div><div class="w">pro Jahr an Russmedia, bei Ihrem Anteil von 65%</div></div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Die nächste Stufe</div>
+      <div class="mrow"><span class="mk">Lokale Betriebe auf Magpie in Westösterreich</span><span class="mv">600</span></div>
+      <div class="mrow"><span class="mk">Abonnement, pro Monat</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Magpie Umsatz in Westösterreich, pro Jahr</span><span class="mv">€1.317.600</span></div>
+      <div class="mtotal"><div class="n">€856.440</div><div class="w">pro Jahr an Russmedia, bei Ihrem Anteil von 65%</div></div>
+    </div>
+    <div class="mdisc">Illustratives Modell, kein Versprechen. Die Annahmen sind die Zeilen oben: 200 oder 600 Betriebe, ein Abonnement von €183 pro Monat auf der untersten Stufe der veröffentlichten Pläne, und die Aufteilung 65 zu 35. Die tatsächlichen Zahlen hängen davon ab, wie schnell das Team von Russmedia verkauft, und sie wachsen mit jedem Betrieb, der dazukommt.</div>
+  </section>
+
+  <div class="src">Quellen: MOMENTUM und iab austria, 2026 (digitale Werbeausgaben in Österreich von 3,24 Milliarden Euro, davon 86 Prozent an internationale Plattformen, rund 266 Millionen Euro bei österreichischen Publishern, gesamter Werbemarkt rund 7,7 Milliarden Euro).</div>
+
+  <div class="seclabel">Warum lokale Betriebe außen vor bleiben</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Das Creator Geld ist für nationale Marken organisiert</div>
+    <div class="note" style="font-size:13.5px;">Creator Ausgaben sind für nationale Marken organisiert, die mit großen Creators arbeiten, über Agenturen und globale Plattformen. Ein lokaler Betrieb kann dort nicht mitmachen. Verträge werden nach Followerzahlen bepreist, ohne Zahlen für die eigene Stadt oder das eigene Tal. Ein Betrieb mit einem Standort soll für einen nationalen Influencer zahlen, dessen Follower überall verstreut sind und von denen nur wenige vor Ort leben. Er kann die Creators, die dort leben, weder finden noch prüfen. Er hat kein Personal und keine Zeit, Creator Marketing selbst zu betreiben. Und die Nutzungsrechte sind ein juristisches Durcheinander. Der am schnellsten wachsende Teil der Marketingausgaben geht an lokalen Betrieben vorbei.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Russmedia hält bereits die Beziehung</div>
+    <div class="note" style="font-size:13.5px;">Russmedia hält bereits das Vertrauen und die Verkaufsbeziehungen zu genau diesen Betrieben. Magpie ist das Produkt, das sein Verkaufsteam ihnen endlich verkaufen kann: ein Monatsabonnement für jeden lokalen Werbekunden, den Russmedia schon betreut, wiederkehrend, mit dem Anteil von 65 Prozent für Russmedia. Es hält lokales Marketinggeld in der Region, statt es an die Plattformen zu verlieren. Die Creators von Magpie sind lokal, und jeder zeigt die Reichweite, die er tatsächlich vor Ort hat, bevor ein Betrieb wählt. Sie werden nach dieser lokalen Reichweite gereiht, nicht nach ihrer gesamten Followerzahl. So bucht ein Betrieb jemanden, dessen Follower Nachbarn sind, die wirklich durch die Tür kommen können. Es ist das erste Mal, dass lokale Betriebe einen Weg hinein haben, der für sie wirklich funktioniert, und in Westösterreich gibt es ihn nur über Russmedia.</div>
+  </div>
+
+  <div class="seclabel">So funktioniert es</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Ein Betrieb sieht echte lokale Zahlen</div>
+    <div class="note">Jeder Creator zeigt, wie viele seiner Follower wirklich in der Nähe leben, bevor der Betrieb jemanden wählt. Lokale Reichweite zuerst, Followerzahl danach.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Er bucht einen Creator</div>
+    <div class="note">Der Creator besucht den Betrieb, erlebt ihn wie ein Kunde und postet darüber für das lokale Publikum, das ihm folgt.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Er bekommt einen Ertrag, den er wirklich prüfen kann</div>
+    <div class="note">Ein einfacher Bericht: die Posts, die Reichweite und die daraus gezählten Kunden. Beurteilt nach Zahlen, nicht nach Versprechen.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Kostenlos</div>
+    <div class="lbl" style="font-size:15.5px;">Die erste Kampagne eines Betriebs</div>
+    <div class="note">Der Betrieb lädt den Creator weiterhin ein oder zahlt ihn. Magpie nimmt bei der ersten Kampagne nichts.</div>
+  </div>
+
+  <div class="seclabel">Wer hinter Magpie steht</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff leitet seit über 12 Jahren die digitale Strategie von Medienunternehmen. Er hat drei eigene Startups gegründet und mit Fortune 100 Unternehmen und globalen Influencern gearbeitet. Magpie liegt an der Schnittstelle von allem: dem Mediengeschäft, dem Creator Geschäft und dem lokalen Geschäft.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Das Unternehmen hinter Magpie</div>
+      <div class="note">Magpie wird von Extra Medium LLC gebaut und betrieben, Jeffs Unternehmen mit Sitz in Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Was Magpie ist</div>
+      <div class="lbl">Der lokale Creator Marktplatz</div>
+      <div class="note">Betriebe buchen geprüfte, freigegebene lokale Creators, sehen die tatsächliche lokale Reichweite jedes Creators vor der Auswahl, mit Creators gereiht nach dieser lokalen Reichweite statt nach der Gesamtzahl der Follower, erhalten einen Ertrag, den sie prüfen können, und haben die Nutzungsrechte für sie geregelt.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">So funktioniert das Partnermodell</div>
+    <div class="note" style="font-size:13.5px;">Magpie öffnet einen Markt nach dem anderen, mit einem Medienpartner in jedem Markt. Der Partner zahlt nichts und erhält 65 Prozent von jedem Magpie Euro in seinem Markt, auch von Betrieben, die sich direkt anmelden. Die Seite des Partners ist Werbung auf seinen eigenen Kanälen und sein Verkaufsteam, das Magpie zusammen mit den anderen Medienprodukten anbietet, die es verkauft. Es ist eine Umsatzbeteiligung, kein Kauf.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">Die Plattform läuft heute in Euro, sodass Russmedia keine Währungsumstellung finanziert.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators kommen jeden Tag dazu</div>
+    <div class="s">Start Stadt für Stadt, Land für Land <span class="dot">•</span> ein Medienpartner pro Markt</div>
+  </section>
+
+  <section class="close">
+    <h2>Diese Seite wurde für Russmedia erstellt.<br>Der Platz in Westösterreich ist für einen Partner allein.</h2>
+    <p>Wenn Sie die Form interessiert, liegt das vollständige Bild geschrieben bereit und kann zugesendet werden. Senden Sie einfach eine E Mail, und es gehört Ihnen.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Ein Medienpartner für jeden Markt oder jedes Land</div>
+
+  <div class="foot">Magpie hat seinen Sitz in Virginia Beach und startet in Städten und Ländern auf der ganzen Welt.<br>Diese Seite ist privat und nicht gelistet.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
