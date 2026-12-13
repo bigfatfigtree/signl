@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Roularta Media Group x Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Roularta <span class="x">×</span> Magpie</div>
+    <div class="private">Een privépagina, gemaakt voor <b>Roularta Media Group</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Vlaanderen en Brussel, één partner</div>
+    <h1>Vlaanderen leest, kijkt en luistert naar Roularta.<br><span class="grad">Dit is de lokale markt die zij als volgende kan bezitten.</span></h1>
+    <p class="sub">Roularta Media Group is het Vlaamse mediahuis achter Knack, Trends, De Zondag, Krant van West-Vlaanderen en sterke lokale en regionale titels, met verkoopteams die elke dag lokale ondernemers spreken in Gent, Antwerpen, Brugge, Leuven, Hasselt, Kortrijk en Roeselare en Brussel. Magpie is de marktplaats voor lokale creators en werkt precies daarop: een vertrouwde lokale naam en het verkoopteam erachter.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Bekijk het platform live</span><span class="d">3 minuten</span></div>
+  </section>
+  <div class="watchlink">Bekijk het op elk moment op <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">De overeenkomst</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">Wat Roularta betaalt</div>
+    <div class="zs">Geen startkost. Geen maandelijkse kost. Helemaal geen kost.<br>Het enige geld dat beweegt, zijn de abonnementen die ondernemingen betalen.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Lokale ondernemingen betalen abonnementen</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">naar Roularta</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">naar Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">van elke euro van Magpie in haar markten</div>
+      <div class="note">Ook van ondernemingen die zich rechtstreeks inschrijven. Als het in deze markten wordt verdiend, deelt Roularta erin. Roularta bezit de markt samen met ons, exclusief.</div>
+    </div>
+    <div class="card">
+      <div class="big">Uw deel</div>
+      <div class="lbl">Print, digitaal, audio en een verkoopteam</div>
+      <div class="note">Reclamegewicht op de eigen kanalen van Roularta en haar verkoopteam dat Magpie aanbiedt naast de andere media die het verkoopt.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Het geld bij creators</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">€3,18 mld.</div>
+    <div class="lbl" style="font-size:15.5px;">totale mediamarkt in België in 2024, nationaal</div>
+    <div class="note">Dat is de nationale Belgische mediamarkt volgens Statista. Het grootste deel van het digitale geld gaat naar wereldwijde platformen, niet naar lokale media of lokale ondernemingen.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">7 steden</div>
+      <div class="lbl">die Roularta ontsluit</div>
+      <div class="note">Gent, Antwerpen, Brugge, Leuven, Hasselt, Kortrijk en Roeselare en Brussel. Lokale markten waar Roularta al de relaties en het bereik heeft.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">Lokaal</div>
+      <div class="lbl">gemeten op lokaal publiek, niet op totaalbereik</div>
+      <div class="note">Magpie toont hoeveel volgers van een creator echt in de buurt wonen, voor een onderneming kiest.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€183 / €321 / €643</div>
+    <div class="lbl" style="font-size:15.5px;">Wat een onderneming betaalt, per maand</div>
+    <div class="note">Drie maandelijkse plannen waaruit een Belgische onderneming kan kiezen, omgerekend van de standaard oprichtersprijzen van US$199, US$349 en US$699 tegen een veronderstelde koers van €0,92 per US$1. Die prijs is het abonnement van de onderneming, nooit een kost voor de partner. Roularta betaalt niets en ontvangt 65 procent van elke euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Wat het voor Roularta zou kunnen betekenen</div>
+    <div class="rung">
+      <div class="rungtag">Het startpunt</div>
+      <div class="mrow"><span class="mk">Lokale ondernemingen op Magpie</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Gemiddeld abonnement, per maand</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Omzet van Magpie, per jaar</span><span class="mv">€658.800</span></div>
+      <div class="mtotal"><div class="n">€428.220</div><div class="w">per jaar naar Roularta, aan uw aandeel van 65%</div></div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">De volgende trede</div>
+      <div class="mrow"><span class="mk">Lokale ondernemingen op Magpie</span><span class="mv">1.000</span></div>
+      <div class="mrow"><span class="mk">Gemiddeld abonnement, per maand</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Omzet van Magpie, per jaar</span><span class="mv">€2.196.000</span></div>
+      <div class="mtotal"><div class="n">€1.427.400</div><div class="w">per jaar naar Roularta, aan uw aandeel van 65%</div></div>
+    </div>
+    <div class="mdisc">Illustratief model, geen belofte. De aannames zijn de regels hierboven: 300 of 1.000 ondernemingen, een gemiddeld abonnement van €183 per maand, binnen de gepubliceerde oprichtersplannen, en de verdeling 65 tegen 35. De echte cijfers hangen af van hoe snel het verkoopteam van Roularta het verkoopt en groeien met elke onderneming die erbij komt.</div>
+  </section>
+
+  <div class="src">Bron: Statista, totale Belgische mediamarkt van ongeveer €3,18 miljard in 2024, nationaal cijfer. Prijzen omgerekend tegen een veronderstelde koers van €0,92 per US$1.</div>
+
+  <div class="seclabel">Waarom lokale ondernemingen buitenspel staan</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Het geld voor creators is georganiseerd voor nationale merken</div>
+    <div class="note" style="font-size:13.5px;">Creatoruitgaven zijn georganiseerd voor nationale merken die met grote creators werken, via bureaus en wereldwijde platformen. Een lokale onderneming kan daar niet inkomen. Afspraken worden geprijsd op volgersaantallen, zonder cijfers voor haar eigen stad of buurt. Een onderneming met één vestiging wordt gevraagd te betalen voor een nationale influencer van wie de volgers overal verspreid zitten, met maar een handvol in haar eigen buurt. Zij kan de creators die daar wonen niet vinden of beoordelen. Zij heeft geen personeel en geen tijd om creatormarketing zelf te runnen. En gebruiksrechten zijn een juridische knoop. Het snelst groeiende deel van de marketinguitgaven gaat aan lokale ondernemingen voorbij.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Roularta heeft de relatie al</div>
+    <div class="note" style="font-size:13.5px;">Roularta heeft het vertrouwen en de verkooprelaties met precies die ondernemingen al. Magpie is het product dat haar verkoopteam hen eindelijk kan verkopen: een maandelijks abonnement voor elke lokale adverteerder die Roularta al bedient, terugkerend, aan het aandeel van 65% voor Roularta. Het houdt lokaal marketinggeld aan het werk in Vlaanderen en Brussel in plaats van het te laten weglekken naar wereldwijde platformen. De creators van Magpie zijn lokaal en elk van hen toont het publiek dat hij echt heeft in zijn eigen buurt, voor een onderneming kiest. Zij worden gerangschikt op dat lokale bereik, niet op hun totale volgersaantal, zodat een onderneming iemand boekt van wie de volgers buren zijn die echt kunnen binnenstappen. Dit is de eerste keer dat lokale ondernemingen een manier hebben die echt voor hen werkt, en in deze markten bestaat die alleen via Roularta.</div>
+  </div>
+
+  <div class="seclabel">Hoe het werkt</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Een onderneming ziet echte lokale cijfers</div>
+    <div class="note">Elke creator toont hoeveel van zijn volgers echt in de buurt wonen, voor de onderneming iemand kiest. Eerst lokaal bereik, daarna volgersaantal.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Zij boekt een creator</div>
+    <div class="note">De creator bezoekt de onderneming, beleeft ze als klant en post erover naar het lokale publiek dat hem volgt.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Zij krijgt rendement dat zij echt kan volgen</div>
+    <div class="note">Eén eenvoudig rapport: de posts, het bereik en de klanten die daaruit zijn geteld. Beoordeeld op cijfers, niet op beloftes.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratis</div>
+    <div class="lbl" style="font-size:15.5px;">De eerste campagne van een onderneming</div>
+    <div class="note">Uw eerste campagne is gratis. De onderneming compenseert of betaalt de creator nog altijd. Magpie neemt niets op de eerste campagne.</div>
+  </div>
+
+  <div class="seclabel">Wie achter Magpie staat</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff heeft meer dan 12 jaar digitale strategie voor mediabedrijven gerund. Hij heeft drie eigen startups gelanceerd en gewerkt met Fortune 100 bedrijven en wereldwijde influencers. Magpie zit op het kruispunt van dat alles: de mediabusiness, de creatorbusiness en de lokale onderneming.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Het bedrijf achter Magpie</div>
+      <div class="note">Magpie wordt gebouwd en gerund door Extra Medium LLC, het bedrijf van Jeff, gevestigd in Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Wat Magpie is</div>
+      <div class="lbl">De marktplaats voor lokale creators</div>
+      <div class="note">Ondernemingen boeken doorgelichte en goedgekeurde lokale creators, zien het echte lokale publiek van elke creator voor zij kiezen, met creators gerangschikt op lokaal bereik in plaats van totaal volgersaantal, krijgen rendement dat zij kunnen volgen en hebben gebruiksrechten voor hen geregeld.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Hoe het partnermodel werkt</div>
+    <div class="note" style="font-size:13.5px;">Magpie opent één markt tegelijk, met één mediapartner in elke markt. De partner betaalt niets en ontvangt 65% van elke euro van Magpie in zijn markt, ook van ondernemingen die zich rechtstreeks inschrijven. Het deel van de partner is promotie op zijn eigen kanalen en zijn verkoopteam dat Magpie aanbiedt naast de andere media die het verkoopt. Het is een omzetdeling, geen aankoop.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">Het platform werkt vandaag in euro. Een Nederlandstalige versie hoort bij de lancering in Vlaanderen en wordt niet als live voorgesteld.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators sluiten elke dag aan</div>
+    <div class="s">Lancering stad per stad, land per land <span class="dot">•</span> één mediapartner per markt</div>
+  </section>
+
+  <section class="close">
+    <h2>Deze pagina is gemaakt voor Roularta Media Group.<br>De plaats voor deze markten is voor één partner alleen.</h2>
+    <p>Als de vorm u interesseert, ligt het volledige beeld geschreven klaar om te sturen. Stuur gewoon een email en het is van u.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Eén mediapartner voor elke markt of elk land</div>
+
+  <div class="foot">Magpie is gevestigd in Virginia Beach en lanceert in steden en landen over de hele wereld.<br>Deze pagina is privé en niet opgenomen in lijsten.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
