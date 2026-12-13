@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kaleva Media × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Kaleva Media <span class="x">×</span> Magpie</div>
+    <div class="private">Yksityinen sivu, tehty <b>Kaleva Medialle</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Suomi, yksi kumppani</div>
+    <h1>Oulu, Rovaniemi, Seinäjoki ja Vaasa lukevat ja kuuntelevat Kaleva Mediaa.<br><span class="grad">Tässä on paikallinen markkina, jonka se voi omistaa seuraavaksi.</span></h1>
+    <p class="sub">Kaleva Media on Pohjois ja Länsi Suomen johtava mediatalo: maakunta ja paikallislehtiä, kaupunkilehtiä ja radiota kaupungeissa kuten Oulu, Rovaniemi, Seinäjoki ja Vaasa, sekä myyntitiimi, joka tapaa paikallisia mainostajia joka päivä. Magpie on paikallinen vaikuttajamarkkinapaikka, ja se toimii juuri sillä: luotetulla paikallisella nimellä ja sen takana olevalla myyntitiimillä.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Katso alusta toiminnassa</span><span class="d">3 minuuttia</span></div>
+  </section>
+  <div class="watchlink">Katso milloin tahansa osoitteessa <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Sopimus</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">Mitä Kaleva Media maksaa</div>
+    <div class="zs">Ei aloitusmaksua. Ei kuukausimaksua. Ei minkäänlaisia kustannuksia.<br>Ainoa raha, joka liikkuu, on yritysten maksamat tilaukset.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Paikalliset yritykset maksavat tilauksia</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">Kaleva Medialle</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">Magpielle</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">jokaisesta Magpie eurosta Kaleva Median markkinoilla</div>
+      <div class="note">Mukaan lukien yritykset, jotka liittyvät suoraan. Jos se ansaitaan Kaleva Median markkinoilla, Kaleva Media saa osuutensa. Kaleva Media omistaa markkinan kanssamme, yksinoikeudella.</div>
+    </div>
+    <div class="card">
+      <div class="big">Teidän puolen</div>
+      <div class="lbl">Mainosnäkyvyys ja myyntitiimi</div>
+      <div class="note">Mainospaino Kaleva Median omissa kanavissa, ja sen myyntitiimi tarjoaa Magpieta muiden myymiensä mediatuotteiden rinnalla.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Raha vaikuttajissa</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">1 261 milj. €</div>
+    <div class="lbl" style="font-size:15.5px;">mediamainontaa Suomessa vuonna 2025</div>
+    <div class="note">Siitä 729 miljoonaa euroa oli verkossa. Suuri osa siitä digitaalisesta rahasta menee globaaleille alustoille, ei paikalliselle medialle tai paikallisille yrityksille.</div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">183 € / 321 € / 643 €</div>
+    <div class="lbl" style="font-size:15.5px;">Mitä yritys maksaa kuukaudessa</div>
+    <div class="note">Kolme kuukausitasoa, joista suomalainen yritys voi valita, muunnettuna vakiintuneista perustajahinnoista 199, 349 ja 699 Yhdysvaltain dollaria oletetulla kurssilla 0,92 euroa yhdeltä dollarilta. Hinta on yrityksen tilaus, ei koskaan kumppanin kustannus. Kaleva Media ei maksa mitään ja saa 65 prosenttia jokaisesta eurosta.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Mitä se voisi tarkoittaa Kaleva Medialle</div>
+    <div class="rung">
+      <div class="rungtag">Lähtökohta</div>
+      <div class="mrow"><span class="mk">Paikallisia yrityksiä Magpiessa Kaleva Median markkinoilla</span><span class="mv">200</span></div>
+      <div class="mrow"><span class="mk">Keskimääräinen tilaus kuukaudessa</span><span class="mv">183 €</span></div>
+      <div class="mrow"><span class="mk">Magpien liikevaihto markkinoilla vuodessa</span><span class="mv">439 200 €</span></div>
+      <div class="mtotal"><div class="n">285 480 €</div><div class="w">vuodessa Kaleva Medialle, sen 65 prosentin osuudella</div></div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Seuraava askel</div>
+      <div class="mrow"><span class="mk">Paikallisia yrityksiä Magpiessa Kaleva Median markkinoilla</span><span class="mv">600</span></div>
+      <div class="mrow"><span class="mk">Keskimääräinen tilaus kuukaudessa</span><span class="mv">183 €</span></div>
+      <div class="mrow"><span class="mk">Magpien liikevaihto markkinoilla vuodessa</span><span class="mv">1 317 600 €</span></div>
+      <div class="mtotal"><div class="n">856 440 €</div><div class="w">vuodessa Kaleva Medialle, sen 65 prosentin osuudella</div></div>
+    </div>
+    <div class="mdisc">Havainnollistava malli, ei lupaus. Oletukset ovat yllä olevat rivit: 200 tai 600 yritystä, keskimääräinen tilaus 183 euroa kuukaudessa, ja 65/35 jako. Todelliset luvut riippuvat siitä, kuinka nopeasti Kaleva Median myyntitiimi myy sitä, ja ne kasvavat jokaisen lisätyn yrityksen myötä.</div>
+  </section>
+
+  <div class="src">Lähteet: Kantar ja IAB Finland, Suomen mediamainonta vuonna 2025 (yhteensä 1 261 miljoonaa euroa, verkossa 729 miljoonaa euroa), valtakunnalliset luvut.</div>
+
+  <div class="seclabel">Miksi paikalliset yritykset jäävät ulkopuolelle</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Vaikuttajaraha on järjestetty kansallisille brändeille</div>
+    <div class="note" style="font-size:13.5px;">Vaikuttajamarkkinointi on järjestetty kansallisille brändeille, jotka työskentelevät suurten vaikuttajien kanssa toimistojen ja globaalien alustojen kautta. Paikallinen yritys ei pääse siihen mukaan. Kaupat hinnoitellaan seuraajamäärien perusteella, ilman lukuja sen omasta kaupungista. Yhden toimipaikan yritys joutuu maksamaan kansallisesta vaikuttajasta, jonka seuraajat ovat hajallaan kaikkialla ja joista vain kourallinen on sen omassa kaupungissa. Se ei löydä eikä arvioi siellä asuvia vaikuttajia. Sillä ei ole henkilökuntaa eikä aikaa pyörittää vaikuttajamarkkinointia itse. Ja käyttöoikeudet ovat juridinen sotku. Nopeimmin kasvava markkinointirahan osa kulkee paikallisten yritysten ohi.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Kaleva Media pitää jo suhteen</div>
+    <div class="note" style="font-size:13.5px;">Kaleva Medialla on jo luottamus ja myyntisuhteet juuri näihin yrityksiin. Magpie on tuote, jota sen myyntitiimi voi vihdoin myydä heille: kuukausitilaus jokaiselle paikalliselle mainostajalle, jota Kaleva Media jo palvelee, toistuvana, Kaleva Median 65 prosentin osuudella. Se pitää paikallisen markkinointirahan toimimassa Suomessa sen sijaan, että se vuotaa globaaleille alustoille. Tämä on ensimmäinen kerta, kun paikallisilla yrityksillä on toimiva tapa päästä mukaan, ja Suomessa se on olemassa vain Kaleva Median kautta.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Mitattuna paikallisella yleisöllä</div>
+    <div class="note" style="font-size:13.5px;">Magpien vaikuttajat ovat paikallisia, ja jokainen näyttää yleisön, joka hänellä todella on omassa kaupungissaan, ennen kuin yritys valitsee. Heidät asetetaan järjestykseen sen paikallisen tavoittavuuden perusteella, ei kokonaisseuraajamäärän perusteella, joten yritys varaa henkilön, jonka seuraajat ovat naapureita, jotka voivat todella kävellä ovesta sisään. Oululainen yritys ei maksa kansallisesta nimestä, jolla on vain muutama seuraaja Oulussa.</div>
+  </div>
+
+  <div class="seclabel">Entä Indieplace?</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Kaksi eri tuotetta, kaksi eri asiakasta</div>
+    <div class="note" style="font-size:13.5px;">Kaleva Medialla on jo Indieplace, joka toteuttaa kansallisia vaikuttajakampanjoita brändeille. Magpie on eri tuote. Se on tilaus, jonka paikalliset yritykset ostavat itselleen, jonka Kaleva Median oma paikallinen myyntitiimi myy, ja jossa vaikuttajat asetetaan järjestykseen mitatun paikallisen yleisön perusteella. Indieplace palvelee kansallisia kampanjoita. Magpie tavoittaa paikalliset yritykset, joita kansalliset kampanjat eivät koskaan tavoita. Se on toinen, täydentävä tulolinja, ei korvaava.</div>
+  </div>
+
+  <div class="seclabel">Näin se toimii</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Yritys näkee todelliset paikalliset luvut</div>
+    <div class="note">Jokainen vaikuttaja näyttää, kuinka moni hänen seuraajistaan todella asuu lähellä, ennen kuin yritys valitsee ketään. Paikallinen tavoittavuus ensin, seuraajamäärä toisena.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Se varaa vaikuttajan</div>
+    <div class="note">Vaikuttaja vierailee, kokee yrityksen asiakkaan tavoin ja julkaisee siitä häntä seuraavalle paikalliselle yleisölle.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Se saa tuoton, jota se voi todella seurata</div>
+    <div class="note">Yksi yksinkertainen raportti: julkaisut, tavoittavuus ja siitä lasketut asiakkaat. Arvioitu luvuilla, ei lupauksilla.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Ilmainen</div>
+    <div class="lbl" style="font-size:15.5px;">Yrityksen ensimmäinen kampanja</div>
+    <div class="note">Yritys maksaa silti vaikuttajalle tai tarjoaa hänelle elämyksen. Magpie ei ota mitään ensimmäisestä.</div>
+  </div>
+
+  <div class="seclabel">Kuka on Magpien takana</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, perustaja</div>
+    <div class="note" style="font-size:13.5px;">Jeff on johtanut mediayhtiöiden digitaalista strategiaa yli 12 vuotta. Hän on käynnistänyt kolme omaa startup yritystään ja työskennellyt Fortune 100 yritysten ja globaalien vaikuttajien kanssa. Magpie on kaiken sen risteyksessä: mediabisnes, vaikuttajabisnes ja paikallinen yritys.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Magpien takana oleva yritys</div>
+      <div class="note">Magpien rakentaa ja sitä pyörittää Extra Medium LLC, Jeffin yritys, joka sijaitsee Virginia Beachissa, Virginiassa.</div>
+    </div>
+    <div class="card">
+      <div class="big">Mikä Magpie on</div>
+      <div class="lbl">Paikallinen vaikuttajamarkkinapaikka</div>
+      <div class="note">Yritykset varaavat tarkistettuja, hyväksyttyjä paikallisia vaikuttajia, näkevät jokaisen vaikuttajan todellisen paikallisen yleisön ennen valintaa, saavat seurattavan tuoton ja käyttöoikeudet hoidetaan heidän puolestaan.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Näin kumppanimalli toimii</div>
+    <div class="note" style="font-size:13.5px;">Magpie avaa yhden markkinan kerrallaan, yhden mediakumppanin kanssa kussakin. Kumppani ei maksa mitään ja saa 65 prosenttia jokaisesta Magpie eurosta markkinallaan, mukaan lukien yritykset, jotka liittyvät suoraan. Kumppanin puoli on mainonta sen omissa kanavissa ja sen myyntitiimi, joka tarjoaa Magpieta muiden myymiensä mediatuotteiden rinnalla. Se on tulonjako, ei osto.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">Alusta toimii euroissa jo tänään, joten Kaleva Media ei rahoita lokalisointia.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Vaikuttajia liittyy joka päivä</div>
+    <div class="s">Käynnistetään kaupunki kaupungilta, maa maalta <span class="dot">•</span> yksi mediakumppani per markkina</div>
+  </section>
+
+  <section class="close">
+    <h2>Tämä sivu tehtiin Kaleva Medialle.<br>Suomen paikka on vain yhdelle kumppanille.</h2>
+    <p>Jos sen muoto kiinnostaa, koko kuva on kirjoitettu ja valmis lähetettäväksi. Lähetä vain sähköpostia, niin se on sinun.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Yksi mediakumppani jokaiselle markkinalle tai maalle</div>
+
+  <div class="foot">Magpie sijaitsee Virginia Beachissa ja käynnistyy kaupungeissa ja maissa ympäri maailmaa.<br>Tämä sivu on yksityinen eikä sitä ole listattu.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
