@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Karangkraf Media Group × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button type="button" class="on" data-set="ms" onclick="setLang('ms')">Bahasa Malaysia</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+  <div data-lang="ms">
+<header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Karangkraf <span class="x">×</span> Magpie</div><div class="private">Halaman peribadi, dibuat untuk <b>Karangkraf Media Group</b>.</div><div class="rule"></div></header>
+<section class="headline"><div class="kicker">Malaysia, Satu Mitra</div><h1>Malaysia membaca, menonton dan mendengar melalui Sinar Harian.<br><span class="grad">Inilah pasar tempatan yang boleh dimilikinya seterusnya.</span></h1><p class="sub">Karangkraf ialah kumpulan media berbahasa Melayu di Malaysia, berpusat pada Sinar Harian, akhbar nasional pertama di negara ini yang disesuaikan mengikut negeri, dengan edisi negeri dan pasukan jualan wilayah di seluruh Semenanjung dan seterusnya. Magpie ialah pasaran pencipta tempatan, dan ia berjalan atas perkara yang sama: nama tempatan yang dipercayai dan pasukan jualan di belakangnya.</p></section>
+<section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Lihat platform ini secara langsung</span><span class="d">3 minit</span></div></section>
+<div class="watchlink">Lihat pada bila bila masa di <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+<div class="seclabel">Perjanjian Ini</div>
+<section class="zerocard"><div class="zero">RM0</div><div class="zt">Apa yang dibayar Karangkraf</div><div class="zs">Tiada bayaran pendahuluan. Tiada bayaran bulanan. Tiada kos dalam apa jua bentuk.<br>Satu satunya wang yang bergerak ialah langganan yang dibayar oleh perniagaan.</div></section>
+<section class="flow"><div class="step">Perniagaan tempatan membayar langganan</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">untuk Karangkraf</div></div><div class="b"><div class="n">35%</div><div class="w">untuk Magpie</div></div></div></section>
+<div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">daripada setiap ringgit Magpie di Malaysia</div><div class="note">Termasuk perniagaan yang mendaftar secara langsung. Jika ia diperoleh di Malaysia, Karangkraf berkongsi di dalamnya. Karangkraf memiliki pasar ini bersama kami di Malaysia, secara eksklusif.</div></div><div class="card"><div class="big">Bahagian Anda</div><div class="lbl">Berat pengiklanan dan pasukan jualan</div><div class="note">Berat pengiklanan di seluruh saluran Karangkraf, dan pasukan jualannya, termasuk penjual wilayah Sinar Harian, menawarkan Magpie bersama aset media lain yang mereka jual.</div></div></div>
+<div class="seclabel">Wang dalam Dunia Pencipta</div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:42px;">RM9.0 bilion</div><div class="lbl" style="font-size:15.5px;">jumlah belanja iklan di Malaysia pada 2024</div><div class="note">Digital mengambil 77 peratus daripada jumlah itu, dan sosial mengambil 41 peratus. Kebanyakan wang digital itu pergi ke platform global, bukan kepada media tempatan atau perniagaan tempatan.</div></div>
+<div class="grid2"><div class="card"><div class="big grad">77%</div><div class="lbl">belanja iklan Malaysia adalah digital</div><div class="note">Bahagian digital pada 2024, menurut MAGNA melalui Kenanga Research. Sosial ialah bahagian terbesar dalam digital itu.</div></div><div class="card"><div class="big grad">RM2.959 bilion</div><div class="lbl">belanja iklan digital Malaysia pada FY2025</div><div class="note">Anggaran persatuan MSA dan MDA untuk digital pada FY2025, dengan sosial pada 46.3 peratus daripada digital, bahagian tertinggi dalam rekod.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:26px;">RM816 / RM1,431 / RM2,866</div><div class="lbl" style="font-size:15.5px;">Apa yang dibayar sebuah perniagaan, sebulan</div><div class="note">Tiga pelan bulanan yang boleh dipilih oleh sebuah perniagaan di Malaysia, ditukar daripada harga pengasas standard US$199, US$349 dan US$699 pada kadar andaian RM4.1 bagi US$1. Harga itu ialah langganan perniagaan, bukan kos mitra. Karangkraf tidak membayar apa apa dan mengambil 65 peratus daripada setiap ringgit.</div></div>
+<section class="model"><div class="mt">Apa maknanya untuk Karangkraf</div><div class="rung"><div class="rungtag">Titik permulaan</div><div class="mrow"><span class="mk">Perniagaan tempatan di Magpie di Malaysia</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Purata langganan, sebulan</span><span class="mv">RM820</span></div><div class="mrow"><span class="mk">Hasil Magpie di Malaysia, setahun</span><span class="mv">RM2.95 juta</span></div><div class="mtotal"><div class="n">RM1.92 juta</div><div class="w">setahun untuk Karangkraf, pada bahagian 65% anda</div></div><div class="mshare"><span class="sp">0.03%</span> daripada jumlah pasar iklan Malaysia RM9.0 bilion</div></div><div class="rung"><div class="rungtag">Peringkat seterusnya</div><div class="mrow"><span class="mk">Perniagaan tempatan di Magpie di Malaysia</span><span class="mv">1,000</span></div><div class="mrow"><span class="mk">Purata langganan, sebulan</span><span class="mv">RM820</span></div><div class="mrow"><span class="mk">Hasil Magpie di Malaysia, setahun</span><span class="mv">RM9.84 juta</span></div><div class="mtotal"><div class="n">RM6.40 juta</div><div class="w">setahun untuk Karangkraf, pada bahagian 65% anda</div></div><div class="mshare"><span class="sp">0.11%</span> daripada pasar yang sama RM9.0 bilion</div></div><div class="mdisc">Model ilustrasi, bukan janji. Andaian ialah baris di atas: 300 atau 1,000 perniagaan, purata langganan RM820 sebulan (kira kira US$200 pada kadar andaian RM4.1 bagi US$1, dalam pelan pengasas yang diterbitkan), dan pembahagian 65/35. Angka sebenar bergantung pada seberapa pantas pasukan jualan Karangkraf menjualnya, dan ia berkembang dengan setiap perniagaan yang ditambah.</div></section>
+<div class="src">Sumber: MAGNA melalui Kenanga Research, kemas kini sektor media, 6 Januari 2026 (jumlah belanja iklan Malaysia RM9.0 bilion pada 2024, digital 77 peratus, sosial 41 peratus). Persatuan MSA dan MDA, Laporan Digital Adex Malaysia FY2025 (digital RM2.959 bilion, sosial 46.3 peratus daripada digital).</div>
+<div class="seclabel">Mengapa Perniagaan Tempatan Tertinggal</div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Wang pencipta diatur untuk jenama nasional</div><div class="note" style="font-size:13.5px;">Belanja iklan Malaysia ialah RM9.0 bilion setahun, dan 77 peratus daripadanya adalah digital. Wang itu diatur untuk jenama nasional yang bekerja dengan pencipta besar, melalui agensi dan platform global. Sebuah perniagaan tempatan tidak dapat menyertainya. Perjanjian dinilai berdasarkan jumlah pengikut, tanpa angka untuk bandar atau negerinya sendiri. Sebuah perniagaan dengan satu lokasi diminta membayar influencer nasional yang pengikutnya berselerak di mana mana, dengan hanya segelintir di bandarnya sendiri. Ia tidak dapat mencari atau menilai pencipta yang tinggal di sana. Ia tiada kakitangan, dan tiada masa, untuk menjalankan pemasaran pencipta sendiri. Dan hak penggunaan ialah kekusutan undang undang. Bahagian belanja pemasaran yang paling pantas berkembang melangkaui perniagaan tempatan begitu sahaja.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Karangkraf sudah memegang hubungan itu</div><div class="note" style="font-size:13.5px;">Karangkraf sudah memegang kepercayaan dan hubungan jualan dengan perniagaan yang sama itu, melalui edisi negeri Sinar Harian dan penjual wilayahnya di bandar dan pekan di seluruh Malaysia. Itulah lapisan tempatan yang tidak dapat dijual oleh platform global. Magpie ialah produk yang akhirnya dapat dijual oleh pasukan jualannya kepada mereka: langganan bulanan untuk setiap pengiklan tempatan yang sudah dilayan oleh Karangkraf, berulang, pada bahagian 65% Karangkraf. Ia mengekalkan wang pemasaran tempatan bekerja di Malaysia dan bukannya bocor ke platform global. Pencipta Magpie ialah pencipta tempatan, dan setiap pencipta menunjukkan khalayak yang benar benar mereka miliki di bandar mereka sendiri sebelum sebuah perniagaan memilih. Mereka disusun berdasarkan jangkauan tempatan itu, bukan jumlah pengikut keseluruhan mereka, jadi sebuah perniagaan menempah seseorang yang pengikutnya ialah jiran yang benar benar boleh melangkah masuk. Ini kali pertama perniagaan tempatan mempunyai jalan masuk yang benar benar berfungsi untuk mereka, dan di Malaysia ia wujud hanya melalui Karangkraf.</div></div>
+<div class="seclabel">Cara Ia Berfungsi</div>
+<div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">Sebuah perniagaan melihat angka tempatan yang sebenar</div><div class="note">Setiap pencipta menunjukkan berapa ramai pengikut mereka yang benar benar tinggal berdekatan, sebelum perniagaan memilih sesiapa. Jangkauan tempatan dahulu, jumlah pengikut kemudian.</div></div></div>
+<div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Ia menempah seorang pencipta</div><div class="note">Pencipta itu melawat, merasai perniagaan itu seperti pelanggan, dan membuat hantaran mengenainya kepada khalayak tempatan yang mengikutinya.</div></div></div>
+<div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Ia mendapat ROI yang benar benar boleh dijejak</div><div class="note">Satu laporan mudah: hantaran, jangkauan, dan pelanggan yang dikira daripadanya. Dinilai berdasarkan angka, bukan janji.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Percuma</div><div class="lbl" style="font-size:15.5px;">Kempen pertama sebuah perniagaan</div><div class="note">Perniagaan itu masih memberi pampasan atau membayar penciptanya. Magpie tidak mengambil apa apa pada kempen pertama.</div></div>
+<div class="seclabel">Siapa di Sebalik Magpie</div>
+<div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Pengasas</div><div class="note" style="font-size:13.5px;">Jeff telah menjalankan strategi digital untuk syarikat media selama lebih 12 tahun. Beliau telah melancarkan tiga syarikat permulaannya sendiri dan bekerja dengan syarikat Fortune 100 serta influencer global. Magpie berada di persimpangan semuanya: perniagaan media, perniagaan pencipta, dan perniagaan tempatan.</div></div>
+<div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">Syarikat di sebalik Magpie</div><div class="note">Magpie dibina dan dijalankan oleh Extra Medium LLC, syarikat Jeff, yang berpangkalan di Virginia Beach, Virginia.</div></div><div class="card"><div class="big">Apa itu Magpie</div><div class="lbl">Pasaran pencipta tempatan</div><div class="note">Perniagaan menempah pencipta tempatan yang telah ditapis dan diluluskan, melihat khalayak tempatan sebenar setiap pencipta sebelum mereka memilih, dengan pencipta disusun berdasarkan jangkauan tempatan itu dan bukan jumlah pengikut keseluruhan, mendapat ROI yang boleh mereka jejak, dan hak penggunaan diuruskan untuk mereka.</div></div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Cara model mitra ini berfungsi</div><div class="note" style="font-size:13.5px;">Magpie membuka satu pasar pada satu masa, dengan satu mitra media dalam setiap pasar. Mitra tidak membayar apa apa dan mengambil 65% daripada setiap ringgit Magpie dalam pasarnya, termasuk perniagaan yang mendaftar secara langsung. Bahagian mitra ialah promosi di salurannya sendiri dan pasukan jualannya menawarkan Magpie bersama aset media lain yang mereka jual. Ia ialah perkongsian hasil, bukan pembelian.</div></div>
+<div class="card wide"><div class="note" style="font-size:13.5px;">Satu perkara yang jujur: platform ini berjalan dalam ringgit Malaysia hari ini, dan kerja antara muka Bahasa Malaysia ialah kerja persediaan pelancaran untuk pelancaran Malaysia. Kami tidak mendakwa antara muka Bahasa Malaysia sudah langsung hari ini.</div></div>
+<section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Pencipta menyertai setiap hari</div><div class="s">Dilancarkan bandar demi bandar, negara demi negara <span class="dot">•</span> satu mitra media untuk setiap pasar</div></section>
+<section class="close"><h2>Halaman ini dibuat untuk Karangkraf Media Group.<br>Tempat duduk Malaysia hanya untuk satu mitra.</h2><p>Jika bentuknya menarik minat anda, gambaran penuhnya sudah ditulis dan sedia untuk dihantar. Hanya hantar e mel dan ia menjadi milik anda.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+<div class="signoff">Satu mitra media untuk setiap pasar atau negara</div>
+<div class="foot">Magpie berpangkalan di Virginia Beach dan dilancarkan di bandar dan negara di seluruh dunia.<br>Halaman ini peribadi dan tidak disenaraikan.</div>
+  </div>
+  <div data-lang="en" hidden>
+<header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Karangkraf <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>Karangkraf Media Group</b>.</div><div class="rule"></div></header>
+<section class="headline"><div class="kicker">Malaysia, One Partner</div><h1>Malaysia reads, watches and listens through Sinar Harian.<br><span class="grad">Here is the local market it can own next.</span></h1><p class="sub">Karangkraf is Malaysia's Malay language media group, anchored by Sinar Harian, the country's first state customised national newspaper, with state editions and regional sales teams across the Peninsula and beyond. Magpie is the local creator marketplace, and it runs on exactly that: a trusted local name and the sales team behind it.</p></section>
+<section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+<div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+<div class="seclabel">The Deal</div>
+<section class="zerocard"><div class="zero">RM0</div><div class="zt">What Karangkraf pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+<section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to Karangkraf</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+<div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie ringgit in Malaysia</div><div class="note">Including businesses that sign up directly. If it is earned in Malaysia, Karangkraf shares in it. Karangkraf owns the market with us in Malaysia, exclusively.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">Advertising weight and a sales team</div><div class="note">Advertising weight across the channels of Karangkraf, and its sales team, including the regional sellers of Sinar Harian, offering Magpie alongside the other media assets they sell.</div></div></div>
+<div class="seclabel">The Money in Creators</div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:42px;">RM9.0 billion</div><div class="lbl" style="font-size:15.5px;">of total advertising spend in Malaysia in 2024</div><div class="note">Digital took 77 percent of that total, and social took 41 percent. Most of that digital money goes to global platforms, not to local media or local businesses.</div></div>
+<div class="grid2"><div class="card"><div class="big grad">77%</div><div class="lbl">of Malaysia advertising is digital</div><div class="note">The digital share in 2024, per MAGNA via Kenanga Research. Social is the largest slice inside that digital share.</div></div><div class="card"><div class="big grad">RM2.959 billion</div><div class="lbl">of Malaysia digital advertising in FY2025</div><div class="note">The MSA and MDA association estimate for digital in FY2025, with social at 46.3 percent of digital, its highest share on record.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:26px;">RM816 / RM1,431 / RM2,866</div><div class="lbl" style="font-size:15.5px;">What a business pays, per month</div><div class="note">Three monthly plans a business in Malaysia can choose from, converted from the standard founding prices of US$199, US$349 and US$699 at an assumed rate of RM4.1 to US$1. That pricing is the business subscription, never a partner cost. Karangkraf pays nothing and takes 65 percent of every ringgit.</div></div>
+<section class="model"><div class="mt">What it could mean for Karangkraf</div><div class="rung"><div class="rungtag">The starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in Malaysia</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">RM820</span></div><div class="mrow"><span class="mk">Magpie revenue in Malaysia, per year</span><span class="mv">RM2.95 million</span></div><div class="mtotal"><div class="n">RM1.92 million</div><div class="w">a year to Karangkraf, at your 65% share</div></div><div class="mshare"><span class="sp">0.03%</span> of Malaysia's RM9.0 billion total advertising market</div></div><div class="rung"><div class="rungtag">The next rung</div><div class="mrow"><span class="mk">Local businesses on Magpie in Malaysia</span><span class="mv">1,000</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">RM820</span></div><div class="mrow"><span class="mk">Magpie revenue in Malaysia, per year</span><span class="mv">RM9.84 million</span></div><div class="mtotal"><div class="n">RM6.40 million</div><div class="w">a year to Karangkraf, at your 65% share</div></div><div class="mshare"><span class="sp">0.11%</span> of the same RM9.0 billion market</div></div><div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above: 300 or 1,000 businesses, an average subscription of RM820 a month (about US$200 at the assumed rate of RM4.1 to US$1, inside the published founding plans), and the 65/35 split. The real figures depend on how fast the Karangkraf sales team sells it, and they grow with every business added.</div></section>
+<div class="src">Sources: MAGNA via Kenanga Research, media sector update, 6 January 2026 (Malaysia total advertising RM9.0 billion in 2024, digital 77 percent, social 41 percent). MSA and MDA, Malaysia Digital Adex Report FY2025 (digital RM2.959 billion, social 46.3 percent of digital).</div>
+<div class="seclabel">Why Local Businesses Are Left Out</div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div><div class="note" style="font-size:13.5px;">Malaysia advertising is RM9.0 billion a year, and 77 percent of it is digital. That money is organized for national brands working with big creators, through agencies and global platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own city or state. A business with one location is asked to pay for a national influencer whose followers are scattered everywhere, with only a handful in its own town. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Karangkraf already holds the relationship</div><div class="note" style="font-size:13.5px;">Karangkraf already holds the trust and the sales relationships with exactly those businesses, through the state editions of Sinar Harian and its regional sellers in towns and cities across Malaysia. That is the local layer the global platforms cannot sell to. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser Karangkraf already serves, recurring, at the 65% share of Karangkraf. It keeps local marketing money working in Malaysia instead of leaking to the global platforms. Magpie creators are local, and each one shows the audience they actually have in their own city before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbours who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in Malaysia it exists only through Karangkraf.</div></div>
+<div class="seclabel">How It Works</div>
+<div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+<div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+<div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign</div><div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div></div>
+<div class="seclabel">Who Is Behind Magpie</div>
+<div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+<div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">The company behind Magpie</div><div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div></div><div class="card"><div class="big">What Magpie is</div><div class="lbl">The local creator marketplace</div><div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div></div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">How the partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie ringgit in its market, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</div></div>
+<div class="card wide"><div class="note" style="font-size:13.5px;">One honest point: the platform runs in Malaysian ringgit today, and the Bahasa Malaysia interface work is launch preparation work for the Malaysia launch. We do not claim a Bahasa Malaysia interface is live today.</div></div>
+<section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div></section>
+<section class="close"><h2>This page was made for Karangkraf Media Group.<br>The Malaysia seat is one partner only.</h2><p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+<div class="signoff">One media partner for every market or country</div>
+<div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>

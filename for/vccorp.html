@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VCCorp × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button type="button" class="on" data-set="vi" onclick="setLang('vi')">Tiếng Việt</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+  <div data-lang="vi">
+<header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">VCCorp <span class="x">×</span> Magpie</div><div class="private">Trang riêng tư, được làm cho <b>VCCorp</b>.</div><div class="rule"></div></header>
+<section class="headline"><div class="kicker">Việt Nam, Một Đối Tác</div><h1>Việt Nam đọc, xem và khám phá qua hệ sinh thái của VCCorp.<br><span class="grad">Đây là thị trường địa phương mà VCCorp có thể sở hữu tiếp theo.</span></h1><p class="sub">VCCorp là một trong những công ty truyền thông số và công nghệ lớn nhất Việt Nam, và Admicro là mạng lưới bán quảng cáo của VCCorp, phục vụ các nhà quảng cáo trên khắp cả nước từ Hà Nội và Thành phố Hồ Chí Minh. Magpie là một sản phẩm dịch vụ và chia sẻ doanh thu cho mạng lưới bán hàng đó: một thị trường nhà sáng tạo địa phương mà đội ngũ bán hàng của Admicro có thể bán cho các doanh nghiệp địa phương. Không có cổ phần, không có quyền sở hữu, và không có bất kỳ hàm ý biên tập nào.</p></section>
+<section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Xem nền tảng đang hoạt động</span><span class="d">3 phút</span></div></section>
+<div class="watchlink">Xem bất cứ lúc nào tại <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+<div class="seclabel">Thỏa Thuận</div>
+<section class="zerocard"><div class="zero">₫0</div><div class="zt">VCCorp phải trả bao nhiêu</div><div class="zs">Không có phí trả trước. Không có phí hàng tháng. Không có chi phí dưới bất kỳ hình thức nào.<br>Dòng tiền duy nhất di chuyển là tiền doanh nghiệp trả cho gói đăng ký.</div></section>
+<section class="flow"><div class="step">Doanh nghiệp địa phương trả tiền đăng ký</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">cho VCCorp</div></div><div class="b"><div class="n">35%</div><div class="w">cho Magpie</div></div></div></section>
+<div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">của mỗi đồng Magpie tại Việt Nam</div><div class="note">Bao gồm cả doanh nghiệp đăng ký trực tiếp. Nếu doanh thu được tạo ra tại Việt Nam, VCCorp sẽ cùng chia sẻ. VCCorp sở hữu thị trường này cùng chúng tôi tại Việt Nam, độc quyền, với tư cách là đối tác dịch vụ và bán hàng.</div></div><div class="card"><div class="big">Phần của bạn</div><div class="lbl">Trọng lượng quảng cáo và đội ngũ bán hàng</div><div class="note">Trọng lượng quảng cáo trên các kênh của VCCorp, và đội ngũ bán hàng của Admicro chào bán Magpie cùng với các tài sản truyền thông khác mà họ bán.</div></div></div>
+<div class="seclabel">Dòng Tiền của Nhà Sáng Tạo</div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:42px;">US$2.8 tỷ</div><div class="lbl" style="font-size:15.5px;">tổng thị trường quảng cáo ước tính của Việt Nam năm 2025</div><div class="note">Ước tính thương mại, được ghi rõ như vậy. Kỹ thuật số chiếm khoảng 55 phần trăm trong tổng số đó. Phần lớn số tiền kỹ thuật số đó đi đến các nền tảng toàn cầu, không phải doanh nghiệp địa phương.</div></div>
+<div class="grid2"><div class="card"><div class="big grad">Khoảng 55%</div><div class="lbl">quảng cáo Việt Nam là kỹ thuật số</div><div class="note">Ước tính thương mại cho năm 2025. Facebook, TikTok và YouTube chiếm phần lớn chi tiêu xã hội bên trong phần kỹ thuật số đó.</div></div><div class="card"><div class="big grad">70 triệu</div><div class="lbl">người dùng TikTok hàng tháng tại Việt Nam</div><div class="note">Con số do TikTok công bố cho Việt Nam. Thương mại qua nhà sáng tạo và bán hàng qua livestream đã là một phần trung tâm trong cách doanh nghiệp nhỏ bán hàng tại Việt Nam.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:26px;">₫4,975,000 / ₫8,725,000 / ₫17,475,000</div><div class="lbl" style="font-size:15.5px;">Doanh nghiệp phải trả bao nhiêu, mỗi tháng</div><div class="note">Ba gói hàng tháng mà một doanh nghiệp tại Việt Nam có thể chọn, được quy đổi từ giá nhà sáng lập tiêu chuẩn US$199, US$349 và US$699 theo tỷ giá giả định 25,000 đồng cho US$1, làm tròn hợp lý. Giá đó là tiền đăng ký của doanh nghiệp, không bao giờ là chi phí của đối tác. VCCorp không trả gì cả và nhận 65 phần trăm của mỗi đồng.</div></div>
+<section class="model"><div class="mt">Điều đó có thể có ý nghĩa gì đối với VCCorp</div><div class="rung"><div class="rungtag">Điểm khởi đầu</div><div class="mrow"><span class="mk">Doanh nghiệp địa phương trên Magpie tại Việt Nam</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Mức đăng ký trung bình, mỗi tháng</span><span class="mv">₫5,000,000</span></div><div class="mrow"><span class="mk">Doanh thu Magpie tại Việt Nam, mỗi năm</span><span class="mv">₫18 tỷ</span></div><div class="mtotal"><div class="n">₫11.7 tỷ</div><div class="w">mỗi năm cho VCCorp, theo tỷ lệ 65% của bạn</div></div><div class="mshare"><span class="sp">0.03%</span> của thị trường quảng cáo ước tính US$2.8 tỷ của Việt Nam</div></div><div class="rung"><div class="rungtag">Nấc thang tiếp theo</div><div class="mrow"><span class="mk">Doanh nghiệp địa phương trên Magpie tại Việt Nam</span><span class="mv">1,000</span></div><div class="mrow"><span class="mk">Mức đăng ký trung bình, mỗi tháng</span><span class="mv">₫5,000,000</span></div><div class="mrow"><span class="mk">Doanh thu Magpie tại Việt Nam, mỗi năm</span><span class="mv">₫60 tỷ</span></div><div class="mtotal"><div class="n">₫39 tỷ</div><div class="w">mỗi năm cho VCCorp, theo tỷ lệ 65% của bạn</div></div><div class="mshare"><span class="sp">0.09%</span> của cùng thị trường ước tính US$2.8 tỷ đó</div></div><div class="mdisc">Mô hình minh họa, không phải lời hứa. Các giả định là những dòng ở trên: 300 hoặc 1,000 doanh nghiệp, mức đăng ký trung bình ₫5,000,000 mỗi tháng (khoảng US$200 theo tỷ giá giả định 25,000 đồng cho US$1, nằm trong các gói nhà sáng lập đã công bố), và tỷ lệ chia 65/35. Con số thực tế phụ thuộc vào tốc độ đội ngũ bán hàng của Admicro bán được sản phẩm, và tăng lên theo mỗi doanh nghiệp tham gia.</div></section>
+<div class="src">Nguồn: Ước tính thương mại, được ghi rõ như vậy, cho thị trường quảng cáo Việt Nam khoảng US$2.8 tỷ năm 2025 với kỹ thuật số khoảng 55 phần trăm (tổng quan thị trường Creazion Media 2026). TikTok Newsroom, hội nghị Apps Summit khu vực Đông Nam Á (70 triệu người dùng hàng tháng tại Việt Nam). Không có cơ quan đo lường quảng cáo chính thức nào của Việt Nam công bố một tổng số tương đương, vì vậy các con số trên trang này được trình bày là ước tính thương mại.</div>
+<div class="seclabel">Vì Sao Doanh Nghiệp Địa Phương Bị Bỏ Lại</div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Dòng tiền nhà sáng tạo được tổ chức cho các thương hiệu lớn</div><div class="note" style="font-size:13.5px;">Thị trường quảng cáo của Việt Nam ước tính khoảng US$2.8 tỷ mỗi năm, và khoảng 55 phần trăm là kỹ thuật số, theo ước tính thương mại. Dòng tiền đó được tổ chức cho các thương hiệu lớn làm việc với các nhà sáng tạo lớn, thông qua các agency và nền tảng toàn cầu. Một doanh nghiệp địa phương không thể tham gia. Các thỏa thuận được định giá theo số người theo dõi, không có con số cho thành phố của chính doanh nghiệp đó. Một doanh nghiệp có một địa điểm bị yêu cầu trả tiền cho một influencer toàn quốc mà người theo dõi rải rác khắp nơi, chỉ có một số ít ở thành phố của mình. Doanh nghiệp đó không thể tìm hoặc thẩm định các nhà sáng tạo sống ở đó. Doanh nghiệp không có nhân sự, và không có thời gian, để tự làm marketing bằng nhà sáng tạo. Và quyền sử dụng nội dung là một mớ rắc rối pháp lý. Phần chi tiêu marketing tăng trưởng nhanh nhất cứ thế đi qua doanh nghiệp địa phương.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Admicro đã nắm giữ mối quan hệ đó</div><div class="note" style="font-size:13.5px;">Admicro đã nắm giữ niềm tin và mối quan hệ bán hàng với chính những doanh nghiệp đó, là nhà bán quảng cáo quốc gia của Việt Nam với các đội ngũ bán hàng tại Hà Nội và Thành phố Hồ Chí Minh. Magpie là sản phẩm mà đội ngũ bán hàng của Admicro cuối cùng có thể bán cho họ, với tư cách là một sản phẩm dịch vụ và chia sẻ doanh thu: một khoản đăng ký hàng tháng cho mỗi nhà quảng cáo địa phương mà Admicro đã phục vụ, lặp lại hàng tháng, theo tỷ lệ 65% của VCCorp. Nó giữ tiền marketing địa phương hoạt động tại Việt Nam thay vì rò rỉ sang các nền tảng toàn cầu. Các nhà sáng tạo của Magpie là người địa phương, và mỗi nhà sáng tạo cho thấy khán giả thực sự của họ tại thành phố của mình trước khi doanh nghiệp lựa chọn. Họ được xếp hạng theo tầm tiếp cận địa phương đó, không phải tổng số người theo dõi, vì vậy doanh nghiệp đặt một người mà người theo dõi là hàng xóm có thể thực sự bước vào cửa. Đây là lần đầu tiên doanh nghiệp địa phương có một lối vào thực sự hiệu quả cho họ, và tại Việt Nam nó chỉ tồn tại thông qua VCCorp.</div></div>
+<div class="seclabel">Cách Thức Hoạt Động</div>
+<div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">Doanh nghiệp nhìn thấy con số địa phương thực</div><div class="note">Mỗi nhà sáng tạo cho thấy có bao nhiêu người theo dõi thực sự sống gần đó, trước khi doanh nghiệp chọn bất kỳ ai. Tầm tiếp cận địa phương trước, số người theo dõi sau.</div></div></div>
+<div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Doanh nghiệp đặt một nhà sáng tạo</div><div class="note">Nhà sáng tạo đến thăm, trải nghiệm doanh nghiệp như một khách hàng, và đăng bài về doanh nghiệp đó cho khán giả địa phương theo dõi họ.</div></div></div>
+<div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Doanh nghiệp nhận ROI thực sự có thể theo dõi</div><div class="note">Một báo cáo đơn giản: các bài đăng, tầm tiếp cận, và số khách hàng được đếm từ đó. Được đánh giá bằng con số, không phải lời hứa.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Miễn phí</div><div class="lbl" style="font-size:15.5px;">Chiến dịch đầu tiên của doanh nghiệp</div><div class="note">Doanh nghiệp vẫn chiêu đãi hoặc trả tiền cho nhà sáng tạo. Magpie không lấy gì trong chiến dịch đầu tiên.</div></div>
+<div class="seclabel">Ai Đứng Sau Magpie</div>
+<div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Nhà sáng lập</div><div class="note" style="font-size:13.5px;">Jeff đã điều hành chiến lược số cho các công ty truyền thông trong hơn 12 năm. Anh đã ra mắt ba công ty khởi nghiệp của riêng mình và làm việc với các công ty Fortune 100 cùng các influencer toàn cầu. Magpie nằm ở giao điểm của tất cả những điều đó: kinh doanh truyền thông, kinh doanh nhà sáng tạo, và kinh doanh địa phương.</div></div>
+<div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">Công ty đứng sau Magpie</div><div class="note">Magpie được xây dựng và vận hành bởi Extra Medium LLC, công ty của Jeff, có trụ sở tại Virginia Beach, Virginia.</div></div><div class="card"><div class="big">Magpie là gì</div><div class="lbl">Thị trường nhà sáng tạo địa phương</div><div class="note">Doanh nghiệp đặt các nhà sáng tạo địa phương đã được thẩm định và phê duyệt, nhìn thấy khán giả địa phương thực sự của mỗi nhà sáng tạo trước khi chọn, với nhà sáng tạo được xếp hạng theo tầm tiếp cận địa phương thay vì tổng số người theo dõi, nhận ROI có thể theo dõi, và quyền sử dụng được xử lý cho họ.</div></div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Mô hình đối tác dịch vụ hoạt động như thế nào</div><div class="note" style="font-size:13.5px;">Magpie mở từng thị trường một, với một đối tác tại mỗi thị trường. Đây là một thỏa thuận dịch vụ và chia sẻ doanh thu, không phải cổ phần, không phải quyền sở hữu, và không liên quan đến biên tập. Đối tác không trả gì cả và nhận 65% của mỗi đồng Magpie tại thị trường của mình, bao gồm cả doanh nghiệp đăng ký trực tiếp. Phần của đối tác là quảng bá trên các kênh của chính mình và đội ngũ bán hàng chào bán Magpie cùng với các tài sản truyền thông khác mà họ bán.</div></div>
+<div class="card wide"><div class="note" style="font-size:13.5px;">Một điểm trung thực: nền tảng hoạt động bằng đồng Việt Nam hôm nay, và công việc giao diện tiếng Việt là công việc chuẩn bị ra mắt cho lần ra mắt tại Việt Nam. Chúng tôi không tuyên bố giao diện tiếng Việt đã hoạt động hôm nay.</div></div>
+<section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Nhà sáng tạo tham gia mỗi ngày</div><div class="s">Ra mắt từng thành phố, từng quốc gia <span class="dot">•</span> một đối tác cho mỗi thị trường</div></section>
+<section class="close"><h2>Trang này được làm cho VCCorp.<br>Ghế Việt Nam chỉ dành cho một đối tác.</h2><p>Nếu hình thức này khiến bạn quan tâm, bức tranh đầy đủ đã được viết sẵn và sẵn sàng để gửi. Chỉ cần gửi email và nó sẽ là của bạn.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+<div class="signoff">Một đối tác cho mỗi thị trường hoặc quốc gia</div>
+<div class="foot">Magpie có trụ sở tại Virginia Beach và đang ra mắt tại các thành phố và quốc gia trên khắp thế giới.<br>Trang này là riêng tư và không được liệt kê.</div>
+  </div>
+  <div data-lang="en" hidden>
+<header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">VCCorp <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>VCCorp</b>.</div><div class="rule"></div></header>
+<section class="headline"><div class="kicker">Vietnam, One Partner</div><h1>Vietnam reads, watches and discovers through the VCCorp ecosystem.<br><span class="grad">Here is the local market it can own next.</span></h1><p class="sub">VCCorp is one of Vietnam's largest digital media and technology companies, and Admicro is its advertising sales network, serving advertisers across the country from Hanoi and Ho Chi Minh City. Magpie is a services and revenue share product for that sales network: a local creator marketplace that the Admicro sales team can sell to local businesses. No equity, no ownership, and no editorial implications of any kind.</p></section>
+<section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+<div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+<div class="seclabel">The Deal</div>
+<section class="zerocard"><div class="zero">₫0</div><div class="zt">What VCCorp pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+<section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to VCCorp</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+<div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie dong in Vietnam</div><div class="note">Including businesses that sign up directly. If it is earned in Vietnam, VCCorp shares in it. VCCorp owns the market with us in Vietnam, exclusively, as the services and sales partner.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">Advertising weight and a sales team</div><div class="note">Advertising weight across the channels of VCCorp, and the Admicro sales team offering Magpie alongside the other media assets they sell.</div></div></div>
+<div class="seclabel">The Money in Creators</div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:42px;">US$2.8 billion</div><div class="lbl" style="font-size:15.5px;">estimated total Vietnam advertising market in 2025</div><div class="note">A commercial estimate, labeled as such. Digital took about 55 percent of that total. Most of that digital money goes to global platforms, not to local businesses.</div></div>
+<div class="grid2"><div class="card"><div class="big grad">About 55%</div><div class="lbl">of Vietnam advertising is digital</div><div class="note">A commercial estimate for 2025. Facebook, TikTok and YouTube take most of the social spend inside that digital share.</div></div><div class="card"><div class="big grad">70 million</div><div class="lbl">monthly TikTok users in Vietnam</div><div class="note">A figure published by TikTok for Vietnam. Creator commerce and livestream selling are already central to how small businesses sell in Vietnam.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:26px;">₫4,975,000 / ₫8,725,000 / ₫17,475,000</div><div class="lbl" style="font-size:15.5px;">What a business pays, per month</div><div class="note">Three monthly plans a business in Vietnam can choose from, converted from the standard founding prices of US$199, US$349 and US$699 at an assumed rate of 25,000 dong to US$1, with sensible rounding. That pricing is the business subscription, never a partner cost. VCCorp pays nothing and takes 65 percent of every dong.</div></div>
+<section class="model"><div class="mt">What it could mean for VCCorp</div><div class="rung"><div class="rungtag">The starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in Vietnam</span><span class="mv">300</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">₫5,000,000</span></div><div class="mrow"><span class="mk">Magpie revenue in Vietnam, per year</span><span class="mv">₫18 billion</span></div><div class="mtotal"><div class="n">₫11.7 billion</div><div class="w">a year to VCCorp, at your 65% share</div></div><div class="mshare"><span class="sp">0.03%</span> of Vietnam's estimated US$2.8 billion advertising market</div></div><div class="rung"><div class="rungtag">The next rung</div><div class="mrow"><span class="mk">Local businesses on Magpie in Vietnam</span><span class="mv">1,000</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">₫5,000,000</span></div><div class="mrow"><span class="mk">Magpie revenue in Vietnam, per year</span><span class="mv">₫60 billion</span></div><div class="mtotal"><div class="n">₫39 billion</div><div class="w">a year to VCCorp, at your 65% share</div></div><div class="mshare"><span class="sp">0.09%</span> of the same estimated US$2.8 billion market</div></div><div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above: 300 or 1,000 businesses, an average subscription of ₫5,000,000 a month (about US$200 at the assumed rate of 25,000 dong to US$1, inside the published founding plans), and the 65/35 split. The real figures depend on how fast the Admicro sales team sells it, and they grow with every business added.</div></section>
+<div class="src">Sources: Commercial estimates, labeled as such, for a Vietnam advertising market of about US$2.8 billion in 2025 with digital at about 55 percent (Creazion Media 2026 market overview). TikTok Newsroom, SEA Apps Summit (70 million monthly users in Vietnam). No official Vietnam advertising body publishes an equivalent total, so the figures on this page are presented as commercial estimates.</div>
+<div class="seclabel">Why Local Businesses Are Left Out</div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div><div class="note" style="font-size:13.5px;">Vietnam advertising is an estimated US$2.8 billion a year, and about 55 percent of it is digital, on commercial estimates. That money is organized for national brands working with big creators, through agencies and global platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own city. A business with one location is asked to pay for a national influencer whose followers are scattered everywhere, with only a handful in its own city. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Admicro already holds the relationship</div><div class="note" style="font-size:13.5px;">Admicro already holds the trust and the sales relationships with exactly those businesses, as Vietnam's national advertising sales house with sales teams in Hanoi and Ho Chi Minh City. Magpie is the product its sales team can finally sell them, as a services and revenue share product: a monthly subscription for every local advertiser Admicro already serves, recurring, at the 65% share of VCCorp. It keeps local marketing money working in Vietnam instead of leaking to the global platforms. Magpie creators are local, and each one shows the audience they actually have in their own city before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbours who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in Vietnam it exists only through VCCorp.</div></div>
+<div class="seclabel">How It Works</div>
+<div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+<div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+<div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign</div><div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div></div>
+<div class="seclabel">Who Is Behind Magpie</div>
+<div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+<div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">The company behind Magpie</div><div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div></div><div class="card"><div class="big">What Magpie is</div><div class="lbl">The local creator marketplace</div><div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div></div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">How the services partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one partner in each. This is a services and revenue share agreement, not equity, not ownership, and with no editorial involvement. The partner pays nothing and takes 65% of every Magpie dong in its market, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell.</div></div>
+<div class="card wide"><div class="note" style="font-size:13.5px;">One honest point: the platform runs in Vietnamese dong today, and the Vietnamese interface work is launch preparation work for the Vietnam launch. We do not claim a Vietnamese interface is live today.</div></div>
+<section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country <span class="dot">•</span> one partner per market</div></section>
+<section class="close"><h2>This page was made for VCCorp.<br>The Vietnam seat is one partner only.</h2><p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+<div class="signoff">One partner for every market or country</div>
+<div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
