@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VLTAVA LABE MEDIA × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="langbar">
+    <button type="button" class="on" data-set="cs" onclick="setLang('cs')">Čeština</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+
+  <div data-lang="cs">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">VLTAVA LABE MEDIA <span class="x">×</span> Magpie</div>
+    <div class="private">Soukromá stránka, vytvořená pro <b>VLTAVA LABE MEDIA</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Česko, jeden partner</div>
+    <h1>Regionální Česko čte Deník.<br><span class="grad">Tady je lokální trh, který může být další váš.</span></h1>
+    <p class="sub">VLTAVA LABE MEDIA je český dům regionálního tisku: 73 regionálních deníků Deník, časopisy, agentura AdActive a Česká distribuční. Žádný vydavatel v Česku není blíž lokálním firmám, město po městě. Magpie je lokální trh s tvůrci a běží přesně na tom: důvěryhodné lokální jméno a prodejní tým za ním.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Podívejte se na platformu naživo</span><span class="d">3 minuty</span></div>
+  </section>
+  <div class="watchlink">Podívejte se kdykoli na <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Nabídka</div>
+
+  <section class="zerocard">
+    <div class="zero">0 Kč</div>
+    <div class="zt">Co platí VLTAVA LABE MEDIA</div>
+    <div class="zs">Žádný vstupní poplatek. Žádný měsíční poplatek. Žádné náklady.<br>Jediné peníze, které se hýbou, jsou předplatné firem.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Lokální firmy platí předplatné</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">pro VLTAVA LABE MEDIA</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">pro Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">z každé koruny Magpie v Česku</div>
+      <div class="note">Včetně firem, které se zaregistrují přímo. Pokud se vydělá v Česku, VLTAVA LABE MEDIA se na tom podílí. VLTAVA LABE MEDIA vlastní trh spolu s námi v Česku, exkluzivně.</div>
+    </div>
+    <div class="card">
+      <div class="big">Vaše strana</div>
+      <div class="lbl">73 regionálních deníků a lokální prodejní tým</div>
+      <div class="note">Reklamní prostor napříč Deníkem, časopisy a tituly VLTAVA LABE MEDIA a jeho prodejní tým, který nabízí Magpie vedle ostatních mediálních produktů, které prodává.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Peníze, které odcházejí z Česka</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">150,2 mld. Kč</div>
+    <div class="lbl" style="font-size:15.5px;">celkové investice do marketingové komunikace v Česku v roce 2024</div>
+    <div class="note">Investice do marketingové komunikace v Česku dosáhly v roce 2024 celkem 150,2 miliardy Kč (AKA a ASMEA). Stále větší část z nich je digitální a většina těchto digitálních peněz odchází ke globálním platformám.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">70,7 mld. Kč</div>
+      <div class="lbl">online reklamy v Česku v roce 2025</div>
+      <div class="note">SPIR vyčísluje online reklamu v roce 2025 na 70,7 miliardy Kč, což je nárůst o 10,6 procenta. Lokální vydavatelé z ní vidí jen málo.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">73</div>
+      <div class="lbl">regionálních deníků v síti Deník</div>
+      <div class="note">73 regionálních mutací Deníku, prodávaných podle zveřejněných ceníků včetně lokálních balíčků, dává VLTAVA LABE MEDIA lokální prodejní stopu, jaké se žádný jiný český vydavatel nevyrovná.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">4 677 Kč / 8 202 Kč / 16 427 Kč</div>
+    <div class="lbl" style="font-size:15.5px;">Co platí firma, měsíčně</div>
+    <div class="note">Tři měsíční balíčky, ze kterých si česká firma může vybrat, přepočtené ze standardních zakladatelských cen 199 US$, 349 US$ a 699 US$ při předpokládaném kurzu 23,5 Kč za 1 US$, zaokrouhlené. Tato cena je předplatné firmy, nikdy náklad partnera. VLTAVA LABE MEDIA neplatí nic a bere 65 procent z každé koruny.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Co by to mohlo znamenat pro VLTAVA LABE MEDIA</div>
+    <div class="rung">
+      <div class="rungtag">Výchozí bod</div>
+      <div class="mrow"><span class="mk">Lokální firmy na Magpie v Česku</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Průměrné předplatné, měsíčně</span><span class="mv">4 700 Kč</span></div>
+      <div class="mrow"><span class="mk">Příjmy Magpie v Česku, ročně</span><span class="mv">16 920 000 Kč</span></div>
+      <div class="mtotal"><div class="n">10 998 000 Kč</div><div class="w">ročně pro VLTAVA LABE MEDIA, při vašem 65% podílu</div></div>
+      <div class="mshare"><span class="sp">0,02 %</span> online reklamního trhu Česka ve výši 70,7 mld. Kč</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Další stupeň</div>
+      <div class="mrow"><span class="mk">Lokální firmy na Magpie v Česku</span><span class="mv">800</span></div>
+      <div class="mrow"><span class="mk">Průměrné předplatné, měsíčně</span><span class="mv">4 700 Kč</span></div>
+      <div class="mrow"><span class="mk">Příjmy Magpie v Česku, ročně</span><span class="mv">45 120 000 Kč</span></div>
+      <div class="mtotal"><div class="n">29 328 000 Kč</div><div class="w">ročně pro VLTAVA LABE MEDIA, při vašem 65% podílu</div></div>
+      <div class="mshare"><span class="sp">0,06 %</span> online reklamního trhu Česka ve výši 70,7 mld. Kč</div>
+    </div>
+    <div class="mdisc">Ilustrativní model, ne slib. Předpoklady jsou řádky výše: 300 nebo 800 firem, průměrné předplatné 4 700 Kč měsíčně (přibližně 200 US$ při předpokládaném kurzu 23,5 Kč za 1 US$, v rámci zveřejněných zakladatelských balíčků) a rozdělení 65/35. I další stupeň je jen malý zlomek online trhu Česka. Skutečná čísla závisí na tom, jak rychle je prodejní tým VLTAVA LABE MEDIA prodá, a rostou s každou přidanou firmou.</div>
+  </section>
+
+  <div class="src">Zdroje: AKA a ASMEA, výroční zpráva o reklamním trhu (celkové investice do marketingové komunikace 150,2 mld. Kč v roce 2024). SPIR (online reklama 70,7 mld. Kč v roce 2025, nárůst o 10,6 procenta). Obě organizace používají odlišné vymezení trhu, proto se každé číslo uvádí na vlastním základě.</div>
+
+  <div class="seclabel">Proč jsou lokální firmy vynechané</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Peníze pro tvůrce jsou organizované pro národní značky</div>
+    <div class="note" style="font-size:13.5px;">Výdaje na tvůrce a influencery v Česku rychle rostou a jsou organizované pro národní značky, které pracují s velkými tvůrci, přes agentury a globální platformy. Lokální firma se do toho neumí zapojit. Zakázky se oceňují podle počtu sledujících, bez čísel pro její vlastní město. Firma s jednou provozovnou má platit za národního influencera, jehož sledující jsou rozptýlení všude a jen hrstka je poblíž. Nedokáže najít ani prověřit tvůrce, kteří tam žijí. Nemá lidi ani čas dělat marketing s tvůrci sama. A užívací práva jsou právní zmatek. Nejrychleji rostoucí část marketingových výdajů lokální firmy míjí.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">VLTAVA LABE MEDIA už ten vztah má</div>
+    <div class="note" style="font-size:13.5px;">VLTAVA LABE MEDIA už má důvěru a prodejní vztahy přesně s těmito firmami, přes 73 regionálních deníků Deník, své časopisy a prodejní týmy po celém Česku. Magpie je produkt, který jim jeho prodejní tým konečně může prodat: měsíční předplatné pro každého lokálního inzerenta, kterého VLTAVA LABE MEDIA už obsluhuje, opakující se, s 65% podílem pro VLTAVA LABE MEDIA. Udržuje peníze lokálního marketingu v práci v Česku, místo aby unikaly ke globálním platformám. Tvůrci Magpie jsou lokální a každý z nich ukáže publikum, které skutečně má ve svém městě, dřív než si firma vybere. Seřazení jsou podle tohoto lokálního dosahu, ne podle celkového počtu sledujících, takže firma si objedná někoho, jehož sledující jsou sousedé, kteří mohou skutečně vejít dovnitř. Je to poprvé, co lokální firmy mají cestu, která pro ně skutečně funguje, a v Česku existuje jen přes VLTAVA LABE MEDIA.</div>
+  </div>
+
+  <div class="seclabel">Jak to funguje</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Firma vidí skutečná lokální čísla</div>
+    <div class="note">Každý tvůrce ukáže, kolik jeho sledujících skutečně žije poblíž, dřív než si firma někoho vybere. Lokální dosah na prvním místě, počet sledujících na druhém.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Objedná si tvůrce</div>
+    <div class="note">Tvůrce navštíví firmu, zažije ji jako zákazník a zveřejní o ní příspěvek pro lokální publikum, které ho sleduje.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Získá návratnost, kterou umí skutečně sledovat</div>
+    <div class="note">Jeden jednoduchý přehled: příspěvky, dosah a zákazníci, kteří se z toho spočítali. Hodnoceno podle čísel, ne slibů.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Zdarma</div>
+    <div class="lbl" style="font-size:15.5px;">První kampaň firmy</div>
+    <div class="note">Firma stále tvůrce pohostí nebo mu zaplatí. Magpie si z první kampaně nebere nic.</div>
+  </div>
+
+  <div class="seclabel">Kdo stojí za Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff se věnuje digitální strategii pro mediální společnosti více než 12 let. Založil tři vlastní startupy a pracoval se společnostmi z Fortune 100 a globálními influencery. Magpie je průsečíkem toho všeho: mediálního byznysu, byznysu tvůrců a lokálního byznysu.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Společnost za Magpie</div>
+      <div class="note">Magpie vyvíjí a provozuje Extra Medium LLC, Jeffova společnost se sídlem ve Virginia Beach ve Virginii.</div>
+    </div>
+    <div class="card">
+      <div class="big">Co je Magpie</div>
+      <div class="lbl">Lokální trh s tvůrci</div>
+      <div class="note">Firmy si objednávají prověřené, schválené lokální tvůrce, před výběrem vidí skutečné lokální publikum každého tvůrce, tvůrci jsou seřazeni podle lokálního dosahu a ne podle celkového počtu sledujících, získají návratnost, kterou umí sledovat, a užívací práva mají vyřešená.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Jak funguje partnerský model</div>
+    <div class="note" style="font-size:13.5px;">Magpie otevírá jeden trh najednou, s jedním mediálním partnerem v každém. Partner neplatí nic a bere 65 % z každé koruny Magpie ve svém trhu, včetně firem, které se zaregistrují přímo. Stranou partnera je propagace na jeho vlastních kanálech a jeho prodejní tým, který nabízí Magpie vedle ostatních mediálních produktů, které prodává. Je to podíl na příjmech, ne nákup.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">Jedna upřímná poznámka k jazyku a penězům: platforma dnes běží v českých korunách a rozhraní v češtině je součástí přípravy spuštění v Česku. Netvrdíme, že české rozhraní je dnes aktivní. VLTAVA LABE MEDIA nefinancuje žádnou lokalizaci.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Tvůrci se přidávají každý den</div>
+    <div class="s">Spouštíme město po městě, zemi po zemi <span class="dot">•</span> jeden mediální partner na trh</div>
+  </section>
+
+  <section class="close">
+    <h2>Tato stránka byla vytvořena pro VLTAVA LABE MEDIA.<br>České místo je jen pro jednoho partnera.</h2>
+    <p>Pokud vás tvar této nabídky zaujme, celý obraz je sepsaný a připravený k odeslání. Stačí poslat e-mail a je váš.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Poslat e-mail</a>
+  </section>
+
+  <div class="signoff">Jeden mediální partner pro každý trh nebo zemi</div>
+
+  <div class="foot">Magpie sídlí ve Virginia Beach a spouští se ve městech a zemích po celém světě.<br>Tato stránka je soukromá a neuvedená.</div>
+
+  </div>
+  <div data-lang="en" hidden>
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">VLTAVA LABE MEDIA <span class="x">×</span> Magpie</div>
+    <div class="private">A private page, made for <b>VLTAVA LABE MEDIA</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Czechia, One Partner</div>
+    <h1>Regional Czechia reads Deník.<br><span class="grad">Here is the local market it can own next.</span></h1>
+    <p class="sub">VLTAVA LABE MEDIA is Czechia's regional press house: 73 Deník regional dailies, magazines, the AdActive agency and Česká distribuční. No publisher in Czechia sits closer to local businesses, town by town. Magpie is the local creator marketplace, and it runs on exactly that: a trusted local name and the sales team behind it.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div>
+  </section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">The Deal</div>
+
+  <section class="zerocard">
+    <div class="zero">CZK 0</div>
+    <div class="zt">What VLTAVA LABE MEDIA pays</div>
+    <div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Local businesses pay subscriptions</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">to VLTAVA LABE MEDIA</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">of every Magpie koruna in Czechia</div>
+      <div class="note">Including businesses that sign up directly. If it is earned in Czechia, VLTAVA LABE MEDIA shares in it. VLTAVA LABE MEDIA owns the market with us in Czechia, exclusively.</div>
+    </div>
+    <div class="card">
+      <div class="big">Your side</div>
+      <div class="lbl">73 regional dailies and a local sales team</div>
+      <div class="note">Advertising weight across Deník, the magazines and the titles of VLTAVA LABE MEDIA, and its sales team offering Magpie alongside the other media assets they sell.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">The Money Leaving Czechia</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">CZK 150.2bn</div>
+    <div class="lbl" style="font-size:15.5px;">total marketing communication investment in Czechia in 2024</div>
+    <div class="note">Marketing communication investment in Czechia reached CZK 150.2 billion in 2024 (AKA and ASMEA). A growing share of it is digital, and most of that digital money goes to global platforms.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">CZK 70.7bn</div>
+      <div class="lbl">of online advertising in Czechia in 2025</div>
+      <div class="note">SPIR puts online advertising at CZK 70.7 billion in 2025, up 10.6 percent. Local publishers see little of it.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">73</div>
+      <div class="lbl">regional dailies in the Deník network</div>
+      <div class="note">73 regional editions of Deník, sold against published rate cards including local packages, give VLTAVA LABE MEDIA a local sales footprint no other Czech publisher can match.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">CZK 4,677 / CZK 8,202 / CZK 16,427</div>
+    <div class="lbl" style="font-size:15.5px;">What a business pays, per month</div>
+    <div class="note">Three monthly plans a Czech business can choose from, converted from the standard founding prices of US$199, US$349 and US$699 at an assumed rate of CZK 23.5 to US$1, rounded. That pricing is the business's subscription, never a partner cost. VLTAVA LABE MEDIA pays nothing and takes 65 percent of every koruna.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">What it could mean for VLTAVA LABE MEDIA</div>
+    <div class="rung">
+      <div class="rungtag">The starting point</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie in Czechia</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">CZK 4,700</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Czechia, per year</span><span class="mv">CZK 16,920,000</span></div>
+      <div class="mtotal"><div class="n">CZK 10,998,000</div><div class="w">a year to VLTAVA LABE MEDIA, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">0.02%</span> of Czechia's CZK 70.7 billion online advertising market</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">The next rung</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie in Czechia</span><span class="mv">800</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">CZK 4,700</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Czechia, per year</span><span class="mv">CZK 45,120,000</span></div>
+      <div class="mtotal"><div class="n">CZK 29,328,000</div><div class="w">a year to VLTAVA LABE MEDIA, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">0.06%</span> of Czechia's CZK 70.7 billion online advertising market</div>
+    </div>
+    <div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above: 300 or 800 businesses, an average subscription of CZK 4,700 a month (about US$200 at the assumed rate of CZK 23.5 to US$1, inside the published founding plans), and the 65/35 split. Even the next rung is a small fraction of Czechia's online market. The real figures depend on how fast the VLTAVA LABE MEDIA sales team sells it, and they grow with every business added.</div>
+  </section>
+
+  <div class="src">Sources: AKA and ASMEA annual advertising report (total marketing communication investment of CZK 150.2 billion in 2024). SPIR (online advertising of CZK 70.7 billion in 2025, up 10.6 percent). The two bodies use different perimeters, so each figure is quoted on its own base.</div>
+
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div>
+    <div class="note" style="font-size:13.5px;">Creator and influencer spend in Czechia is growing fast, and it is organized for national brands working with big creators, through agencies and global platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own city or town. A business with one location is asked to pay for a national influencer whose followers are scattered everywhere, with only a handful nearby. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">VLTAVA LABE MEDIA already holds the relationship</div>
+    <div class="note" style="font-size:13.5px;">VLTAVA LABE MEDIA already holds the trust and the sales relationships with exactly those businesses, through its 73 Deník regional dailies, its magazines and its sales teams across Czechia. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser VLTAVA LABE MEDIA already serves, recurring, at the 65% share of VLTAVA LABE MEDIA. It keeps local marketing money working in Czechia instead of leaking to the global platforms. Magpie's creators are local, and each one shows the audience they actually have in their own city before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbours who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in Czechia it exists only through VLTAVA LABE MEDIA.</div>
+  </div>
+
+  <div class="seclabel">How It Works</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">A business sees real local numbers</div>
+    <div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">It books a creator</div>
+    <div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">It gets ROI it can actually track</div>
+    <div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Free</div>
+    <div class="lbl" style="font-size:15.5px;">A business's first campaign</div>
+    <div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div>
+  </div>
+
+  <div class="seclabel">Who Is Behind Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">The company behind Magpie</div>
+      <div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">What Magpie is</div>
+      <div class="lbl">The local creator marketplace</div>
+      <div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">How the partner model works</div>
+    <div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie koruna in its market, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">One honest line on language and money: the platform runs in Czech koruna today, and a Czech language interface is launch preparation work for Czechia. We do not claim a Czech interface is live today. VLTAVA LABE MEDIA is not funding any localization.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div>
+    <div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div>
+  </section>
+
+  <section class="close">
+    <h2>This page was made for VLTAVA LABE MEDIA.<br>The Czechia seat is one partner only.</h2>
+    <p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">One media partner for every market or country</div>
+
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>

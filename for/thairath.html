@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thairath Group × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="langbar">
+    <button type="button" class="on" data-set="th" onclick="setLang('th')">ภาษาไทย</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+
+  <div data-lang="th">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Thairath Group <span class="x">×</span> Magpie</div>
+    <div class="private">หน้าเว็บส่วนตัว จัดทำขึ้นสำหรับ <b>Thairath Group</b></div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">ประเทศไทย พาร์ทเนอร์เพียงรายเดียว</div>
+    <h1>คนไทยทั้งประเทศอ่านไทยรัฐ<br><span class="grad">นี่คือตลาดท้องถิ่นที่ไทยรัฐเป็นเจ้าของได้เป็นรายต่อไป</span></h1>
+    <p class="sub">ไทยรัฐคือกลุ่มสื่อที่ใหญ่ที่สุดของประเทศไทย หนังสือพิมพ์ไทยรัฐที่มียอดจำหน่ายมากกว่าหนึ่งล้านฉบับต่อวัน ไทยรัฐทีวี และไทยรัฐออนไลน์ ไม่มีผู้ผลิตสื่อรายใดในประเทศไทยใกล้ชิดกับธุรกิจท้องถิ่นเท่านี้ ทั่วทุกจังหวัด Magpie คือตลาดครีเอเตอร์ท้องถิ่น และทำงานบนสิ่งนั้นพอดี ชื่อท้องถิ่นที่น่าเชื่อถือ และทีมขายที่อยู่เบื้องหลัง</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">ชมแพลตฟอร์มจริง</span><span class="d">3 นาที</span></div>
+  </section>
+  <div class="watchlink">ชมได้ตลอดเวลาที่ <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">ข้อเสนอ</div>
+
+  <section class="zerocard">
+    <div class="zero">0 บาท</div>
+    <div class="zt">สิ่งที่กลุ่มไทยรัฐต้องจ่าย</div>
+    <div class="zs">ไม่มีค่าธรรมเนียมแรกเข้า ไม่มีค่าธรรมเนียมรายเดือน ไม่มีค่าใช้จ่ายใดใด<br>เงินเพียงอย่างเดียวที่เคลื่อนไหว คือค่าสมาชิกของธุรกิจ</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">ธุรกิจท้องถิ่นจ่ายค่าสมาชิก</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">ให้กลุ่มไทยรัฐ</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">ให้ Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">จากทุกบาทของ Magpie ในประเทศไทย</div>
+      <div class="note">รวมถึงธุรกิจที่สมัครเข้ามาโดยตรง หากมีรายได้เกิดขึ้นในประเทศไทย กลุ่มไทยรัฐจะมีส่วนแบ่งในรายได้นั้น กลุ่มไทยรัฐเป็นเจ้าของตลาดร่วมกับเราในประเทศไทย แต่เพียงผู้เดียว</div>
+    </div>
+    <div class="card">
+      <div class="big">ส่วนของท่าน</div>
+      <div class="lbl">หนังสือพิมพ์ ทีวี ออนไลน์ และทีมขายท้องถิ่น</div>
+      <div class="note">พื้นที่โฆษณาผ่านหนังสือพิมพ์ไทยรัฐ ไทยรัฐทีวี และไทยรัฐออนไลน์ และทีมขายของท่านที่นำเสนอ Magpie ควบคู่กับสื่ออื่นอื่นที่ทีมขายอยู่แล้ว</div>
+    </div>
+  </div>
+
+  <div class="seclabel">เงินที่ไหลออกจากประเทศไทย</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">33,105 ล้านบาท</div>
+    <div class="lbl" style="font-size:15.5px;">งบโฆษณาดิจิทัลของประเทศไทยที่คาดการณ์ในปี 2025</div>
+    <div class="note">สมาคมโฆษณาดิจิทัลไทย (DAAT) ร่วมกับ Kantar คาดการณ์งบโฆษณาดิจิทัลของไทยในปี 2025 ไว้ที่ 33,105 ล้านบาท ส่วนใหญ่ของเงินจำนวนนี้ไหลไปสู่แพลตฟอร์มระดับโลก</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">26%</div>
+      <div class="lbl">ของงบดิจิทัลไปที่ Meta</div>
+      <div class="note">Meta ครองงบดิจิทัล 8,451 ล้านบาท หรือ 26 เปอร์เซ็นต์ในปี 2025 ตามรายงานของ DAAT และ Kantar ผู้ผลิตสื่อท้องถิ่นแทบไม่ได้เห็นเงินส่วนนี้เลย</div>
+    </div>
+    <div class="card">
+      <div class="big grad">20%</div>
+      <div class="lbl">ของงบดิจิทัลไปที่ TikTok และกำลังเติบโตเร็ว</div>
+      <div class="note">TikTok ครองงบ 6,776 ล้านบาท หรือ 20 เปอร์เซ็นต์ เติบโต 63 เปอร์เซ็นต์จากปีก่อน และขึ้นเป็นอันดับสองของตลาด แซงหน้า YouTube</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">6,965 บาท / 12,215 บาท / 24,465 บาท</div>
+    <div class="lbl" style="font-size:15.5px;">สิ่งที่ธุรกิจจ่ายต่อเดือน</div>
+    <div class="note">แพ็กเกจรายเดือนสามระดับที่ธุรกิจไทยเลือกได้ แปลงจากราคาผู้ก่อตั้งมาตรฐาน 199 ดอลลาร์ 349 ดอลลาร์ และ 699 ดอลลาร์ ที่อัตราแลกเปลี่ยนโดยประมาณ 35 บาทต่อ 1 ดอลลาร์ ปัดเศษแล้ว ราคานี้คือค่าสมาชิกของธุรกิจ ไม่ใช่ค่าใช้จ่ายของพาร์ทเนอร์ กลุ่มไทยรัฐไม่ต้องจ่ายอะไรเลย และรับ 65 เปอร์เซ็นต์จากทุกบาท</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">สิ่งนี้อาจหมายถึงอะไรสำหรับกลุ่มไทยรัฐ</div>
+    <div class="rung">
+      <div class="rungtag">จุดเริ่มต้น</div>
+      <div class="mrow"><span class="mk">ธุรกิจท้องถิ่นบน Magpie ในประเทศไทย</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">ค่าสมาชิกเฉลี่ยต่อเดือน</span><span class="mv">7,000 บาท</span></div>
+      <div class="mrow"><span class="mk">รายได้ของ Magpie ในประเทศไทยต่อปี</span><span class="mv">25,200,000 บาท</span></div>
+      <div class="mtotal"><div class="n">16,380,000 บาท</div><div class="w">ต่อปีให้กลุ่มไทยรัฐ ที่ส่วนแบ่ง 65% ของท่าน</div></div>
+      <div class="mshare"><span class="sp">0.08%</span> ของตลาดโฆษณาดิจิทัลไทยมูลค่า 33,105 ล้านบาท</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">ขั้นต่อไป</div>
+      <div class="mrow"><span class="mk">ธุรกิจท้องถิ่นบน Magpie ในประเทศไทย</span><span class="mv">800</span></div>
+      <div class="mrow"><span class="mk">ค่าสมาชิกเฉลี่ยต่อเดือน</span><span class="mv">7,000 บาท</span></div>
+      <div class="mrow"><span class="mk">รายได้ของ Magpie ในประเทศไทยต่อปี</span><span class="mv">67,200,000 บาท</span></div>
+      <div class="mtotal"><div class="n">43,680,000 บาท</div><div class="w">ต่อปีให้กลุ่มไทยรัฐ ที่ส่วนแบ่ง 65% ของท่าน</div></div>
+      <div class="mshare"><span class="sp">0.20%</span> ของตลาดโฆษณาดิจิทัลไทยมูลค่า 33,105 ล้านบาท</div>
+    </div>
+    <div class="mdisc">แบบจำลองเพื่อประกอบการพิจารณา ไม่ใช่คำสัญญา สมมติฐานคือบรรทัดด้านบน ธุรกิจ 300 หรือ 800 ราย ค่าสมาชิกเฉลี่ย 7,000 บาทต่อเดือน (ประมาณ 200 ดอลลาร์ ที่อัตราแลกเปลี่ยนโดยประมาณ 35 บาทต่อ 1 ดอลลาร์ ภายในแพ็กเกจผู้ก่อตั้งที่เผยแพร่) และการแบ่ง 65/35 แม้แต่ขั้นต่อไปก็เป็นเพียงเศษส่วนเล็กเล็กของตลาดดิจิทัลไทย ตัวเลขจริงขึ้นอยู่กับว่าทีมขายของกลุ่มไทยรัฐขายได้เร็วเพียงใด และเติบโตขึ้นทุกครั้งที่มีธุรกิจเพิ่มเข้ามา</div>
+  </section>
+
+  <div class="src">แหล่งข้อมูล DAAT ร่วมกับ Kantar รายงานกลางปี 2025 (คาดการณ์งบโฆษณาดิจิทัล 33,105 ล้านบาทในปี 2025 Meta 26 เปอร์เซ็นต์ TikTok 20 เปอร์เซ็นต์ เติบโต 63 เปอร์เซ็นต์จากปีก่อน)</div>
+
+  <div class="seclabel">เหตุใดธุรกิจท้องถิ่นจึงถูกทิ้งไว้ข้างนอก</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">เงินของครีเอเตอร์ถูกจัดเตรียมไว้สำหรับแบรนด์ระดับประเทศ</div>
+    <div class="note" style="font-size:13.5px;">งบครีเอเตอร์และอินฟลูเอนเซอร์ในประเทศไทยเติบโตอย่างรวดเร็ว และถูกจัดเตรียมไว้สำหรับแบรนด์ระดับประเทศที่ทำงานกับครีเอเตอร์รายใหญ่ ผ่านเอเจนซีและแพลตฟอร์มระดับโลก ธุรกิจท้องถิ่นเข้าไปร่วมไม่ได้ ข้อตกลงถูกตั้งราคาตามจำนวนผู้ติดตาม โดยไม่มีตัวเลขสำหรับเมืองของตนเอง ธุรกิจที่มีสาขาเดียวต้องจ่ายเงินให้อินฟลูเอนเซอร์ระดับประเทศที่ผู้ติดตามกระจายอยู่ทั่วประเทศ มีเพียงไม่กี่คนที่อยู่ใกล้ใกล้ ธุรกิจหาครีเอเตอร์ที่อาศัยอยู่แถวนั้นไม่เจอ และตรวจสอบไม่ได้ ไม่มีพนักงานและไม่มีเวลาทำการตลาดกับครีเอเตอร์ด้วยตนเอง และสิทธิ์การใช้ผลงานก็เป็นเรื่องกฎหมายที่ยุ่งเหยิง ส่วนที่เติบโตเร็วที่สุดของงบการตลาดกำลังผ่านธุรกิจท้องถิ่นไป</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">กลุ่มไทยรัฐมีความสัมพันธ์นั้นอยู่แล้ว</div>
+    <div class="note" style="font-size:13.5px;">กลุ่มไทยรัฐมีความไว้วางใจและความสัมพันธ์ทางการขายกับธุรกิจเหล่านั้นอยู่แล้ว ผ่านหนังสือพิมพ์ไทยรัฐ ไทยรัฐทีวี และไทยรัฐออนไลน์ ทั่วประเทศไทย Magpie คือผลิตภัณฑ์ที่ทีมขายของท่านขายให้ธุรกิจเหล่านั้นได้ในที่สุด ค่าสมาชิกรายเดือนสำหรับผู้ลงโฆษณาท้องถิ่นทุกรายที่กลุ่มไทยรัฐให้บริการอยู่แล้ว เป็นรายได้ประจำ ที่ส่วนแบ่ง 65 เปอร์เซ็นต์ให้กลุ่มไทยรัฐ ช่วยให้เงินการตลาดท้องถิ่นทำงานอยู่ในประเทศไทย แทนที่จะรั่วไหลไปสู่แพลตฟอร์มระดับโลก ครีเอเตอร์ของ Magpie เป็นคนท้องถิ่น และแต่ละคนแสดงผู้ชมที่มีอยู่จริงในเมืองของตนเอง ก่อนที่ธุรกิจจะเลือก พวกเขาถูกจัดอันดับตามการเข้าถึงในท้องถิ่นนั้น ไม่ใช่ตามจำนวนผู้ติดตามรวม ดังนั้นธุรกิจจึงจองคนที่ผู้ติดตามเป็นเพื่อนบ้านที่เดินเข้ามาในร้านได้จริง นี่เป็นครั้งแรกที่ธุรกิจท้องถิ่นมีช่องทางที่ใช้งานได้จริงสำหรับพวกเขา และในประเทศไทย ช่องทางนี้มีอยู่ผ่านกลุ่มไทยรัฐเท่านั้น</div>
+  </div>
+
+  <div class="seclabel">วิธีการทำงาน</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">ธุรกิจเห็นตัวเลขท้องถิ่นจริง</div>
+    <div class="note">ครีเอเตอร์ทุกคนแสดงให้เห็นว่าผู้ติดตามจำนวนเท่าใดอาศัยอยู่ใกล้ใกล้จริง ก่อนที่ธุรกิจจะเลือกใคร การเข้าถึงในท้องถิ่นมาก่อน จำนวนผู้ติดตามมาทีหลัง</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">ธุรกิจจองครีเอเตอร์</div>
+    <div class="note">ครีเอเตอร์ไปเยือนธุรกิจ สัมผัสประสบการณ์แบบลูกค้า และโพสต์เรื่องราวให้ผู้ชมท้องถิ่นที่ติดตามอยู่ได้เห็น</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">ธุรกิจได้รับผลตอบแทนที่ติดตามได้จริง</div>
+    <div class="note">รายงานง่ายง่ายเพียงฉบับเดียว โพสต์ การเข้าถึง และลูกค้าที่นับได้จากสิ่งนั้น ตัดสินด้วยตัวเลข ไม่ใช่คำสัญญา</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">ฟรี</div>
+    <div class="lbl" style="font-size:15.5px;">แคมเปญแรกของธุรกิจ</div>
+    <div class="note">ธุรกิจยังคงเลี้ยงอาหารหรือจ่ายเงินให้ครีเอเตอร์ Magpie ไม่หักอะไรเลยจากแคมเปญแรก</div>
+  </div>
+
+  <div class="seclabel">ใครอยู่เบื้องหลัง Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff ทำงานด้านกลยุทธ์ดิจิทัลให้บริษัทสื่อมามากกว่า 12 ปี เขาก่อตั้งสตาร์ทอัพของตนเองสามราย และทำงานกับบริษัทใน Fortune 100 และอินฟลูเอนเซอร์ระดับโลก Magpie คือจุดตัดของสิ่งเหล่านั้นทั้งหมด ธุรกิจสื่อ ธุรกิจครีเอเตอร์ และธุรกิจท้องถิ่น</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">บริษัทที่อยู่เบื้องหลัง Magpie</div>
+      <div class="note">Magpie สร้างและดำเนินการโดย Extra Medium LLC บริษัทของ Jeff ซึ่งตั้งอยู่ที่ Virginia Beach รัฐ Virginia</div>
+    </div>
+    <div class="card">
+      <div class="big">Magpie คืออะไร</div>
+      <div class="lbl">ตลาดครีเอเตอร์ท้องถิ่น</div>
+      <div class="note">ธุรกิจจองครีเอเตอร์ท้องถิ่นที่ผ่านการตรวจสอบและอนุมัติ เห็นผู้ชมท้องถิ่นจริงของครีเอเตอร์แต่ละคนก่อนเลือก โดยครีเอเตอร์ถูกจัดอันดับตามการเข้าถึงในท้องถิ่น ไม่ใช่จำนวนผู้ติดตามรวม ได้รับผลตอบแทนที่ติดตามได้ และมีผู้จัดการเรื่องสิทธิ์การใช้ผลงานให้</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">รูปแบบพาร์ทเนอร์ทำงานอย่างไร</div>
+    <div class="note" style="font-size:13.5px;">Magpie เปิดตลาดทีละแห่ง โดยมีพาร์ทเนอร์สื่อเพียงรายเดียวในแต่ละตลาด พาร์ทเนอร์ไม่ต้องจ่ายอะไรเลย และรับ 65 เปอร์เซ็นต์จากทุกบาทของ Magpie ในตลาดของตน รวมถึงธุรกิจที่สมัครเข้ามาโดยตรง ส่วนของพาร์ทเนอร์คือการโปรโมตผ่านช่องทางของตนเอง และทีมขายที่นำเสนอ Magpie ควบคู่กับสื่ออื่นอื่นที่ขายอยู่ นี่คือการแบ่งรายได้ ไม่ใช่การซื้อ</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">หมายเหตุที่ตรงไปตรงมาหนึ่งข้อเกี่ยวกับภาษาและเงิน แพลตฟอร์มทำงานด้วยเงินบาทไทยในวันนี้ และอินเทอร์เฟซภาษาไทยเป็นงานเตรียมการเปิดตัวสำหรับประเทศไทย เราไม่กล่าวอ้างว่าอินเทอร์เฟซภาษาไทยเปิดใช้งานแล้วในวันนี้ กลุ่มไทยรัฐไม่ได้เป็นผู้ออกค่าใช้จ่ายในการแปลภาษาใดใด</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">ครีเอเตอร์เข้าร่วมทุกวัน</div>
+    <div class="s">เปิดตัวทีละเมือง ทีละประเทศ <span class="dot">•</span> พาร์ทเนอร์สื่อเพียงรายเดียวต่อหนึ่งตลาด</div>
+  </section>
+
+  <section class="close">
+    <h2>หน้านี้จัดทำขึ้นสำหรับกลุ่มไทยรัฐ<br>ที่นั่งในประเทศไทยมีไว้สำหรับพาร์ทเนอร์เพียงรายเดียว</h2>
+    <p>หากรูปแบบนี้ตรงกับความสนใจของท่าน ภาพรวมทั้งหมดเขียนไว้พร้อมส่งแล้ว เพียงส่งอีเมลมา เอกสารจะเป็นของท่าน</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">ส่งอีเมล</a>
+  </section>
+
+  <div class="signoff">พาร์ทเนอร์สื่อเพียงรายเดียวสำหรับทุกตลาดหรือทุกประเทศ</div>
+
+  <div class="foot">Magpie ตั้งอยู่ที่ Virginia Beach และกำลังเปิดตัวในเมืองและประเทศต่างต่างทั่วโลก<br>หน้านี้เป็นหน้าเว็บส่วนตัวและไม่ได้เผยแพร่ต่อสาธารณะ</div>
+
+  </div>
+  <div data-lang="en" hidden>
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Thairath Group <span class="x">×</span> Magpie</div>
+    <div class="private">A private page, made for <b>Thairath Group</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Thailand, One Partner</div>
+    <h1>Thailand reads Thairath.<br><span class="grad">Here is the local market it can own next.</span></h1>
+    <p class="sub">Thairath is Thailand's biggest media group: the Thairath daily, claiming circulation above one million copies a day, Thairath TV and Thairath Online. No publisher in Thailand sits closer to local businesses, province by province. Magpie is the local creator marketplace, and it runs on exactly that: a trusted local name and the sales team behind it.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div>
+  </section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">The Deal</div>
+
+  <section class="zerocard">
+    <div class="zero">THB 0</div>
+    <div class="zt">What Thairath Group pays</div>
+    <div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Local businesses pay subscriptions</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">to Thairath Group</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">of every Magpie baht in Thailand</div>
+      <div class="note">Including businesses that sign up directly. If it is earned in Thailand, Thairath Group shares in it. Thairath Group owns the market with us in Thailand, exclusively.</div>
+    </div>
+    <div class="card">
+      <div class="big">Your side</div>
+      <div class="lbl">Newspaper, TV, online and a local sales team</div>
+      <div class="note">Advertising weight across the Thairath newspaper, Thairath TV and Thairath Online, and its sales team offering Magpie alongside the other media assets they sell.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">The Money Leaving Thailand</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">THB 33.105bn</div>
+    <div class="lbl" style="font-size:15.5px;">Thailand digital advertising forecast for 2025</div>
+    <div class="note">The Digital Advertising Association of Thailand (DAAT), with Kantar, forecasts Thailand digital ad spend at THB 33.105 billion for 2025. Most of that money goes to global platforms.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">26%</div>
+      <div class="lbl">of digital spend goes to Meta</div>
+      <div class="note">Meta takes THB 8.451 billion, or 26 percent, of 2025 digital spend (DAAT and Kantar). Local publishers see little of it.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">20%</div>
+      <div class="lbl">goes to TikTok, and it is growing fast</div>
+      <div class="note">TikTok takes THB 6.776 billion, or 20 percent, up 63 percent year on year and now number two in the market, ahead of YouTube.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">THB 6,965 / THB 12,215 / THB 24,465</div>
+    <div class="lbl" style="font-size:15.5px;">What a business pays, per month</div>
+    <div class="note">Three monthly plans a Thai business can choose from, converted from the standard founding prices of US$199, US$349 and US$699 at an assumed rate of THB 35 to US$1, rounded. That pricing is the business's subscription, never a partner cost. Thairath Group pays nothing and takes 65 percent of every baht.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">What it could mean for Thairath Group</div>
+    <div class="rung">
+      <div class="rungtag">The starting point</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie in Thailand</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">THB 7,000</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Thailand, per year</span><span class="mv">THB 25,200,000</span></div>
+      <div class="mtotal"><div class="n">THB 16,380,000</div><div class="w">a year to Thairath Group, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">0.08%</span> of Thailand's THB 33.105 billion digital advertising market</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">The next rung</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie in Thailand</span><span class="mv">800</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">THB 7,000</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Thailand, per year</span><span class="mv">THB 67,200,000</span></div>
+      <div class="mtotal"><div class="n">THB 43,680,000</div><div class="w">a year to Thairath Group, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">0.20%</span> of Thailand's THB 33.105 billion digital advertising market</div>
+    </div>
+    <div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above: 300 or 800 businesses, an average subscription of THB 7,000 a month (about US$200 at the assumed rate of THB 35 to US$1, inside the published founding plans), and the 65/35 split. Even the next rung is a small fraction of Thailand's digital market. The real figures depend on how fast the Thairath Group sales team sells it, and they grow with every business added.</div>
+  </section>
+
+  <div class="src">Sources: DAAT with Kantar, mid year 2025 report (digital advertising forecast of THB 33.105 billion for 2025, Meta 26 percent, TikTok 20 percent, up 63 percent year on year).</div>
+
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div>
+    <div class="note" style="font-size:13.5px;">Creator and influencer spend in Thailand is growing fast, and it is organized for national brands working with big creators, through agencies and global platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own city or province. A business with one location is asked to pay for a national influencer whose followers are scattered everywhere, with only a handful nearby. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Thairath Group already holds the relationship</div>
+    <div class="note" style="font-size:13.5px;">Thairath Group already holds the trust and the sales relationships with exactly those businesses, through the Thairath newspaper, Thairath TV and Thairath Online across Thailand. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser Thairath Group already serves, recurring, at the 65% share of Thairath Group. It keeps local marketing money working in Thailand instead of leaking to the global platforms. Magpie's creators are local, and each one shows the audience they actually have in their own city before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbours who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in Thailand it exists only through Thairath Group.</div>
+  </div>
+
+  <div class="seclabel">How It Works</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">A business sees real local numbers</div>
+    <div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">It books a creator</div>
+    <div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">It gets ROI it can actually track</div>
+    <div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Free</div>
+    <div class="lbl" style="font-size:15.5px;">A business's first campaign</div>
+    <div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div>
+  </div>
+
+  <div class="seclabel">Who Is Behind Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">The company behind Magpie</div>
+      <div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">What Magpie is</div>
+      <div class="lbl">The local creator marketplace</div>
+      <div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">How the partner model works</div>
+    <div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie baht in its market, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">One honest line on language and money: the platform runs in Thai baht today, and a Thai language interface is launch preparation work for Thailand. We do not claim a Thai interface is live today. Thairath Group is not funding any localization.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div>
+    <div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div>
+  </section>
+
+  <section class="close">
+    <h2>This page was made for Thairath Group.<br>The Thailand seat is one partner only.</h2>
+    <p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">One media partner for every market or country</div>
+
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
