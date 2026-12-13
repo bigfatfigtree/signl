@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Musan Group × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="langbar">
+    <button type="button" class="on" data-set="ru" onclick="setLang('ru')">Русский</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+  <div data-lang="ru">
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Musan Group <span class="x">×</span> Magpie</div>
+    <div class="private">Закрытая страница, подготовленная для <b>Musan Group</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Казахстан, один партнёр</div>
+    <h1>Казахстан слушает, смотрит и читает Musan.<br><span class="grad">Вот локальный рынок, который может стать следующим для группы.</span></h1>
+    <p class="sub">Musan Group объединяет Kapital.kz, теле и радио Той Думан, Love Radio, Радио Дача, Mustafin FM и собственное рекламное агентство Musan Advertising с эксклюзивными правами на продажу всех рекламных возможностей холдинга. Magpie, это маркетплейс локальных креаторов, и он работает на том же: надёжное локальное имя и команда продаж за ним.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Посмотрите платформу в действии</span><span class="d">3 минуты</span></div>
+  </section>
+  <div class="watchlink">Смотреть в любое время на <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Условия сделки</div>
+
+  <section class="zerocard">
+    <div class="zero">0 ₸</div>
+    <div class="zt">Сколько платит Musan Group</div>
+    <div class="zs">Никаких платежей вперёд. Никакой ежемесячной платы. Никаких затрат вообще.<br>Единственные деньги, которые движутся, это подписки, которые платит бизнес.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Локальный бизнес платит за подписку</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">Musan Group</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">от каждого тенге Magpie в Казахстане</div>
+      <div class="note">Включая бизнес, который регистрируется напрямую. Если доход заработан в Казахстане, Musan Group участвует в нём. Musan Group владеет этим рынком вместе с нами в Казахстане, эксклюзивно.</div>
+    </div>
+    <div class="card">
+      <div class="big">Ваша часть</div>
+      <div class="lbl">Рекламный ресурс и команда продаж</div>
+      <div class="note">Рекламный вес на каналах, станциях и сайтах Musan Group и её команда продаж, включая Musan Advertising, которая предлагает Magpie вместе с остальными медиапродуктами, которые она продаёт.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Деньги на рынке креаторов</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">143 млрд ₸</div>
+    <div class="lbl" style="font-size:15.5px;">рекламный рынок Казахстана в 2025 году</div>
+    <div class="note">По оценке Центрально Азиатской рекламной ассоциации, измеряемый рекламный рынок Казахстана вырос в 2025 году примерно до 143 млрд тенге, около 320 млн долларов США. Онлайн занимает больше половины, а социальные сети, это крупнейший цифровой сегмент.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">+45,7%</div>
+      <div class="lbl">рост бюджетов на рекламу у блогеров и креаторов</div>
+      <div class="note">В 2025 году бюджеты на рекламу у блогеров и креаторов в Казахстане выросли на 45,7 процента и увеличили свою долю цифрового рынка. Локальный бизнес уже покупает креаторов, через агентства и без цифр по собственному городу.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">39,3%</div>
+      <div class="lbl">цифровой рекламы приходится на социальные сети</div>
+      <div class="note">Социальные сети, это крупнейший сегмент цифровой рекламы Казахстана. Именно туда уходят деньги, которые раньше работали через локальные медиа.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:30px;">90 000 / 157 000 / 314 500 ₸</div>
+    <div class="lbl" style="font-size:15.5px;">Сколько платит бизнес, в месяц</div>
+    <div class="note">Три месячных тарифа на выбор для бизнеса в Казахстане, пересчитаны из стандартных основательских цен 199, 349 и 699 долларов США по курсу 450 тенге за 1 доллар, с округлением. Это подписка бизнеса, а не затраты партнёра. Musan Group не платит ничего и получает 65 процентов от каждого тенге.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Что это может дать Musan Group</div>
+    <div class="rung">
+      <div class="rungtag">Стартовая точка</div>
+      <div class="mrow"><span class="mk">Локального бизнеса на Magpie в Казахстане</span><span class="mv">200</span></div>
+      <div class="mrow"><span class="mk">Средняя подписка, в месяц</span><span class="mv">90 000 ₸</span></div>
+      <div class="mrow"><span class="mk">Доход Magpie в Казахстане, в год</span><span class="mv">216 млн ₸</span></div>
+      <div class="mtotal"><div class="n">140,4 млн ₸</div><div class="w">в год для Musan Group, при вашей доле 65%</div></div>
+      <div class="mshare"><span class="sp">0,2%</span> рекламного рынка Казахстана в 143 млрд тенге</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Следующий уровень</div>
+      <div class="mrow"><span class="mk">Локального бизнеса на Magpie в Казахстане</span><span class="mv">600</span></div>
+      <div class="mrow"><span class="mk">Средняя подписка, в месяц</span><span class="mv">90 000 ₸</span></div>
+      <div class="mrow"><span class="mk">Доход Magpie в Казахстане, в год</span><span class="mv">648 млн ₸</span></div>
+      <div class="mtotal"><div class="n">421,2 млн ₸</div><div class="w">в год для Musan Group, при вашей доле 65%</div></div>
+      <div class="mshare"><span class="sp">0,5%</span> того же рынка в 143 млрд тенге</div>
+    </div>
+    <div class="mdisc">Иллюстративная модель, а не обещание. Предпосылки, это строки выше: 200 или 600 компаний, средняя подписка 90 000 тенге в месяц (около 200 долларов по курсу 450 тенге за 1 доллар, внутри опубликованных основательских тарифов) и разделение 65 на 35. Даже следующий уровень, это малая доля рекламного рынка Казахстана. Реальные цифры зависят от того, как быстро команда продаж Musan Group будет это продавать, и растут с каждой новой компанией.</div>
+  </section>
+
+  <div class="src">Источники: Центрально Азиатская рекламная ассоциация, итоги 2025 года (рекламный рынок около 143 млрд тенге, рост 6 процентов; онлайн 75,4 млрд тенге; социальные сети 39,3 процента цифрового рынка; бюджеты на блогеров и креаторов выросли на 45,7 процента, доля выросла с 4,0 до 5,4 процента цифрового рынка).</div>
+
+  <div class="seclabel">Почему локальный бизнес остаётся за бортом</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Деньги креаторов организованы для национальных брендов</div>
+    <div class="note" style="font-size:13.5px;">Расходы на креаторов и блогеров в Казахстане растут быстрее почти любого другого сегмента, на 45,7 процента в 2025 году, и организованы для национальных брендов, которые работают с крупными креаторами через агентства и глобальные платформы. Локальный бизнес не может в это войти. Сделки оцениваются по числу подписчиков, без цифр по его собственному городу. Бизнес с одной точкой просят платить национальному инфлюенсеру, чьи подписчики разбросаны повсюду, и лишь немногие живут рядом. Он не может найти и проверить креаторов, которые живут в его городе. У него нет людей и нет времени заниматься маркетингом с креаторами самому. А права на использование контента, это отдельная юридическая путаница. Самая быстрорастущая часть маркетинговых расходов проходит мимо локального бизнеса.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Отношения с этим бизнесом уже у Musan Group</div>
+    <div class="note" style="font-size:13.5px;">Musan Group уже держит доверие и отношения продаж именно с этим бизнесом, через Kapital.kz, свои телеканалы и радиостанции и Musan Advertising, агентство с эксклюзивными правами на продажу всех рекламных возможностей холдинга. Magpie, это продукт, который её команда продаж наконец может ему предложить: месячная подписка для каждого локального рекламодателя, которого Musan Group уже обслуживает, регулярная, с долей 65 процентов для Musan Group. Это удерживает деньги локального маркетинга в Казахстане, а не отдаёт их глобальным платформам. Креаторы Magpie локальны, и каждый показывает аудиторию, которая у него реально есть в его собственном городе, до того как бизнес сделает выбор. Они ранжируются по этому локальному охвату, а не по общему числу подписчиков, поэтому бизнес заказывает человека, чьи подписчики, это соседи, которые реально могут зайти. Впервые у локального бизнеса есть путь, который действительно для него работает, и в Казахстане он существует только через Musan Group.</div>
+  </div>
+
+  <div class="seclabel">Как это работает</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Бизнес видит реальные локальные цифры</div>
+    <div class="note">Каждый креатор показывает, сколько его подписчиков реально живёт рядом, до того как бизнес кого то выберет. Сначала локальный охват, потом число подписчиков.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Он заказывает креатора</div>
+    <div class="note">Креатор приходит, знакомится с бизнесом как клиент и рассказывает о нём своей локальной аудитории, в TikTok, Instagram и Telegram.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Он получает отдачу, которую можно проверить</div>
+    <div class="note">Один простой отчёт: публикации, охват и клиенты, посчитанные по ним. Оценка по цифрам, а не по обещаниям.</div>
+  </div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Бесплатно</div>
+    <div class="lbl" style="font-size:15.5px;">Первая кампания бизнеса</div>
+    <div class="note">Бизнес по прежнему угощает креатора или платит ему. Magpie с первой кампании не берёт ничего.</div>
+  </div>
+
+  <div class="seclabel">Кто стоит за Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Джефф больше 12 лет занимается цифровой стратегией для медиакомпаний. Он запустил три собственных стартапа и работал с компаниями из Fortune 100 и глобальными инфлюенсерами. Magpie находится на пересечении всего этого: медиабизнеса, бизнеса креаторов и локального бизнеса.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Компания, которая стоит за Magpie</div>
+      <div class="note">Magpie создаёт и развивает Extra Medium LLC, компания Джеффа, базирующаяся в Вирджиния Бич, штат Вирджиния.</div>
+    </div>
+    <div class="card">
+      <div class="big">Что такое Magpie</div>
+      <div class="lbl">Маркетплейс локальных креаторов</div>
+      <div class="note">Бизнес заказывает проверенных и одобренных локальных креаторов, видит реальную локальную аудиторию каждого креатора до выбора, креаторы ранжируются по локальному охвату, а не по общему числу подписчиков, получает отдачу, которую можно отследить, а права на использование контента оформлены за него.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Как работает партнёрская модель</div>
+    <div class="note" style="font-size:13.5px;">Magpie открывает по одному рынку за раз, с одним медиапартнёром в каждом. Партнёр не платит ничего и получает 65 процентов от каждого тенге Magpie на своём рынке, включая бизнес, который регистрируется напрямую. Часть партнёра, это продвижение на собственных каналах и его команда продаж, которая предлагает Magpie вместе с остальными медиапродуктами, которые она продаёт. Это доля в доходе, а не покупка.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">Один честный момент о языке и деньгах: платформа сегодня работает в казахстанских тенге, а интерфейс на русском языке, это часть подготовительной работы к запуску в Казахстане. Мы не утверждаем, что русский интерфейс уже работает сегодня. Musan Group не финансирует никакую локализацию.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Креаторы присоединяются каждый день</div>
+    <div class="s">Запуск город за городом, страна за страной <span class="dot">•</span> один медиапартнёр на рынок</div>
+  </section>
+
+  <section class="close">
+    <h2>Эта страница подготовлена для Musan Group.<br>Место в Казахстане, только для одного партнёра.</h2>
+    <p>Если форма предложения вас заинтересует, полная картина уже описана и готова к отправке. Просто отправьте письмо, и она ваша.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Один медиапартнёр на каждый рынок или страну</div>
+
+  <div class="foot">Magpie базируется в Вирджиния Бич и запускается в городах и странах по всему миру.<br>Эта страница закрытая и не публикуется в открытом списке.</div>
+
+  </div>
+  <div data-lang="en" hidden>
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Musan Group <span class="x">×</span> Magpie</div>
+    <div class="private">A private page, made for <b>Musan Group</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Kazakhstan, One Partner</div>
+    <h1>Kazakhstan listens, watches and reads through Musan.<br><span class="grad">Here is the local market it can own next.</span></h1>
+    <p class="sub">Musan Group brings together Kapital.kz, Toy Duman TV and radio, Love Radio, Radio Dacha, Mustafin FM and its own agency, Musan Advertising, with exclusive rights to sell all advertising opportunities of the holding. Magpie is the local creator marketplace, and it runs on exactly that: a trusted local name and the sales team behind it.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div>
+  </section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">The Deal</div>
+
+  <section class="zerocard">
+    <div class="zero">₸0</div>
+    <div class="zt">What Musan Group pays</div>
+    <div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Local businesses pay subscriptions</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">to Musan Group</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">of every Magpie tenge in Kazakhstan</div>
+      <div class="note">Including businesses that sign up directly. If it is earned in Kazakhstan, Musan Group shares in it. Musan Group owns the market with us in Kazakhstan, exclusively.</div>
+    </div>
+    <div class="card">
+      <div class="big">Your side</div>
+      <div class="lbl">Advertising weight and a sales team</div>
+      <div class="note">Advertising weight across the channels, stations and sites of Musan Group, and its sales team, including Musan Advertising, offering Magpie alongside the other media assets they sell.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">The Money in Creators</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">KZT 143bn</div>
+    <div class="lbl" style="font-size:15.5px;">Kazakhstan advertising market in 2025</div>
+    <div class="note">Per the Central Asian Advertising Association, Kazakhstan measured advertising market grew to about KZT 143 billion in 2025, roughly US$320 million. Online takes more than half of it, and social media is the largest digital segment.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">+45.7%</div>
+      <div class="lbl">growth in blogger and creator advertising budgets</div>
+      <div class="note">In 2025, blogger and creator advertising budgets in Kazakhstan grew 45.7 percent and took a bigger share of digital. Local businesses already buy creators, through agencies and with no numbers for their own city.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">39.3%</div>
+      <div class="lbl">of digital advertising is social media</div>
+      <div class="note">Social media is the largest segment of Kazakhstan digital advertising. That is where money that used to work through local media now goes.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:30px;">₸90,000 / ₸157,000 / ₸314,500</div>
+    <div class="lbl" style="font-size:15.5px;">What a business pays, per month</div>
+    <div class="note">Three monthly plans a Kazakh business can choose from, converted from the standard founding prices of US$199, US$349 and US$699 at an assumed rate of KZT 450 to US$1, rounded. That pricing is the business subscription, never a partner cost. Musan Group pays nothing and takes 65 percent of every tenge.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">What it could mean for Musan Group</div>
+    <div class="rung">
+      <div class="rungtag">The starting point</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie in Kazakhstan</span><span class="mv">200</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">₸90,000</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Kazakhstan, per year</span><span class="mv">₸216m</span></div>
+      <div class="mtotal"><div class="n">₸140.4m</div><div class="w">a year to Musan Group, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">0.2%</span> of the KZT 143 billion Kazakhstan advertising market</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">The next rung</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie in Kazakhstan</span><span class="mv">600</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">₸90,000</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Kazakhstan, per year</span><span class="mv">₸648m</span></div>
+      <div class="mtotal"><div class="n">₸421.2m</div><div class="w">a year to Musan Group, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">0.5%</span> of the same KZT 143 billion market</div>
+    </div>
+    <div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above: 200 or 600 businesses, an average subscription of KZT 90,000 a month (about US$200 at the assumed rate of KZT 450 to US$1, inside the published founding plans), and the 65/35 split. Even the next rung is a small fraction of the Kazakhstan advertising market. The real figures depend on how fast the Musan Group sales team sells it, and they grow with every business added.</div>
+  </section>
+
+  <div class="src">Sources: Central Asian Advertising Association, 2025 results (advertising market of about KZT 143 billion, up 6 percent; online KZT 75.4 billion; social media 39.3 percent of digital; blogger and creator budgets up 45.7 percent, share up from 4.0 to 5.4 percent of digital).</div>
+
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div>
+    <div class="note" style="font-size:13.5px;">Creator and blogger spend in Kazakhstan is growing faster than almost any other segment, up 45.7 percent in 2025, and it is organized for national brands working with big creators, through agencies and global platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own city or town. A business with one location is asked to pay for a national influencer whose followers are scattered everywhere, with only a handful nearby. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Musan Group already holds the relationship</div>
+    <div class="note" style="font-size:13.5px;">Musan Group already holds the trust and the sales relationships with exactly those businesses, through Kapital.kz, its TV channels and radio stations and Musan Advertising, the agency with exclusive rights to sell all advertising opportunities of the holding. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser Musan Group already serves, recurring, at the 65% share of Musan Group. It keeps local marketing money working in Kazakhstan instead of leaking to the global platforms. Magpie creators are local, and each one shows the audience they actually have in their own city before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbours who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in Kazakhstan it exists only through Musan Group.</div>
+  </div>
+
+  <div class="seclabel">How It Works</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">A business sees real local numbers</div>
+    <div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">It books a creator</div>
+    <div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them, on TikTok, Instagram and Telegram.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">It gets ROI it can actually track</div>
+    <div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div>
+  </div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Free</div>
+    <div class="lbl" style="font-size:15.5px;">A business first campaign</div>
+    <div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div>
+  </div>
+
+  <div class="seclabel">Who Is Behind Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">The company behind Magpie</div>
+      <div class="note">Magpie is built and run by Extra Medium LLC, Jeff company, based in Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">What Magpie is</div>
+      <div class="lbl">The local creator marketplace</div>
+      <div class="note">Businesses book vetted, approved local creators, see each creator actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">How the partner model works</div>
+    <div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie tenge in its market, including businesses that sign up directly. The partner side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">One honest point: the platform runs in Kazakh tenge today, and a Russian language interface is launch preparation work for Kazakhstan. We do not claim a Russian interface is live today. Musan Group is not funding any localization.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div>
+    <div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div>
+  </section>
+
+  <section class="close">
+    <h2>This page was made for Musan Group.<br>The Kazakhstan seat is one partner only.</h2>
+    <p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">One media partner for every market or country</div>
+
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+<script>
+
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+
+</script>
+</body>
+</html>
