@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grupo Joly × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Grupo Joly <span class="x">×</span> Magpie</div>
+    <div class="private">Una página privada, hecha para <b>Grupo Joly</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Andalucía, un solo socio</div>
+    <h1>Andalucía lee a Grupo Joly.<br><span class="grad">Aquí está el mercado local que puede ser suyo.</span></h1>
+    <p class="sub">Grupo Joly es la casa de medios de Andalucía: diez diarios con raíces en Sevilla, Málaga, Granada, Cádiz, Jerez, Córdoba, Almería, Huelva, Jaén y Algeciras, las ocho capitales andaluzas y más, con equipos de ventas que ya visitan a los negocios de cada ciudad. Magpie es el mercado local de creadores, y funciona exactamente sobre eso: un nombre local de confianza y el equipo de ventas que lo respalda.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Vea la plataforma en vivo</span><span class="d">3 minutos</span></div>
+  </section>
+  <div class="watchlink">Véalo cuando quiera en <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">El Acuerdo</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">Lo que paga Grupo Joly</div>
+    <div class="zs">Sin cuota inicial. Sin cuota mensual. Ningún costo de ningún tipo.<br>El único dinero que se mueve es el de las suscripciones que pagan los negocios.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Los negocios locales pagan suscripciones</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">para Grupo Joly</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">para Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">de cada euro de Magpie en Andalucía</div>
+      <div class="note">Incluidos los negocios que se registran directamente. Si se genera en Andalucía, Grupo Joly participa en ello. Grupo Joly es dueño del mercado con nosotros, en exclusiva.</div>
+    </div>
+    <div class="card">
+      <div class="big">Su parte</div>
+      <div class="lbl">Peso publicitario y un equipo de ventas</div>
+      <div class="note">Peso publicitario en los canales de Grupo Joly y sus equipos de ventas de las diez ciudades ofreciendo Magpie junto a los demás activos de medios que venden.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">El Dinero de los Creadores</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€12.745 millones</div>
+    <div class="lbl" style="font-size:15.5px;">de inversión publicitaria total en España en 2025</div>
+    <div class="note">Cifra nacional. Lo digital sumó €6.211 millones de ese total. Gran parte de ese dinero digital va a plataformas globales, no a medios locales ni a negocios locales.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad" style="font-size:24px;">€6.211 millones</div>
+      <div class="lbl">de inversión digital en España en 2025</div>
+      <div class="note">Cifra nacional, según InfoAdex e IAB Spain. Los creadores son donde están las audiencias, y el gasto en creadores crece dentro de ese total digital.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">10</div>
+      <div class="lbl">ciudades con equipos de ventas locales</div>
+      <div class="note">Sevilla, Málaga, Granada, Cádiz, Jerez, Córdoba, Almería, Huelva, Jaén y Algeciras. Cada una con su propio diario, su propia base local y sus propias relaciones con los negocios.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€183 / €321 / €643</div>
+    <div class="lbl" style="font-size:15.5px;">Lo que paga un negocio, por mes</div>
+    <div class="note">Tres planes mensuales entre los que un negocio andaluz puede elegir, convertidos desde los precios fundadores estándar de US$199, US$349 y US$699 a un tipo supuesto de €0,92 por US$1. Ese precio es la suscripción del negocio, nunca un costo para el socio. Grupo Joly no paga nada y se queda con el 65% de cada euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Lo que podría significar para Grupo Joly</div>
+    <div class="rung">
+      <div class="rungtag">El punto de partida</div>
+      <div class="mrow"><span class="mk">Negocios locales en Magpie en Andalucía</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Suscripción promedio, por mes</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Ingresos de Magpie en Andalucía, por año</span><span class="mv">€658.800</span></div>
+      <div class="mtotal"><div class="n">€428.220</div><div class="w">al año para Grupo Joly, con su participación del 65%</div></div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">El nivel siguiente</div>
+      <div class="mrow"><span class="mk">Negocios locales en Magpie en Andalucía</span><span class="mv">1.000</span></div>
+      <div class="mrow"><span class="mk">Suscripción promedio, por mes</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Ingresos de Magpie en Andalucía, por año</span><span class="mv">€2.196.000</span></div>
+      <div class="mtotal"><div class="n">€1.427.400</div><div class="w">al año para Grupo Joly, con su participación del 65%</div></div>
+    </div>
+    <div class="mdisc">Modelo ilustrativo y prudente, no una promesa. Los supuestos son las líneas de arriba: 300 o 1.000 negocios, una suscripción promedio de €183 al mes, el plan más bajo de los planes publicados, y la división 65/35. Las cifras reales dependen de la rapidez con que vendan los equipos de Grupo Joly, y crecen con cada negocio que se suma.</div>
+  </section>
+
+  <div class="src">Fuentes: InfoAdex e IAB Spain (inversión publicitaria total en España de €12.745 millones en 2025, con €6.211 millones en digital, cifras nacionales). Tipo de cambio supuesto para los precios en euros: €0,92 por US$1.</div>
+
+  <div class="seclabel">Por Qué los Negocios Locales Quedan Fuera</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">El dinero de los creadores está organizado para las marcas nacionales</div>
+    <div class="note" style="font-size:13.5px;">Ese dinero está organizado para marcas nacionales que trabajan con grandes creadores, a través de agencias y plataformas globales. Un negocio local no puede entrar. Los acuerdos se precian por número de seguidores, sin cifras de su propia ciudad. A un negocio con un solo local se le pide pagar por un influencer nacional cuyos seguidores están repartidos por todas partes, con solo un puñado en su propia ciudad. No puede encontrar ni evaluar a los creadores que viven ahí. No tiene personal, ni tiempo, para hacer marketing de creadores por su cuenta. Y los derechos de uso son un enredo legal. La parte del gasto en marketing que más rápido crece simplemente pasa de largo para los negocios locales.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Grupo Joly ya tiene la relación</div>
+    <div class="note" style="font-size:13.5px;">Grupo Joly ya tiene la confianza y las relaciones comerciales con exactamente esos negocios, ciudad por ciudad en toda Andalucía. Magpie es el producto que sus equipos de ventas por fin pueden venderles: una suscripción mensual para cada anunciante local al que Grupo Joly ya atiende, recurrente, con la participación del 65% de Grupo Joly. Mantiene el dinero del marketing local trabajando en Andalucía, en lugar de fugarse a las plataformas globales. Los creadores de Magpie son locales, y cada uno muestra la audiencia que realmente tiene en su propia ciudad antes de que un negocio elija. Se ordenan por ese alcance local, no por su número total de seguidores, así que un negocio contrata a alguien cuyos seguidores son vecinos que sí pueden entrar por la puerta. Es la primera vez que los negocios locales tienen una vía de entrada que de verdad funciona para ellos, y en Andalucía existe solo a través de Grupo Joly.</div>
+  </div>
+
+  <div class="seclabel">Cómo Funciona</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">El negocio ve cifras locales reales</div>
+    <div class="note">Cada creador muestra cuántos de sus seguidores viven realmente cerca, antes de que el negocio elija a alguien. Primero el alcance local, después el número de seguidores.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Contrata a un creador</div>
+    <div class="note">El creador visita el negocio, lo vive como un cliente y publica para la audiencia local que lo sigue.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Recibe un retorno que sí puede medir</div>
+    <div class="note">Un informe simple: las publicaciones, el alcance y los clientes contados a partir de ellas. Se juzga por cifras, no por promesas.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratis</div>
+    <div class="lbl" style="font-size:15.5px;">La primera campaña del negocio</div>
+    <div class="note">El negocio sigue invitando o pagando al creador. Magpie no se queda con nada en la primera.</div>
+  </div>
+
+  <div class="seclabel">Quién Está Detrás de Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff ha dirigido la estrategia digital de empresas de medios durante más de 12 años. Ha lanzado tres startups propias y ha trabajado con empresas Fortune 100 e influencers globales. Magpie está en la intersección de todo eso: el negocio de los medios, el negocio de los creadores y el negocio local.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">La empresa detrás de Magpie</div>
+      <div class="note">Magpie está construida y operada por Extra Medium LLC, la empresa de Jeff, con sede en Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Qué es Magpie</div>
+      <div class="lbl">El mercado local de creadores</div>
+      <div class="note">Los negocios contratan creadores locales verificados y aprobados, ven la audiencia local real de cada creador antes de elegir, con los creadores ordenados por ese alcance local y no por su total de seguidores, obtienen un retorno que pueden medir y tienen los derechos de uso resueltos.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Cómo funciona el modelo de socio</div>
+    <div class="note" style="font-size:13.5px;">Magpie abre un mercado a la vez, con un solo socio de medios en cada uno. El socio no paga nada y se queda con el 65% de cada euro de Magpie en su mercado, incluidos los negocios que se registran directamente. La parte del socio es la promoción en sus propios canales y su equipo de ventas ofreciendo Magpie junto a los demás activos de medios que vende. Es una participación en los ingresos, no una compra.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">La plataforma ya funciona en euros hoy, así que Grupo Joly no financia ninguna conversión de moneda.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creadores sumándose cada día</div>
+    <div class="s">Lanzando ciudad por ciudad, país por país <span class="dot">•</span> un socio de medios por mercado</div>
+  </section>
+
+  <section class="close">
+    <h2>Esta página fue hecha para Grupo Joly.<br>El lugar de Andalucía es de un solo socio.</h2>
+    <p>Si el formato le interesa, el panorama completo está escrito y listo para enviarse. Solo envíe un correo y es suyo.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Un socio de medios para cada mercado o país</div>
+
+  <div class="foot">Magpie tiene su sede en Virginia Beach y está lanzando en ciudades y países de todo el mundo.<br>Esta página es privada y no aparece en listados.</div>
+
+</div>
+<script>
+
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
