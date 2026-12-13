@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KG Media × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); line-height:1.55; }
+  .private b{ color:var(--ink); font-weight:600; }
+  .private .en{ display:block; font-size:12px; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .kicker .en{ display:block; margin-top:5px; letter-spacing:2.2px; }
+  h1{ font-size:34px; line-height:1.12; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1 .en{ display:block; font-size:19px; line-height:1.3; font-weight:700; letter-spacing:-.3px; margin-top:12px; color:var(--muted); }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .sub .en{ display:block; margin-top:10px; font-size:14px; }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; line-height:1.7; }
+  .seclabel .en{ display:block; font-size:11px; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; line-height:1.45; }
+  .zerocard .zt .en{ display:block; font-size:14px; font-weight:600; color:#aeb9c4; margin-top:3px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:8px; line-height:1.55; }
+  .zerocard .zs .en{ display:block; margin-top:8px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .big .en{ display:block; font-size:15px; font-weight:700; letter-spacing:0; color:var(--muted); margin-top:3px; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.4; }
+  .card .lbl .en{ display:block; font-weight:550; color:var(--muted); margin-top:3px; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.5; }
+  .card .note .en{ display:block; margin-top:8px; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; line-height:1.45; }
+  .flow .step .en{ display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin-top:2px; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; line-height:1.4; }
+  .split .w .en{ display:block; font-weight:550; opacity:.85; margin-top:2px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; line-height:1.45; }
+  .model .mt .en{ display:block; font-size:13.5px; font-weight:600; color:#aeb9c4; margin-top:3px; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mk .en{ display:block; font-size:12px; color:#7e8fa0; margin-top:2px; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; line-height:1.5; }
+  .model .mtotal .w .en{ display:block; font-size:12.5px; font-weight:600; color:#aeb9c4; margin-top:2px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .mdisc .en{ display:block; margin-top:8px; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; line-height:1.7; }
+  .model .rungtag .en{ display:block; font-size:10.5px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; line-height:1.5; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mshare .en{ display:block; font-size:12px; color:#7e8fa0; margin-top:3px; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .src .en{ display:block; margin-top:6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .lbl .en{ display:block; font-size:13px; font-weight:600; color:var(--muted); margin-top:2px; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .howcard .txt .note .en{ display:block; margin-top:7px; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; line-height:1.5; }
+  .momentum .t .en{ display:block; font-size:14px; font-weight:600; color:#aeb9c4; margin-top:3px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .s .en{ display:block; margin-top:5px; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.25; }
+  .close h2 .en{ display:block; font-size:16px; font-weight:700; color:var(--muted); margin-top:10px; line-height:1.4; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close p .en{ display:block; margin-top:8px; font-size:13.5px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .foot .en{ display:block; margin-top:5px; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2.1; }
+  .signoff .en{ display:block; font-size:11px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">KG Media <span class="x">×</span> Magpie</div>
+    <div class="private">Halaman pribadi, dibuat untuk <b>KG Media</b>.<span class="en">A private page, made for <b>KG Media</b>.</span></div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Indonesia, Satu Mitra<span class="en">Indonesia, One Partner</span></div>
+    <h1>Indonesia menonton, mendengar, dan membaca lewat KG Media.<br><span class="grad">Inilah pasar lokal yang bisa dimilikinya berikutnya.</span><span class="en">Indonesia watches, listens and reads through KG Media. Here is the local market it can own next.</span></h1>
+    <p class="sub">KG Media adalah grup media terbesar di Indonesia berdasarkan jangkauan: Kompas dan Kompas.com, Kompas TV, Kontan, jaringan radio Sonora, Grid Network, dan Tribun Network dengan media lokal di kota kota di seluruh nusantara. Magpie adalah marketplace kreator lokal, dan ia berjalan di atas hal yang sama: nama lokal yang tepercaya dan tim penjualan di belakangnya.<span class="en">KG Media is Indonesia's largest media group by reach: Kompas and Kompas.com, Kompas TV, Kontan, the Sonora radio network, Grid Network, and the Tribun Network with local media in cities across the archipelago. Magpie is the local creator marketplace, and it runs on exactly that: a trusted local name and the sales team behind it.</span></p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Lihat platformnya langsung</span><span class="d">3 menit</span></div>
+  </section>
+  <div class="watchlink">Lihat kapan saja di <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Kesepakatannya<span class="en">The Deal</span></div>
+
+  <section class="zerocard">
+    <div class="zero">Rp0</div>
+    <div class="zt">Yang dibayar KG Media<span class="en">What KG Media pays</span></div>
+    <div class="zs">Tanpa biaya di muka. Tanpa biaya bulanan. Tanpa biaya apa pun.<br>Satu satunya uang yang bergerak adalah langganan yang dibayar bisnis.<span class="en">No upfront fee. No monthly fee. No cost of any kind. The only money that moves is businesses paying subscriptions.</span></div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Bisnis lokal membayar langganan<span class="en">Local businesses pay subscriptions</span></div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">untuk KG Media<span class="en">to KG Media</span></div></div>
+      <div class="b"><div class="n">35%</div><div class="w">untuk Magpie<span class="en">to Magpie</span></div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">dari setiap rupiah Magpie di Indonesia<span class="en">of every Magpie rupiah in Indonesia</span></div>
+      <div class="note">Termasuk bisnis yang mendaftar langsung. Jika pendapatannya dihasilkan di Indonesia, KG Media ikut berbagi di dalamnya. KG Media memiliki pasar ini bersama kami di Indonesia, secara eksklusif.<span class="en">Including businesses that sign up directly. If it is earned in Indonesia, KG Media shares in it. KG Media owns the market with us in Indonesia, exclusively.</span></div>
+    </div>
+    <div class="card">
+      <div class="big">Sisi Anda<span class="en">Your side</span></div>
+      <div class="lbl">Ruang iklan dan tim penjualan<span class="en">Advertising weight and a sales team</span></div>
+      <div class="note">Ruang iklan di seluruh kanal KG Media, dan tim penjualannya, termasuk para penjual lokal Tribun Network, menawarkan Magpie bersama aset media lain yang mereka jual.<span class="en">Advertising weight across the channels of KG Media, and its sales team, including the Tribun Network's local sellers, offering Magpie alongside the other media assets they sell.</span></div>
+    </div>
+  </div>
+
+  <div class="seclabel">Uang di Dunia Kreator<span class="en">The Money in Creators</span></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">US$6,4 miliar+</div>
+    <div class="lbl" style="font-size:15.5px;">total belanja iklan di Indonesia pada 2025<span class="en">of advertising spend in Indonesia in 2025</span></div>
+    <div class="note">Digital mengambil sekitar US$3,23 miliar dari jumlah itu. Sebagian besar uang digital itu pergi ke platform global, bukan ke media lokal atau bisnis lokal.<span class="en">Digital took about US$3.23 billion of it. Most of that digital money goes to global platforms, not to local media or local businesses.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">58%</div>
+      <div class="lbl">pasar iklan digital Indonesia<span class="en">of Indonesia's digital advertising market</span></div>
+      <div class="note">Perkiraan pangsa gabungan Google, Meta, dan ByteDance pada 2024, menurut Mordor Intelligence.<span class="en">The estimated combined share of Google, Meta and ByteDance in 2024, per Mordor Intelligence.</span></div>
+    </div>
+    <div class="card">
+      <div class="big grad">US$225 jt+</div>
+      <div class="lbl">belanja iklan influencer, dan terus tumbuh<span class="en">of influencer advertising spend, and growing</span></div>
+      <div class="note">Iklan influencer di Indonesia diperkirakan sekitar US$225 juta sampai US$257 juta pada 2024 dan 2025. Uang itu tumbuh di dalam porsi digital, sementara bisnis lokal tertinggal di luar.<span class="en">Influencer advertising in Indonesia was an estimated US$225 million to US$257 million in 2024 and 2025. It is growing inside the digital pot while local businesses are left outside it.</span></div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:30px;">Rp3,32 jt / Rp5,83 jt / Rp11,67 jt</div>
+    <div class="lbl" style="font-size:15.5px;">Yang dibayar sebuah bisnis, per bulan<span class="en">What a business pays, per month</span></div>
+    <div class="note">Tiga paket bulanan yang bisa dipilih bisnis di Indonesia, dikonversi dari harga pendiri standar US$199, US$349, dan US$699 dengan kurs asumsi Rp16.700 per US$1. Harga itu adalah langganan bisnis, bukan biaya mitra. KG Media tidak membayar apa pun dan mengambil 65 persen dari setiap rupiah.<span class="en">Three monthly plans an Indonesian business can choose from, converted from the standard founding prices of US$199, US$349 and US$699 at an assumed rate of Rp16,700 to US$1. That pricing is the business's subscription, never a partner cost. KG Media pays nothing and takes 65 percent of every rupiah.</span></div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Apa artinya bagi KG Media<span class="en">What it could mean for KG Media</span></div>
+    <div class="rung">
+      <div class="rungtag">Titik awal<span class="en">The starting point</span></div>
+      <div class="mrow"><span class="mk">Bisnis lokal di Magpie di Indonesia<span class="en">Local businesses on Magpie in Indonesia</span></span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Rata rata langganan, per bulan<span class="en">Average subscription, per month</span></span><span class="mv">Rp3,34 jt</span></div>
+      <div class="mrow"><span class="mk">Pendapatan Magpie di Indonesia, per tahun<span class="en">Magpie revenue in Indonesia, per year</span></span><span class="mv">Rp12,0 M</span></div>
+      <div class="mtotal"><div class="n">Rp7,8 M</div><div class="w">setahun untuk KG Media, pada porsi 65% Anda<span class="en">a year to KG Media, at your 65% share</span></div></div>
+      <div class="mshare"><span class="sp">0,3%</span> dari pasar iklan influencer Indonesia sekitar US$225 juta<span class="en">of the roughly US$225 million Indonesian influencer advertising market</span></div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Tahap berikutnya<span class="en">The next rung</span></div>
+      <div class="mrow"><span class="mk">Bisnis lokal di Magpie di Indonesia<span class="en">Local businesses on Magpie in Indonesia</span></span><span class="mv">1.000</span></div>
+      <div class="mrow"><span class="mk">Rata rata langganan, per bulan<span class="en">Average subscription, per month</span></span><span class="mv">Rp3,34 jt</span></div>
+      <div class="mrow"><span class="mk">Pendapatan Magpie di Indonesia, per tahun<span class="en">Magpie revenue in Indonesia, per year</span></span><span class="mv">Rp40,1 M</span></div>
+      <div class="mtotal"><div class="n">Rp26,1 M</div><div class="w">setahun untuk KG Media, pada porsi 65% Anda<span class="en">a year to KG Media, at your 65% share</span></div></div>
+      <div class="mshare"><span class="sp">1,1%</span> dari pasar yang sama sekitar US$225 juta<span class="en">of the same roughly US$225 million market</span></div>
+    </div>
+    <div class="mdisc">Model ilustratif, bukan janji. Asumsinya adalah baris baris di atas: 300 atau 1.000 bisnis, rata rata langganan Rp3,34 juta per bulan (sekitar US$200 pada kurs asumsi Rp16.700 per US$1, di dalam paket pendiri yang diterbitkan), dan pembagian 65/35. Angka sebenarnya bergantung pada seberapa cepat tim penjualan KG Media menjualnya, dan tumbuh dengan setiap bisnis yang bergabung.<span class="en">Illustrative model, not a promise. The assumptions are the lines above: 300 or 1,000 businesses, an average subscription of Rp3.34 million a month (about US$200 at the assumed rate of Rp16,700 to US$1, inside the published founding plans), and the 65/35 split. The real figures depend on how fast the KG Media sales team sells it, and they grow with every business added.</span></div>
+  </section>
+
+  <div class="src">Sumber: Mordor Intelligence, Indonesia Digital Advertising Market (Google, Meta, dan ByteDance diperkirakan mengambil 58 persen pasar iklan digital Indonesia pada 2024; pasar digital sekitar US$3,23 miliar). DataReportal dan Statista, Digital 2026: Indonesia (total belanja iklan sekitar US$6,4 miliar sampai US$6,97 miliar pada 2025; iklan influencer sekitar US$225 juta sampai US$257 juta).<span class="en">Sources: Mordor Intelligence, Indonesia Digital Advertising Market (Google, Meta and ByteDance estimated at 58 percent of Indonesia's digital advertising market in 2024; digital market about US$3.23 billion). DataReportal and Statista, Digital 2026: Indonesia (total advertising spend of about US$6.4 billion to US$6.97 billion in 2025; influencer advertising of about US$225 million to US$257 million).</span></div>
+
+  <div class="seclabel">Mengapa Bisnis Lokal Tertinggal<span class="en">Why Local Businesses Are Left Out</span></div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Uang kreator diatur untuk merek nasional<span class="en">The creator money is organized for national brands</span></div>
+    <div class="note" style="font-size:13.5px;">Iklan influencer di Indonesia diperkirakan sekitar US$225 juta setahun, di dalam sekitar US$3,23 miliar belanja digital. Uang itu diatur untuk merek nasional yang bekerja dengan kreator besar, lewat agensi dan platform global. Bisnis lokal tidak bisa ikut masuk. Harga ditentukan dari jumlah pengikut, tanpa angka untuk kota atau daerahnya sendiri. Bisnis dengan satu lokasi diminta membayar influencer nasional yang pengikutnya tersebar di mana mana, dan hanya sedikit yang tinggal di kotanya. Bisnis itu tidak bisa menemukan atau memeriksa kreator yang tinggal di sana. Ia tidak punya staf, dan tidak punya waktu, untuk menjalankan pemasaran kreator sendiri. Dan hak penggunaan konten adalah kerumitan hukum tersendiri. Porsi belanja pemasaran yang tumbuh paling cepat melewati bisnis lokal begitu saja.<span class="en">Influencer advertising in Indonesia is an estimated US$225 million a year, inside about US$3.23 billion of digital spend. That money is organized for national brands working with big creators, through agencies and global platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own city or town. A business with one location is asked to pay for a national influencer whose followers are scattered everywhere, with only a handful in its own town. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</span></div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">KG Media sudah memegang hubungannya<span class="en">KG Media already holds the relationship</span></div>
+    <div class="note" style="font-size:13.5px;">KG Media sudah memegang kepercayaan dan hubungan penjualan dengan bisnis bisnis itu, lewat kanal kanalnya di seluruh Indonesia dan para penjual lokal Tribun Network di kota kota di seluruh nusantara. Magpie adalah produk yang akhirnya bisa dijual tim penjualannya kepada mereka: langganan bulanan untuk setiap pengiklan lokal yang sudah dilayani KG Media, berulang, dengan porsi 65% untuk KG Media. Ia membuat uang pemasaran lokal tetap bekerja di Indonesia, bukan bocor ke platform global. Kreator Magpie adalah kreator lokal, dan setiap kreator menunjukkan audiens yang benar benar mereka miliki di kota mereka sendiri sebelum sebuah bisnis memilih. Mereka diperingkat berdasarkan jangkauan lokal itu, bukan total jumlah pengikut, jadi sebuah bisnis memesan seseorang yang pengikutnya adalah tetangga yang benar benar bisa datang. Ini pertama kalinya bisnis lokal punya jalan masuk yang benar benar bekerja untuk mereka, dan di Indonesia jalan itu hanya ada lewat KG Media.<span class="en">KG Media already holds the trust and the sales relationships with exactly those businesses, through its channels across Indonesia and the Tribun Network's local sellers in cities across the archipelago. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser KG Media already serves, recurring, at the 65% share of KG Media. It keeps local marketing money working in Indonesia instead of leaking to the global platforms. Magpie's creators are local, and each one shows the audience they actually have in their own city before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbours who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in Indonesia it exists only through KG Media.</span></div>
+  </div>
+
+  <div class="seclabel">Cara Kerjanya<span class="en">How It Works</span></div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Sebuah bisnis melihat angka lokal yang nyata<span class="en">A business sees real local numbers</span></div>
+    <div class="note">Setiap kreator menunjukkan berapa banyak pengikutnya yang benar benar tinggal di dekatnya, sebelum bisnis memilih siapa pun. Jangkauan lokal dulu, jumlah pengikut kemudian.<span class="en">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</span></div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Bisnis itu memesan seorang kreator<span class="en">It books a creator</span></div>
+    <div class="note">Kreator itu berkunjung, merasakan bisnisnya seperti pelanggan, dan memposting tentangnya kepada audiens lokal yang mengikutinya.<span class="en">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</span></div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Bisnis itu mendapat ROI yang benar benar bisa dilacak<span class="en">It gets ROI it can actually track</span></div>
+    <div class="note">Satu laporan sederhana: postingannya, jangkauannya, dan pelanggan yang terhitung darinya. Dinilai dari angka, bukan janji.<span class="en">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</span></div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratis</div>
+    <div class="lbl" style="font-size:15.5px;">Kampanye pertama sebuah bisnis<span class="en">A business's first campaign</span></div>
+    <div class="note">Bisnis tetap memberi kompensasi atau membayar kreatornya. Magpie tidak mengambil apa pun pada kampanye pertama.<span class="en">The business still comps or pays the creator. Magpie takes nothing on the first one.</span></div>
+  </div>
+
+  <div class="seclabel">Siapa di Balik Magpie<span class="en">Who Is Behind Magpie</span></div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff telah menjalankan strategi digital untuk perusahaan media selama lebih dari 12 tahun. Ia telah meluncurkan tiga startup miliknya sendiri dan bekerja dengan perusahaan Fortune 100 serta influencer global. Magpie berada di persimpangan semuanya: bisnis media, bisnis kreator, dan bisnis lokal.<span class="en">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Perusahaan di balik Magpie<span class="en">The company behind Magpie</span></div>
+      <div class="note">Magpie dibangun dan dijalankan oleh Extra Medium LLC, perusahaan Jeff, yang berbasis di Virginia Beach, Virginia.<span class="en">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</span></div>
+    </div>
+    <div class="card">
+      <div class="big">Apa itu Magpie<span class="en">What Magpie is</span></div>
+      <div class="lbl">Marketplace kreator lokal<span class="en">The local creator marketplace</span></div>
+      <div class="note">Bisnis memesan kreator lokal yang sudah diperiksa dan disetujui, melihat audiens lokal sebenarnya dari setiap kreator sebelum memilih, dengan kreator diperingkat berdasarkan jangkauan lokal itu dan bukan total jumlah pengikut, mendapat ROI yang bisa dilacak, dan hak penggunaan yang ditangani untuk mereka.<span class="en">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</span></div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Cara kerja model mitranya<span class="en">How the partner model works</span></div>
+    <div class="note" style="font-size:13.5px;">Magpie membuka satu pasar pada satu waktu, dengan satu mitra media di setiap pasar. Mitra tidak membayar apa pun dan mengambil 65% dari setiap rupiah Magpie di pasarnya, termasuk bisnis yang mendaftar langsung. Sisi mitra adalah promosi di kanal kanalnya sendiri dan tim penjualannya yang menawarkan Magpie bersama aset media lain yang mereka jual. Ini bagi hasil, bukan pembelian.<span class="en">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie rupiah in its market, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</span></div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">Satu hal yang jujur: platform ini berjalan dalam rupiah Indonesia, dan peluncuran antarmuka Bahasa Indonesia adalah bagian dari peluncuran di Indonesia. Kami tidak mengklaim antarmuka Bahasa Indonesia sudah live hari ini.<span class="en">One honest point: the platform runs in Indonesian rupiah, and the Bahasa Indonesia interface rollout is part of the Indonesia launch. We do not claim a Bahasa Indonesia interface is live today.</span></div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Kreator bergabung setiap hari<span class="en">Creators are joining every day</span></div>
+    <div class="s">Diluncurkan kota demi kota, negara demi negara <span class="dot">•</span> satu mitra media per pasar<span class="en">Launching city by city, country by country, one media partner per market</span></div>
+  </section>
+
+  <section class="close">
+    <h2>Halaman ini dibuat untuk KG Media.<br>Kursi Indonesia hanya untuk satu mitra.<span class="en">This page was made for KG Media. The Indonesia seat is one partner only.</span></h2>
+    <p>Jika bentuknya menarik bagi Anda, gambaran lengkapnya sudah tertulis dan siap dikirim. Cukup kirim email dan itu menjadi milik Anda.<span class="en">If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</span></p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Satu mitra media untuk setiap pasar atau negara<span class="en">One media partner for every market or country</span></div>
+
+  <div class="foot">Magpie berbasis di Virginia Beach dan diluncurkan di kota kota dan negara negara di seluruh dunia.<br>Halaman ini bersifat pribadi dan tidak terdaftar.<span class="en">Magpie is based in Virginia Beach and launching in cities and countries around the world. This page is private and unlisted.</span></div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
