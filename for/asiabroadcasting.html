@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Asia Broadcasting Corporation x Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Asia Broadcasting Corporation <span class="x">x</span> Magpie</div><div class="private">A private page, made for <b>Asia Broadcasting Corporation</b>.</div><div class="rule"></div></header>
+  <section class="headline"><div class="kicker">Sri Lanka, One Partner</div><h1>Sri Lanka watches and listens to Hiru.<br><span class="grad">Here is the local market it can own next.</span></h1><p class="sub">Asia Broadcasting Corporation runs Hiru TV, the most watched channel in Sri Lanka, plus Hiru FM and five national radio networks, with an island wide advertising sales force that already calls on local and national businesses every day. Magpie is the local creator marketplace, and it runs on exactly that: trusted local brands and the teams who sell for them.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">The Deal</div>
+  <section class="zerocard"><div class="zero">LKR 0</div><div class="zt">What Asia Broadcasting Corporation pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+  <section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to Asia Broadcasting Corporation</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie rupee in Sri Lanka</div><div class="note">Including businesses that sign up directly. If it is earned in Sri Lanka, Asia Broadcasting Corporation shares in it. Asia Broadcasting Corporation owns the market with us in Sri Lanka, exclusively.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">Television, radio and an island wide sales team</div><div class="note">Advertising weight on its channels, and its island wide sales team selling Magpie alongside the other media assets they sell.</div></div></div>
+  <div class="seclabel">The Money in Creators</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:44px;">US$254M</div><div class="lbl" style="font-size:15.5px;">estimated digital advertising market in Sri Lanka in 2025</div><div class="note">An estimate, and the softest figure in this picture. There is no official platform share series for Sri Lanka. What is clear is where that digital spend runs: through Meta and Google.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">9.0M</div><div class="lbl">Facebook advertising reach in Sri Lanka</div><div class="note">DataReportal, Digital 2026: Sri Lanka. Audiences of that size are on the global platforms, and local businesses have no organised way to buy the local creators within them.</div></div><div class="card"><div class="big grad">8.82M</div><div class="lbl">YouTube advertising reach in Sri Lanka</div><div class="note">DataReportal, Digital 2026: Sri Lanka. The audience is already watching creators. The local buying route is what is missing.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">A small measured market, a large digital leak</div><div class="note" style="font-size:13.5px;">The total measured advertising market in Sri Lanka is estimated at only about US$200 million to US$250 million a year. Digital estimates sit at roughly the same size, and that money runs through Meta and Google rather than local media. These figures come from different estimation methods and do not reconcile cleanly, so they are presented here as estimates, not as an audited share.</div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:30px;">LKR 65,700 / 115,200 / 230,700</div><div class="lbl" style="font-size:15.5px;">What a business pays, per month</div><div class="note">Three monthly business subscription plans, converted from US$199, US$349 and US$699 at an assumed rate of LKR 330 to US$1. That pricing is the business subscription, never a partner cost. Asia Broadcasting Corporation pays nothing and takes 65% of every rupee. The platform runs in Sri Lankan rupees, and local language rollout in Sinhala and Tamil is part of launch.</div></div>
+  <section class="model"><div class="mt">What it could mean for Asia Broadcasting Corporation</div><div class="rung"><div class="rungtag">The starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in Sri Lanka</span><span class="mv">50</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">LKR 66,000</span></div><div class="mrow"><span class="mk">Magpie revenue in Sri Lanka, per year</span><span class="mv">LKR 39.6M</span></div><div class="mtotal"><div class="n">LKR 25.7M</div><div class="w">a year to Asia Broadcasting Corporation, at your 65% share</div></div></div><div class="rung"><div class="rungtag">The next rung</div><div class="mrow"><span class="mk">Local businesses on Magpie in Sri Lanka</span><span class="mv">100</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">LKR 66,000</span></div><div class="mrow"><span class="mk">Magpie revenue in Sri Lanka, per year</span><span class="mv">LKR 79.2M</span></div><div class="mtotal"><div class="n">LKR 51.5M</div><div class="w">a year to Asia Broadcasting Corporation, at your 65% share</div></div></div><div class="mdisc">Illustrative model only, not a promise. Assumptions shown in full: 50 or 100 businesses, an average subscription of LKR 66,000 a month, close to the lowest published business plan converted above, and the 65/35 split on all Sri Lanka revenue. Real figures depend on how fast the sales team sells it, and they grow with every business added.</div></section>
+  <div class="src">Sources: Statista digital advertising estimate for Sri Lanka, about US$254 million in 2025, compiled in the Cypher Digital 2026 guide, labelled as an estimate. DataReportal, Digital 2026: Sri Lanka (Facebook advertising reach 9.0 million, YouTube advertising reach 8.82 million). Advertising Sri Lanka industry guide, 2026 (total measured market estimated at about US$200 million to US$250 million). No official platform share series exists for Sri Lanka.</div>
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Creator spend is organised for national brands</div><div class="note" style="font-size:13.5px;">Creator and influencer spend is organised for national brands working with big creators, through agencies and global platforms. A local business cannot buy into it. Deals are priced on follower counts, with no local numbers for its own town. A business with one location is asked to pay for a national influencer whose followers are scattered everywhere, with only a handful nearby. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Asia Broadcasting Corporation already holds the relationship</div><div class="note" style="font-size:13.5px;">Asia Broadcasting Corporation already holds the trust and the sales relationships with exactly those businesses, across television and five radio networks. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser it already serves, recurring, at the 65% share of Asia Broadcasting Corporation. It keeps local marketing money working in Sri Lanka instead of leaking to the platforms. Magpie creators are local, and each one shows the audience they actually have locally before a business chooses. They are ranked by local audience, not by follower count, so a business books someone whose followers are neighbours who can actually walk in. This is the first time local businesses have had a way in that actually works for them, and in Sri Lanka it exists only through Asia Broadcasting Corporation.</div></div>
+  <div class="seclabel">How It Works</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign is free</div><div class="note">Your first campaign is free. The business still comps or pays the creator, and Magpie takes nothing on the first one.</div></div>
+  <div class="seclabel">Who Is Behind Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+  <div class="grid2"><div class="card"><div class="big">Extra Medium</div><div class="lbl">The company behind Magpie</div><div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div></div><div class="card"><div class="big">What Magpie is</div><div class="lbl">The local creator marketplace</div><div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">How the partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie rupee in its market, including businesses that sign up directly. The partner side is advertising weight on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country, one media partner per market</div></section>
+  <section class="close"><h2>This page was made for Asia Broadcasting Corporation.<br>The Sri Lanka seat is one partner only.</h2><p>If the shape of it interests you, I am happy to send more detail in writing.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+  <div class="signoff">One media partner for every market or country</div>
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
