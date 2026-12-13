@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Petit Press × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="langbar">
+    <button type="button" class="on" data-set="sk" onclick="setLang('sk')">Slovenčina</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+
+  <div data-lang="sk">
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Petit Press <span class="x">×</span> Magpie</div>
+    <div class="private">Súkromná stránka, vytvorená pre <b>Petit Press</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Slovensko, jeden partner</div>
+    <h1>Regionálne Slovensko číta Petit Press.<br><span class="grad">Tu je lokálny trh, ktorý môže byť ďalší váš.</span></h1>
+    <p class="sub">Petit Press je slovenský dom regionálnej tlače: viac než 35 regionálnych titulov, denník Korzár na východe, sieť regionálnych týždenníkov MY, plus SME a sme.sk. Žiadny vydavateľ vo východnej Európe nie je bližšie k lokálnym firmám, mesto po meste. Magpie je lokálny trh s tvorcami a beží presne na tom: dôveryhodné lokálne meno a predajný tím za ním.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Pozrite si platformu naživo</span><span class="d">3 minúty</span></div>
+  </section>
+  <div class="watchlink">Pozrite si kedykoľvek na <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Ponuka</div>
+
+  <section class="zerocard">
+    <div class="zero">0 €</div>
+    <div class="zt">Čo platí Petit Press</div>
+    <div class="zs">Žiadny počiatočný poplatok. Žiadny mesačný poplatok. Žiadne náklady.<br>Jediné peniaze, ktoré sa hýbu, sú predplatné firiem.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Lokálne firmy platia predplatné</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">pre Petit Press</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">pre Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">z každého eura Magpie na Slovensku</div>
+      <div class="note">Vrátane firiem, ktoré sa zaregistrujú priamo. Ak sa zarobí na Slovensku, Petit Press sa na tom podieľa. Petit Press vlastní trh spolu s nami na Slovensku, exkluzívne.</div>
+    </div>
+    <div class="card">
+      <div class="big">Vaša strana</div>
+      <div class="lbl">35+ regionálnych titulov a lokálny predajný tím</div>
+      <div class="note">Reklamný priestor naprieč SME, Korzárom, týždenníkmi MY a regionálnymi titulmi Petit Press a jeho predajný tím, ktorý ponúka Magpie popri ostatných mediálnych produktoch, ktoré predáva.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Peniaze, ktoré odchádzajú zo Slovenska</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">473,5 mil. €</div>
+    <div class="lbl" style="font-size:15.5px;">celkový čistý reklamný trh Slovenska v roku 2025</div>
+    <div class="note">Celkové čisté reklamné investície na Slovensku sa v roku 2025 odhadovali na 473,5 mil. € (Unimedia). Viac než polovica z nich je dnes digitálna a väčšina týchto digitálnych peňazí odchádza ku globálnym platformám.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">252,8 mil. €</div>
+      <div class="lbl">digitálnej reklamy na Slovensku v roku 2025</div>
+      <div class="note">AdEx od IAB Slovakia vyčísľuje digitálnu reklamu v roku 2025 na 252,8 mil. €, čo je nárast o 8,3 percenta. Digitálna reklama predbehla televíziu a lokálni vydavatelia z nej vidia len málo.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">35+</div>
+      <div class="lbl">regionálnych titulov v sieti Petit Press</div>
+      <div class="note">Denník Korzár, regionálne týždenníky MY a viac než 35 regionálnych titulov dávajú Petit Press lokálnu predajnú stopu, akej sa žiadny iný slovenský vydavateľ nevyrovná.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">183 € / 321 € / 643 €</div>
+    <div class="lbl" style="font-size:15.5px;">Čo platí firma, mesačne</div>
+    <div class="note">Tri mesačné balíky, z ktorých si slovenská firma môže vybrať, prepočítané zo štandardných zakladateľských cien 199 US$, 349 US$ a 699 US$ pri predpokladanom kurze 0,92 € za 1 US$, zaokrúhlené. Táto cena je predplatné firmy, nikdy náklad partnera. Petit Press neplatí nič a berie 65 percent z každého eura.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Čo by to mohlo znamenať pre Petit Press</div>
+    <div class="rung">
+      <div class="rungtag">Východiskový bod</div>
+      <div class="mrow"><span class="mk">Lokálne firmy na Magpie na Slovensku</span><span class="mv">150</span></div>
+      <div class="mrow"><span class="mk">Priemerné predplatné, mesačne</span><span class="mv">184 €</span></div>
+      <div class="mrow"><span class="mk">Príjmy Magpie na Slovensku, ročne</span><span class="mv">331 200 €</span></div>
+      <div class="mtotal"><div class="n">215 280 €</div><div class="w">ročne pre Petit Press, pri vašom 65% podiele</div></div>
+      <div class="mshare"><span class="sp">0,1 %</span> digitálneho reklamného trhu Slovenska vo výške 252,8 mil. €</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Ďalší stupeň</div>
+      <div class="mrow"><span class="mk">Lokálne firmy na Magpie na Slovensku</span><span class="mv">400</span></div>
+      <div class="mrow"><span class="mk">Priemerné predplatné, mesačne</span><span class="mv">184 €</span></div>
+      <div class="mrow"><span class="mk">Príjmy Magpie na Slovensku, ročne</span><span class="mv">883 200 €</span></div>
+      <div class="mtotal"><div class="n">574 080 €</div><div class="w">ročne pre Petit Press, pri vašom 65% podiele</div></div>
+      <div class="mshare"><span class="sp">0,3 %</span> digitálneho reklamného trhu Slovenska vo výške 252,8 mil. €</div>
+    </div>
+    <div class="mdisc">Ilustratívny model, nie sľub. Predpoklady sú riadky vyššie: 150 alebo 400 firiem, priemerné predplatné 184 € mesačne (približne 200 US$ pri predpokladanom kurze 0,92 € za 1 US$, v rámci zverejnených zakladateľských balíkov) a rozdelenie 65/35. Aj ďalší stupeň je len malý zlomok digitálneho trhu Slovenska. Skutočné čísla závisia od toho, ako rýchlo ich predajný tím Petit Press predá, a rastú s každou pridanou firmou.</div>
+  </section>
+
+  <div class="src">Zdroje: odhad Unimedia, február 2026 (celkové čisté reklamné investície na Slovensku vo výške 473,5 mil. € v roku 2025). IAB Slovakia AdEx (digitálna reklama vo výške 252,8 mil. € v roku 2025, nárast o 8,3 percenta). Obe organizácie používajú odlišné vymedzenie trhu, preto sa každé číslo uvádza na vlastnom základe.</div>
+
+  <div class="seclabel">Prečo sú lokálne firmy vynechané</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Peniaze pre tvorcov sú organizované pre národné značky</div>
+    <div class="note" style="font-size:13.5px;">Výdavky na tvorcov a influencerov na Slovensku rýchlo rastú a sú organizované pre národné značky, ktoré pracujú s veľkými tvorcami, cez agentúry a globálne platformy. Lokálna firma sa do toho nevie zapojiť. Zmluvy sa oceňujú podľa počtu sledovateľov, bez čísel pre jej vlastné mesto. Firma s jednou prevádzkou má platiť za národného influencera, ktorého sledovatelia sú roztrúsení všade a len hŕstka je nablízku. Nevie nájsť ani preveriť tvorcov, ktorí tam žijú. Nemá ľudí ani čas robiť marketing s tvorcami sama. A užívacie práva sú právny chaos. Najrýchlejšie rastúca časť marketingových výdavkov lokálne firmy obchádza.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Petit Press už má ten vzťah</div>
+    <div class="note" style="font-size:13.5px;">Petit Press už má dôveru a predajné vzťahy presne s týmito firmami, cez SME, Korzár, týždenníky MY a svoje regionálne tituly po celom Slovensku. Magpie je produkt, ktorý im jeho predajný tím konečne môže predať: mesačné predplatné pre každého lokálneho inzerenta, ktorého Petit Press už obsluhuje, opakujúce sa, s 65% podielom pre Petit Press. Udržuje peniaze lokálneho marketingu v práci na Slovensku namiesto toho, aby unikali ku globálnym platformám. Tvorcovia Magpie sú lokálni a každý z nich ukáže publikum, ktoré skutočne má vo svojom meste, skôr než si firma vyberie. Zoradení sú podľa tohto lokálneho dosahu, nie podľa celkového počtu sledovateľov, takže firma si objedná niekoho, koho sledovatelia sú susedia, ktorí môžu skutočne vojsť dnu. Je to prvýkrát, čo lokálne firmy majú cestu, ktorá pre ne skutočne funguje, a na Slovensku existuje len cez Petit Press.</div>
+  </div>
+
+  <div class="seclabel">Ako to funguje</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Firma vidí skutočné lokálne čísla</div>
+    <div class="note">Každý tvorca ukáže, koľko jeho sledovateľov skutočne žije nablízku, skôr než si firma niekoho vyberie. Lokálny dosah na prvom mieste, počet sledovateľov na druhom.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Objedná si tvorcu</div>
+    <div class="note">Tvorca navštívi firmu, zažije ju ako zákazník a uverejní o nej príspevok pre lokálne publikum, ktoré ho sleduje.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Získa návratnosť, ktorú vie skutočne sledovať</div>
+    <div class="note">Jeden jednoduchý prehľad: príspevky, dosah a zákazníci, ktorí sa z toho spočítali. Hodnotené podľa čísel, nie sľubov.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Zadarmo</div>
+    <div class="lbl" style="font-size:15.5px;">Prvá kampaň firmy</div>
+    <div class="note">Firma stále tvorcu pohostí alebo mu zaplatí. Magpie si z prvej kampane neberie nič.</div>
+  </div>
+
+  <div class="seclabel">Kto stojí za Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff sa venuje digitálnej stratégii pre mediálne spoločnosti viac než 12 rokov. Založil tri vlastné startupy a pracoval so spoločnosťami z Fortune 100 a globálnymi influencermi. Magpie je priesečníkom toho všetkého: mediálneho biznisu, biznisu tvorcov a lokálneho biznisu.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Spoločnosť za Magpie</div>
+      <div class="note">Magpie vyvíja a prevádzkuje Extra Medium LLC, Jeffova spoločnosť so sídlom vo Virginia Beach vo Virgínii.</div>
+    </div>
+    <div class="card">
+      <div class="big">Čo je Magpie</div>
+      <div class="lbl">Lokálny trh s tvorcami</div>
+      <div class="note">Firmy si objednávajú preverených, schválených lokálnych tvorcov, pred výberom vidia skutočné lokálne publikum každého tvorcu, tvorcovia sú zoradení podľa lokálneho dosahu a nie podľa celkového počtu sledovateľov, získajú návratnosť, ktorú vedia sledovať, a užívacie práva majú vyriešené.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Ako funguje partnerský model</div>
+    <div class="note" style="font-size:13.5px;">Magpie otvára jeden trh naraz, s jedným mediálnym partnerom v každom. Partner neplatí nič a berie 65 % z každého eura Magpie vo svojom trhu, vrátane firiem, ktoré sa zaregistrujú priamo. Stranou partnera je propagácia na jeho vlastných kanáloch a jeho predajný tím, ktorý ponúka Magpie popri ostatných mediálnych produktoch, ktoré predáva. Je to podiel na príjmoch, nie nákup.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">Jedna úprimná poznámka k jazyku a peniazom: platforma dnes beží v eurách a rozhranie v slovenčine je súčasťou prípravy spustenia na Slovensku. Netvrdíme, že slovenské rozhranie je dnes aktívne. Petit Press nefinancuje žiadnu lokalizáciu.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Tvorcovia sa pridávajú každý deň</div>
+    <div class="s">Spúšťame mesto po meste, krajinu po krajine <span class="dot">•</span> jeden mediálny partner na trh</div>
+  </section>
+
+  <section class="close">
+    <h2>Táto stránka bola vytvorená pre Petit Press.<br>Slovenské miesto je len pre jedného partnera.</h2>
+    <p>Ak vás tvar tejto ponuky zaujme, celý obraz je spísaný a pripravený na odoslanie. Stačí poslať e-mail a je váš.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Poslať e-mail</a>
+  </section>
+
+  <div class="signoff">Jeden mediálny partner pre každý trh alebo krajinu</div>
+
+  <div class="foot">Magpie sídli vo Virginia Beach a spúšťa sa v mestách a krajinách po celom svete.<br>Táto stránka je súkromná a neuvedená.</div>
+
+  </div>
+  <div data-lang="en" hidden>
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Petit Press <span class="x">×</span> Magpie</div>
+    <div class="private">A private page, made for <b>Petit Press</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Slovakia, One Partner</div>
+    <h1>Regional Slovakia reads Petit Press.<br><span class="grad">Here is the local market it can own next.</span></h1>
+    <p class="sub">Petit Press is Slovakia's regional press house: more than 35 regional titles, the Korzár daily in the east, the MY network of regional weeklies, plus SME and sme.sk. No publisher in Eastern Europe sits closer to local businesses, town by town. Magpie is the local creator marketplace, and it runs on exactly that: a trusted local name and the sales team behind it.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div>
+  </section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">The Deal</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">What Petit Press pays</div>
+    <div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Local businesses pay subscriptions</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">to Petit Press</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">of every Magpie euro in Slovakia</div>
+      <div class="note">Including businesses that sign up directly. If it is earned in Slovakia, Petit Press shares in it. Petit Press owns the market with us in Slovakia, exclusively.</div>
+    </div>
+    <div class="card">
+      <div class="big">Your side</div>
+      <div class="lbl">35+ regional titles and a local sales team</div>
+      <div class="note">Advertising weight across SME, Korzár, the MY weeklies and Petit Press's regional titles, and its sales team offering Magpie alongside the other media assets they sell.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">The Money Leaving Slovakia</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">€473.5m</div>
+    <div class="lbl" style="font-size:15.5px;">Slovakia's total net advertising market in 2025</div>
+    <div class="note">Slovakia's total net advertising investment was estimated at €473.5 million in 2025 (Unimedia). More than half of it is now digital, and most of that digital money goes to global platforms.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">€252.8m</div>
+      <div class="lbl">of digital advertising in Slovakia in 2025</div>
+      <div class="note">IAB Slovakia's AdEx puts digital at €252.8 million in 2025, up 8.3 percent. Digital has passed television, and local publishers see little of it.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">35+</div>
+      <div class="lbl">regional titles in the Petit Press network</div>
+      <div class="note">The Korzár daily, the MY regional weeklies and more than 35 regional titles give Petit Press a local sales footprint no other Slovak publisher can match.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€183 / €321 / €643</div>
+    <div class="lbl" style="font-size:15.5px;">What a business pays, per month</div>
+    <div class="note">Three monthly plans a Slovak business can choose from, converted from the standard founding prices of US$199, US$349 and US$699 at an assumed rate of €0.92 to US$1, rounded. That pricing is the business's subscription, never a partner cost. Petit Press pays nothing and takes 65 percent of every euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">What it could mean for Petit Press</div>
+    <div class="rung">
+      <div class="rungtag">The starting point</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie in Slovakia</span><span class="mv">150</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">€184</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Slovakia, per year</span><span class="mv">€331,200</span></div>
+      <div class="mtotal"><div class="n">€215,280</div><div class="w">a year to Petit Press, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">0.1%</span> of Slovakia's €252.8 million digital advertising market</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">The next rung</div>
+      <div class="mrow"><span class="mk">Local businesses on Magpie in Slovakia</span><span class="mv">400</span></div>
+      <div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">€184</span></div>
+      <div class="mrow"><span class="mk">Magpie revenue in Slovakia, per year</span><span class="mv">€883,200</span></div>
+      <div class="mtotal"><div class="n">€574,080</div><div class="w">a year to Petit Press, at your 65% share</div></div>
+      <div class="mshare"><span class="sp">0.3%</span> of Slovakia's €252.8 million digital advertising market</div>
+    </div>
+    <div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above: 150 or 400 businesses, an average subscription of €184 a month (about US$200 at the assumed rate of €0.92 to US$1, inside the published founding plans), and the 65/35 split. Even the next rung is a small fraction of Slovakia's digital market. The real figures depend on how fast the Petit Press sales team sells it, and they grow with every business added.</div>
+  </section>
+
+  <div class="src">Sources: Unimedia estimate, February 2026 (total net advertising investment in Slovakia of €473.5 million in 2025). IAB Slovakia AdEx (digital advertising of €252.8 million in 2025, up 8.3 percent). The two bodies use different perimeters, so each figure is quoted on its own base.</div>
+
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div>
+    <div class="note" style="font-size:13.5px;">Creator and influencer spend in Slovakia is growing fast, and it is organized for national brands working with big creators, through agencies and global platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own city or town. A business with one location is asked to pay for a national influencer whose followers are scattered everywhere, with only a handful nearby. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Petit Press already holds the relationship</div>
+    <div class="note" style="font-size:13.5px;">Petit Press already holds the trust and the sales relationships with exactly those businesses, through SME, Korzár, the MY weeklies and its regional titles across Slovakia. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser Petit Press already serves, recurring, at the 65% share of Petit Press. It keeps local marketing money working in Slovakia instead of leaking to the global platforms. Magpie's creators are local, and each one shows the audience they actually have in their own city before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbours who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in Slovakia it exists only through Petit Press.</div>
+  </div>
+
+  <div class="seclabel">How It Works</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">A business sees real local numbers</div>
+    <div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">It books a creator</div>
+    <div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">It gets ROI it can actually track</div>
+    <div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Free</div>
+    <div class="lbl" style="font-size:15.5px;">A business's first campaign</div>
+    <div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div>
+  </div>
+
+  <div class="seclabel">Who Is Behind Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">The company behind Magpie</div>
+      <div class="note">Magpie is built and run by Extra Medium LLC, Jeff's company, based in Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">What Magpie is</div>
+      <div class="lbl">The local creator marketplace</div>
+      <div class="note">Businesses book vetted, approved local creators, see each creator's actual local audience before they choose, with creators ranked on that local reach rather than total follower count, get ROI they can track, and have usage rights handled for them.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">How the partner model works</div>
+    <div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie euro in its market, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">One honest line on language and money: the platform runs in euros today, and a Slovak language interface is launch preparation work for Slovakia. We do not claim a Slovak interface is live today. Petit Press is not funding any localization.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div>
+    <div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div>
+  </section>
+
+  <section class="close">
+    <h2>This page was made for Petit Press.<br>The Slovakia seat is one partner only.</h2>
+    <p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">One media partner for every market or country</div>
+
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
