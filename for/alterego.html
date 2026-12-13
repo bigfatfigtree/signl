@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alter Ego Media × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Alter Ego Media <span class="x">×</span> Magpie</div>
+    <div class="private">Μια ιδιωτική σελίδα, φτιαγμένη για την <b>Alter Ego Media</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Η Ελλάδα, ένας συνεργάτης</div>
+    <h1>Η Ελλάδα παρακολουθεί και ακούει την Alter Ego Media.<br><span class="grad">Ιδού η τοπική αγορά που μπορεί να γίνει δική της.</span></h1>
+    <p class="sub">Η Alter Ego Media είναι ο ισχυρότερος εγχώριος όμιλος μέσων στην Ελλάδα: το MEGA, τα ιστορικά έντυπα Το Βήμα και Τα Νέα, το in.gr, περιοδικά και ραδιόφωνο, με μια ομάδα πωλήσεων στην Αθήνα που μιλά κάθε μέρα με ελληνικές επιχειρήσεις. Η Magpie είναι η αγορά τοπικών δημιουργών και λειτουργεί ακριβώς πάνω σε αυτό: ένα αξιόπιστο τοπικό όνομα και την ομάδα πωλήσεων που το στηρίζει.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Δείτε την πλατφόρμα ζωντανά</span><span class="d">3 λεπτά</span></div>
+  </section>
+  <div class="watchlink">Δείτε το οποτεδήποτε στο <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Η συμφωνία</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">Τι πληρώνει η Alter Ego Media</div>
+    <div class="zs">Χωρίς αρχικό κόστος. Χωρίς μηνιαία χρέωση. Χωρίς κανένα κόστος.<br>Τα μόνα χρήματα που κινούνται είναι οι συνδρομές των επιχειρήσεων.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Οι τοπικές επιχειρήσεις πληρώνουν συνδρομές</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">στην Alter Ego Media</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">στη Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">από κάθε ευρώ της Magpie στην Ελλάδα</div>
+      <div class="note">Συμπεριλαμβανομένων των επιχειρήσεων που εγγράφονται απευθείας. Αν κερδίζεται στην Ελλάδα, η Alter Ego Media συμμετέχει σε αυτό. Η Alter Ego Media κατέχει την αγορά μαζί μας στην Ελλάδα, αποκλειστικά.</div>
+    </div>
+    <div class="card">
+      <div class="big">Το δικό σας μέρος</div>
+      <div class="lbl">Τηλεόραση, έντυπα, ψηφιακά μέσα και μια ομάδα πωλήσεων</div>
+      <div class="note">Διαφημιστικό βάρος στα κανάλια της Alter Ego Media και η ομάδα πωλήσεών της να προσφέρει τη Magpie μαζί με τα άλλα μέσα που πουλά.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Τα χρήματα στους δημιουργούς</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">€364 εκατ.</div>
+    <div class="lbl" style="font-size:15.5px;">ψηφιακή διαφημιστική δαπάνη στην Ελλάδα το 2024</div>
+    <div class="note">Η αναζήτηση πήρε το 65,4% αυτής της δαπάνης, το υψηλότερο ποσοστό στην Ευρώπη. Το 2024 η ψηφιακή δαπάνη ξεπέρασε την τηλεόραση στην Ελλάδα για πρώτη φορά. Το μεγαλύτερο μέρος αυτών των χρημάτων πηγαίνει σε παγκόσμιες πλατφόρμες, όχι σε ελληνικά μέσα ή τοπικές επιχειρήσεις.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65,4%</div>
+      <div class="lbl">της ψηφιακής δαπάνης πήγε στην αναζήτηση</div>
+      <div class="note">Το υψηλότερο ποσοστό στην Ευρώπη, με ευρωπαϊκό μέσο όρο 43,1%. Στην πράξη, η αναζήτηση στην Ελλάδα σημαίνει κυρίως μία παγκόσμια πλατφόρμα.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">€90 εκατ.</div>
+      <div class="lbl">δραστηριότητα δημιουργών τον χρόνο, περίπου</div>
+      <div class="note">Η ελληνική δραστηριότητα δημιουργών εκτιμάται σε περίπου 90 εκατομμύρια ευρώ τον χρόνο, σε χορηγούμενο περιεχόμενο, συνεργασίες, εμφανίσεις και συνεργατικές πωλήσεις. Είναι το πλαίσιο της αγοράς, όχι ένας αριθμός δημιουργών της Magpie.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€183 / €321 / €643</div>
+    <div class="lbl" style="font-size:15.5px;">Τι πληρώνει μια επιχείρηση, τον μήνα</div>
+    <div class="note">Τρία μηνιαία προγράμματα που μπορεί να επιλέξει μια ελληνική επιχείρηση, μετατρεπόμενα από τις τυπικές ιδρυτικές τιμές των 199, 349 και 699 δολαρίων ΗΠΑ με υποτιθέμενη ισοτιμία 0,92 ευρώ προς 1 δολάριο. Αυτή η τιμολόγηση είναι η συνδρομή της επιχείρησης, ποτέ κόστος συνεργάτη. Η Alter Ego Media δεν πληρώνει τίποτα και παίρνει το 65% από κάθε ευρώ.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Τι θα μπορούσε να σημαίνει για την Alter Ego Media</div>
+    <div class="rung">
+      <div class="rungtag">Το σημείο εκκίνησης</div>
+      <div class="mrow"><span class="mk">Τοπικές επιχειρήσεις στη Magpie στην Ελλάδα</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Μέση συνδρομή, τον μήνα</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Έσοδα Magpie στην Ελλάδα, τον χρόνο</span><span class="mv">€658.800</span></div>
+      <div class="mtotal"><div class="n">€428.220</div><div class="w">τον χρόνο στην Alter Ego Media, με το μερίδιό σας 65%</div></div>
+      <div class="mshare"><span class="sp">0,7%</span> της εκτιμώμενης δραστηριότητας δημιουργών των 90 εκατομμυρίων ευρώ</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Το επόμενο σκαλοπάτι</div>
+      <div class="mrow"><span class="mk">Τοπικές επιχειρήσεις στη Magpie στην Ελλάδα</span><span class="mv">1.000</span></div>
+      <div class="mrow"><span class="mk">Μέση συνδρομή, τον μήνα</span><span class="mv">€183</span></div>
+      <div class="mrow"><span class="mk">Έσοδα Magpie στην Ελλάδα, τον χρόνο</span><span class="mv">€2.196.000</span></div>
+      <div class="mtotal"><div class="n">€1.427.400</div><div class="w">τον χρόνο στην Alter Ego Media, με το μερίδιό σας 65%</div></div>
+      <div class="mshare"><span class="sp">2,4%</span> της ίδιας εκτιμώμενης αγοράς δημιουργών</div>
+    </div>
+    <div class="mdisc">Ενδεικτικό μοντέλο, όχι υπόσχεση. Οι υποθέσεις είναι οι γραμμές παραπάνω: 300 ή 1.000 επιχειρήσεις, μέση συνδρομή 183 ευρώ τον μήνα, μέσα στα δημοσιευμένα ιδρυτικά προγράμματα, και η κατανομή 65 προς 35. Τα πραγματικά στοιχεία εξαρτώνται από το πόσο γρήγορα θα το πουλήσει η ομάδα πωλήσεων της Alter Ego Media και μεγαλώνουν με κάθε επιχείρηση που προστίθεται.</div>
+  </section>
+
+  <div class="src">Πηγές: IAB Europe AdEx Benchmark 2024 και IAB Hellas (ψηφιακή δαπάνη 364 εκατομμύρια ευρώ στην Ελλάδα το 2024, αναζήτηση στο 65,4% της ψηφιακής δαπάνης, το υψηλότερο ποσοστό στην Ευρώπη, ευρωπαϊκός μέσος όρος 43,1%, και η ψηφιακή δαπάνη ξεπέρασε την τηλεόραση για πρώτη φορά το 2024). ShowUp.gr, έκθεση για το ελληνικό τοπίο δημιουργών 2026 (δραστηριότητα δημιουργών περίπου 90 εκατομμύρια ευρώ τον χρόνο).</div>
+
+  <div class="seclabel">Γιατί οι τοπικές επιχειρήσεις μένουν έξω</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Τα χρήματα των δημιουργών είναι οργανωμένα για εθνικές μάρκες</div>
+    <div class="note" style="font-size:13.5px;">Η δαπάνη για δημιουργούς είναι οργανωμένη για εθνικές μάρκες που δουλεύουν με μεγάλους δημιουργούς, μέσω γραφείων και παγκόσμιων πλατφορμών. Μια τοπική επιχείρηση δεν μπορεί να μπει σε αυτό. Οι συμφωνίες τιμολογούνται με βάση τον αριθμό ακολούθων, χωρίς αριθμούς για τη δική της πόλη ή γειτονιά. Μια επιχείρηση με μία τοποθεσία καλείται να πληρώσει για έναν εθνικό δημιουργό του οποίου οι ακόλουθοι είναι σκορπισμένοι παντού, με μόνο λίγους στη δική της περιοχή. Δεν μπορεί να βρει ή να ελέγξει τους δημιουργούς που ζουν εκεί. Δεν έχει προσωπικό, ούτε χρόνο, να τρέξει η ίδια το μάρκετινγκ δημιουργών. Και τα δικαιώματα χρήσης είναι ένα νομικό μπλέξιμο. Το ταχύτερα αναπτυσσόμενο κομμάτι της διαφημιστικής δαπάνης περνά δίπλα από τις τοπικές επιχειρήσεις.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Η Alter Ego Media κρατά ήδη τη σχέση</div>
+    <div class="note" style="font-size:13.5px;">Η Alter Ego Media κρατά ήδη την εμπιστοσύνη και τις σχέσεις πωλήσεων με ακριβώς αυτές τις επιχειρήσεις. Η Magpie είναι το προϊόν που η ομάδα πωλήσεών της μπορεί επιτέλους να τους πουλήσει: μια μηνιαία συνδρομή για κάθε τοπικό διαφημιζόμενο που ήδη εξυπηρετεί η Alter Ego Media, επαναλαμβανόμενη, με το μερίδιο 65% της Alter Ego Media. Κρατά τα χρήματα του τοπικού μάρκετινγκ να δουλεύουν στην Ελλάδα αντί να διαρρέουν στις παγκόσμιες πλατφόρμες. Οι δημιουργοί της Magpie είναι τοπικοί και ο καθένας δείχνει το κοινό που έχει πραγματικά στη δική του περιοχή πριν επιλέξει μια επιχείρηση. Κατατάσσονται με βάση αυτή την τοπική απήχηση, όχι τον συνολικό αριθμό ακολούθων, ώστε μια επιχείρηση να κλείνει κάποιον του οποίου οι ακόλουθοι είναι γείτονες που μπορούν πραγματικά να μπουν στο κατάστημα. Αυτή είναι η πρώτη φορά που οι τοπικές επιχειρήσεις έχουν έναν τρόπο που δουλεύει πραγματικά για αυτές, και στην Ελλάδα υπάρχει μόνο μέσω της Alter Ego Media.</div>
+  </div>
+
+  <div class="seclabel">Πώς λειτουργεί</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Μια επιχείρηση βλέπει πραγματικούς τοπικούς αριθμούς</div>
+    <div class="note">Κάθε δημιουργός δείχνει πόσοι από τους ακόλουθούς του ζουν πραγματικά κοντά, πριν η επιχείρηση επιλέξει οποιονδήποτε. Πρώτα η τοπική απήχηση, μετά ο αριθμός ακολούθων.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Κλείνει έναν δημιουργό</div>
+    <div class="note">Ο δημιουργός επισκέπτεται, ζει την επιχείρηση σαν πελάτης και δημοσιεύει για αυτήν στο τοπικό κοινό που τον ακολουθεί.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Παίρνει απόδοση που μπορεί πραγματικά να παρακολουθήσει</div>
+    <div class="note">Μία απλή αναφορά: οι δημοσιεύσεις, η απήχηση και οι πελάτες που μετρήθηκαν από αυτές. Κρίνεται με αριθμούς, όχι με υποσχέσεις.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Δωρεάν</div>
+    <div class="lbl" style="font-size:15.5px;">Η πρώτη καμπάνια μιας επιχείρησης</div>
+    <div class="note">Η επιχείρηση εξακολουθεί να φιλοξενεί ή να πληρώνει τον δημιουργό. Η Magpie δεν παίρνει τίποτα στην πρώτη.</div>
+  </div>
+
+  <div class="seclabel">Ποιος βρίσκεται πίσω από τη Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Ιδρυτής</div>
+    <div class="note" style="font-size:13.5px;">Ο Jeff έχει τρέξει ψηφιακή στρατηγική για εταιρείες μέσων για πάνω από 12 χρόνια. Έχει ξεκινήσει τρεις δικές του νεοφυείς επιχειρήσεις και έχει δουλέψει με εταιρείες Fortune 100 και παγκόσμιους δημιουργούς επιρροής. Η Magpie βρίσκεται στη διασταύρωση όλων αυτών: τα μέσα, τους δημιουργούς και την τοπική επιχείρηση.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Η εταιρεία πίσω από τη Magpie</div>
+      <div class="note">Η Magpie κατασκευάζεται και λειτουργεί από την Extra Medium LLC, την εταιρεία του Jeff, με έδρα τη Virginia Beach στη Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Τι είναι η Magpie</div>
+      <div class="lbl">Η αγορά τοπικών δημιουργών</div>
+      <div class="note">Οι επιχειρήσεις κλείνουν ελεγμένους και εγκεκριμένους τοπικούς δημιουργούς, βλέπουν το πραγματικό τοπικό κοινό κάθε δημιουργού πριν επιλέξουν, με τους δημιουργούς να κατατάσσονται με βάση την τοπική απήχηση και όχι τον συνολικό αριθμό ακολούθων, παίρνουν απόδοση που μπορούν να παρακολουθήσουν και έχουν τα δικαιώματα χρήσης τακτοποιημένα για αυτές.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Πώς λειτουργεί το μοντέλο συνεργάτη</div>
+    <div class="note" style="font-size:13.5px;">Η Magpie ανοίγει μία αγορά κάθε φορά, με έναν συνεργάτη μέσων σε κάθε μία. Ο συνεργάτης δεν πληρώνει τίποτα και παίρνει το 65% από κάθε ευρώ της Magpie στην αγορά του, συμπεριλαμβανομένων των επιχειρήσεων που εγγράφονται απευθείας. Το μέρος του συνεργάτη είναι η προβολή στα δικά του κανάλια και η ομάδα πωλήσεών του να προσφέρει τη Magpie μαζί με τα άλλα μέσα που πουλά. Είναι κατανομή εσόδων, όχι αγορά.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">Η πλατφόρμα λειτουργεί σε ευρώ, και η διάθεση στα ελληνικά αποτελεί μέρος της έναρξης λειτουργίας στην Ελλάδα.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Οι δημιουργοί μπαίνουν κάθε μέρα</div>
+    <div class="s">Ξεκινά πόλη προς πόλη, χώρα προς χώρα <span class="dot">•</span> ένας συνεργάτης μέσων ανά αγορά</div>
+  </section>
+
+  <section class="close">
+    <h2>Αυτή η σελίδα φτιάχτηκε για την Alter Ego Media.<br>Η θέση για την Ελλάδα είναι για έναν μόνο συνεργάτη.</h2>
+    <p>Αν σας ενδιαφέρει η μορφή της, η πλήρης εικόνα είναι γραμμένη και έτοιμη να σταλεί. Απλώς στείλτε ένα email και είναι δική σας.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Ένας συνεργάτης μέσων για κάθε αγορά ή χώρα</div>
+
+  <div class="foot">Η Magpie έχει έδρα τη Virginia Beach και ξεκινά σε πόλεις και χώρες σε όλο τον κόσμο.<br>Αυτή η σελίδα είναι ιδιωτική και δεν είναι καταχωρισμένη.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
