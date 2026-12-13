@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Groupe Télégramme × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Groupe Télégramme <span class="x">×</span> Magpie</div>
+    <div class="private">Une page privée, faite pour <b>Groupe Télégramme</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">La Bretagne, un seul partenaire</div>
+    <h1>La Bretagne lit et regarde le Groupe Télégramme.<br><span class="grad">Voici le marché local qu'il peut posséder ensuite.</span></h1>
+    <p class="sub">Le Groupe Télégramme est la maison de médias de la Bretagne : 19 éditions locales, deux chaînes de télévision locales, et une présence quotidienne à Brest, Lorient, Quimper, Saint-Brieuc et Vannes. Le groupe a pris le nom Advenn en septembre 2026, et Le Télégramme reste son titre phare. Magpie est la place de marché locale des créateurs, et elle repose exactement sur cela : un nom local de confiance et l'équipe de vente qui le porte.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Voir la plateforme en action</span><span class="d">3 minutes</span></div>
+  </section>
+  <div class="watchlink">À voir à tout moment sur <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">L'accord</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">Ce que paie le Groupe Télégramme</div>
+    <div class="zs">Aucun frais initial. Aucun frais mensuel. Aucun coût d'aucune sorte.<br>Le seul argent qui circule, ce sont les abonnements payés par les entreprises.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Les entreprises locales paient des abonnements</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">pour le Groupe Télégramme</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">pour Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">de chaque euro Magpie en Bretagne</div>
+      <div class="note">Y compris les entreprises qui s'inscrivent directement. Si un revenu est généré en Bretagne, le Groupe Télégramme y participe. Le Groupe Télégramme possède le marché avec nous, en exclusivité.</div>
+    </div>
+    <div class="card">
+      <div class="big">Votre part</div>
+      <div class="lbl">Un poids publicitaire et votre propre régie</div>
+      <div class="note">Un poids publicitaire sur les supports du groupe, et sa propre régie commerciale qui propose Magpie aux côtés des autres offres qu'elle vend chaque jour.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">L'argent des créateurs</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">1,6 milliard €</div>
+    <div class="lbl" style="font-size:15.5px;">de publicité presse en France en 2025</div>
+    <div class="note">La publicité presse en France est passée de 3,1 milliards € en 2012 à 1,6 milliard € en 2025, selon le Sénat. Pendant ce temps, le numérique représente désormais les deux tiers des recettes publicitaires, à l'échelle nationale. L'argent bouge, et les créateurs sont là où se trouvent les audiences.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">Deux tiers</div>
+      <div class="lbl">des recettes publicitaires sont numériques</div>
+      <div class="note">Chiffre national, présenté comme tel. La plus grande part de la dépense publicitaire en France passe aujourd'hui par le numérique, et une grande partie part vers les plateformes mondiales.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">19</div>
+      <div class="lbl">éditions locales, deux chaînes locales</div>
+      <div class="note">19 éditions locales et deux chaînes de télévision locales donnent au groupe une présence rue par rue à Brest, Lorient, Quimper, Saint-Brieuc et Vannes.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">183 € / 321 € / 643 €</div>
+    <div class="lbl" style="font-size:15.5px;">Ce que paie une entreprise, par mois</div>
+    <div class="note">Trois formules mensuelles au choix pour une entreprise bretonne, converties depuis les prix fondateurs standard de 199 $, 349 $ et 699 $ par mois, au taux supposé de 0,92 € pour 1 $. Ce prix est l'abonnement de l'entreprise, jamais un coût pour le partenaire. Le Groupe Télégramme ne paie rien et reçoit 65% de chaque euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Ce que cela pourrait représenter pour le Groupe Télégramme</div>
+    <div class="rung">
+      <div class="rungtag">Le point de départ</div>
+      <div class="mrow"><span class="mk">Entreprises locales sur Magpie en Bretagne</span><span class="mv">200</span></div>
+      <div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">183 €</span></div>
+      <div class="mrow"><span class="mk">Revenu Magpie en Bretagne, par an</span><span class="mv">439 200 €</span></div>
+      <div class="mtotal"><div class="n">285 480 €</div><div class="w">par an pour le Groupe Télégramme, avec sa part de 65%</div></div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Le palier suivant</div>
+      <div class="mrow"><span class="mk">Entreprises locales sur Magpie en Bretagne</span><span class="mv">600</span></div>
+      <div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">183 €</span></div>
+      <div class="mrow"><span class="mk">Revenu Magpie en Bretagne, par an</span><span class="mv">1 317 600 €</span></div>
+      <div class="mtotal"><div class="n">856 440 €</div><div class="w">par an pour le Groupe Télégramme, avec sa part de 65%</div></div>
+    </div>
+    <div class="mdisc">Modèle illustratif, et non une promesse. Les hypothèses sont les lignes ci-dessus : 200 ou 600 entreprises, un abonnement moyen de 183 € par mois, au bas des formules publiées pour les entreprises, et le partage 65/35. Les chiffres réels dépendent de la vitesse à laquelle la régie du groupe vend l'offre, et ils grandissent avec chaque entreprise ajoutée.</div>
+  </section>
+
+  <div class="src">Sources : Sénat français, recettes publicitaires de la presse en France, de 3,1 milliards € en 2012 à 1,6 milliard € en 2025, et part du numérique égale aux deux tiers des recettes publicitaires, chiffres nationaux présentés comme tels. Prix des formules convertis au taux supposé de 0,92 € pour 1 $.</div>
+
+  <div class="seclabel">Pourquoi les entreprises locales restent à l'écart</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">L'argent des créateurs est organisé pour les marques nationales</div>
+    <div class="note" style="font-size:13.5px;">La dépense des créateurs est organisée pour les marques nationales qui travaillent avec de grands créateurs, par des agences et des plateformes mondiales. Une entreprise locale ne peut pas y entrer. Les accords sont tarifés au nombre d'abonnés, sans aucun chiffre pour sa propre ville. On demande à une entreprise avec un seul point de vente de payer pour un influenceur national dont les abonnés sont dispersés partout, avec seulement une poignée dans sa propre ville. Elle ne peut ni trouver ni évaluer les créateurs qui vivent là. Elle n'a ni le personnel ni le temps de faire elle-même du marketing de créateurs. Et les droits d'utilisation sont un casse-tête juridique. La part de la dépense marketing qui grandit le plus vite passe simplement à côté des entreprises locales.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Le Groupe Télégramme détient déjà la relation</div>
+    <div class="note" style="font-size:13.5px;">Le Groupe Télégramme détient déjà la confiance et les relations commerciales avec exactement ces entreprises, dans toute la Bretagne. Magpie est le produit que sa régie peut enfin leur vendre : un abonnement mensuel pour chaque annonceur local que le groupe sert déjà, récurrent, avec la part de 65% du Groupe Télégramme. Cela garde l'argent du marketing local au travail en Bretagne, au lieu de le laisser partir vers les plateformes mondiales. C'est la première fois que les entreprises locales disposent d'une voie d'entrée qui fonctionne vraiment pour elles, et en Bretagne elle n'existe que par le Groupe Télégramme.</div>
+  </div>
+
+  <div class="seclabel">Une audience locale, mesurée localement</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Les créateurs sont mesurés par leur audience locale</div>
+    <div class="note" style="font-size:13.5px;">Les créateurs de Magpie sont locaux, et chacun montre l'audience qu'il a réellement dans sa propre ville avant qu'une entreprise choisisse. Ils sont classés sur cette portée locale, et non sur leur nombre total d'abonnés, de sorte qu'une entreprise réserve quelqu'un dont les abonnés sont des voisins qui peuvent vraiment franchir la porte. Un commerce de Brest ne paie pas pour une audience dispersée dans tout le pays. Il paie pour des voisins.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Un revenu commercial nouveau, dans une habitude déjà prouvée</div>
+    <div class="note" style="font-size:13.5px;">Le groupe a déjà montré qu'il sait construire des activités au-delà de la presse, avec HelloWork dans l'emploi et de grands événements comme la Route du Rhum. Magpie suit le même schéma : un revenu commercial nouveau et récurrent, construit sur les relations locales que le groupe possède déjà, sans coût pour le groupe.</div>
+  </div>
+
+  <div class="seclabel">Comment cela fonctionne</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Une entreprise voit de vrais chiffres locaux</div>
+    <div class="note">Chaque créateur montre combien de ses abonnés vivent réellement à proximité, avant que l'entreprise choisisse qui que ce soit. La portée locale d'abord, le nombre d'abonnés ensuite.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Elle réserve un créateur</div>
+    <div class="note">Le créateur visite l'entreprise, la vit comme un client, et publie pour l'audience locale qui le suit.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Elle obtient un retour qu'elle peut vraiment suivre</div>
+    <div class="note">Un rapport simple : les publications, la portée, et les clients comptés à partir d'elles. Jugé sur des chiffres, et non sur des promesses.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratuite</div>
+    <div class="lbl" style="font-size:15.5px;">La première campagne d'une entreprise</div>
+    <div class="note">L'entreprise invite toujours le créateur ou le paie. Magpie ne prend rien sur la première campagne.</div>
+  </div>
+
+  <div class="seclabel">Qui est derrière Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Fondateur</div>
+    <div class="note" style="font-size:13.5px;">Jeff dirige la stratégie numérique d'entreprises de médias depuis plus de 12 ans. Il a lancé trois startups à lui et a travaillé avec des entreprises du Fortune 100 et des influenceurs mondiaux. Magpie se trouve à l'intersection de tout cela : le métier des médias, le métier des créateurs, et l'entreprise locale.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">L'entreprise derrière Magpie</div>
+      <div class="note">Magpie est construite et exploitée par Extra Medium LLC, l'entreprise de Jeff, basée à Virginia Beach, en Virginie.</div>
+    </div>
+    <div class="card">
+      <div class="big">Ce qu'est Magpie</div>
+      <div class="lbl">La place de marché locale des créateurs</div>
+      <div class="note">Les entreprises réservent des créateurs locaux vérifiés et approuvés, voient l'audience locale réelle de chaque créateur avant de choisir, avec des créateurs classés sur cette portée locale plutôt que sur leur nombre total d'abonnés, obtiennent un retour qu'elles peuvent suivre, et voient leurs droits d'utilisation pris en charge.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Comment fonctionne le modèle de partenaire</div>
+    <div class="note" style="font-size:13.5px;">Magpie ouvre un marché à la fois, avec un seul partenaire média dans chacun. Le partenaire ne paie rien et reçoit 65% de chaque euro Magpie dans son marché, y compris les entreprises qui s'inscrivent directement. La part du partenaire, ce sont la promotion sur ses propres supports et sa régie qui propose Magpie aux côtés des autres actifs médias qu'elle vend. C'est un partage de revenus, et non un achat.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">La plateforme fonctionne en euros dès aujourd'hui, de sorte que le Groupe Télégramme ne finance aucune conversion de devise.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Des créateurs nous rejoignent chaque jour</div>
+    <div class="s">Un lancement ville par ville, pays par pays <span class="dot">•</span> un partenaire média par marché</div>
+  </section>
+
+  <section class="close">
+    <h2>Cette page a été faite pour le Groupe Télégramme.<br>La place de la Bretagne est pour un seul partenaire.</h2>
+    <p>Si la forme de l'offre vous intéresse, le tableau complet est écrit et prêt à être envoyé. Envoyez simplement un courriel et il est à vous.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Un partenaire média pour chaque marché ou pays</div>
+
+  <div class="foot">Magpie est basée à Virginia Beach et se lance dans des villes et des pays du monde entier.<br>Cette page est privée et ne figure dans aucun annuaire.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
