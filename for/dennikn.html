@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Denník N × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Denník N <span class="x">×</span> Magpie</div>
+    <div class="private">Súkromná stránka, vytvorená pre <b>Denník N</b>.</div>
+    <div class="rule"></div>
+  </header>
+  <section class="headline">
+    <div class="kicker">Slovensko, jeden partner</div>
+    <h1>Slovensko číta Denník N.<br><span class="grad">Tu je lokálny trh, ktorý môže byť ďalší váš.</span></h1>
+    <p class="sub">Denník N je slovenské nezávislé predplatiteľské médium, ktoré čitatelia platia priamo, a jeho obchodný tím už dnes volá firmám po celom Slovensku. Magpie je lokálny trh s tvorcami a beží presne na tom: dôveryhodné lokálne meno a predajný tím za ním.</p>
+  </section>
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Pozrite si platformu naživo</span><span class="d">3 minúty</span></div>
+  </section>
+  <div class="watchlink">Pozrite si kedykoľvek na <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">Ponuka</div>
+  <section class="zerocard">
+    <div class="zero">0 €</div>
+    <div class="zt">Čo platí Denník N</div>
+    <div class="zs">Žiadny vstupný poplatok. Žiadny mesačný poplatok. Žiadne náklady.<br>Jediné peniaze, ktoré sa hýbu, sú predplatné firiem.</div>
+  </section>
+  <section class="flow">
+    <div class="step">Lokálne firmy platia predplatné</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">pre Denník N</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">pre Magpie</div></div>
+    </div>
+  </section>
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">z každého eura Magpie na Slovensku</div>
+      <div class="note">Vrátane firiem, ktoré sa zaregistrujú priamo. Ak sa zarobí na Slovensku, Denník N sa na tom podieľa. Denník N vlastní trh spolu s nami na Slovensku, exkluzívne.</div>
+    </div>
+    <div class="card">
+      <div class="big">Vaša strana</div>
+      <div class="lbl">Denník N a jeho obchodný tím</div>
+      <div class="note">Propagácia na kanáloch Denníka N a jeho obchodný tím, ktorý ponúka Magpie popri ostatných mediálnych produktoch, ktoré predáva.</div>
+    </div>
+  </div>
+  <div class="seclabel">Peniaze v reklame</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">252,8 mil. €</div>
+    <div class="lbl" style="font-size:15.5px;">digitálnej reklamy na Slovensku v roku 2025</div>
+    <div class="note">IAB Slovakia AdEx vyčísľuje digitálnu reklamu na Slovensku v roku 2025 na 252,8 milióna eur, nárast o 8,3 percenta. Takmer nič z toho nie je organizované pre lokálne firmy.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">57,0 mil. €</div>
+      <div class="lbl">online video reklamy, nárast o 15,2 percenta</div>
+      <div class="note">Video je najrýchlejšie rastúci formát v slovenskej digitálnej reklame. Lokálne firmy stále nemajú organizovaný spôsob, ako si objednať lokálnych tvorcov, ktorí ho vyrábajú.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">473,5 mil. €</div>
+      <div class="lbl">celkové reklamné investície na Slovensku v roku 2025</div>
+      <div class="note">Odhad Unimedie kladie čisté reklamné investície na Slovensku v roku 2025 na 473,5 milióna eur, pričom online prvýkrát predbehlo televíziu. Peniaze sa presúvajú a väčšina digitálnych odchádza ku globálnym platformám.</div>
+    </div>
+  </div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">199 € / 349 € / 699 €</div>
+    <div class="lbl" style="font-size:15.5px;">Čo platí firma, mesačne</div>
+    <div class="note">Tri mesačné balíčky, z ktorých si slovenská firma môže vybrať, za štandardné zakladateľské ceny. Táto cena je predplatné firmy, nikdy náklad partnera. Denník N neplatí nič a berie 65 percent z každého eura.</div>
+  </div>
+  <section class="model">
+    <div class="mt">Čo by to mohlo znamenať pre Denník N</div>
+    <div class="rung">
+      <div class="rungtag">Východiskový bod</div>
+      <div class="mrow"><span class="mk">Lokálne firmy na Magpie na Slovensku</span><span class="mv">150</span></div>
+      <div class="mrow"><span class="mk">Priemerné predplatné, mesačne</span><span class="mv">250 €</span></div>
+      <div class="mrow"><span class="mk">Príjmy Magpie na Slovensku, ročne</span><span class="mv">450 000 €</span></div>
+      <div class="mtotal"><div class="n">292 500 €</div><div class="w">ročne pre Denník N, pri vašom 65 percentnom podiele</div></div>
+      <div class="mshare"><span class="sp">0,18 %</span> slovenského digitálneho reklamného trhu vo výške 252,8 mil. €</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Ďalší stupeň</div>
+      <div class="mrow"><span class="mk">Lokálne firmy na Magpie na Slovensku</span><span class="mv">400</span></div>
+      <div class="mrow"><span class="mk">Priemerné predplatné, mesačne</span><span class="mv">250 €</span></div>
+      <div class="mrow"><span class="mk">Príjmy Magpie na Slovensku, ročne</span><span class="mv">1 200 000 €</span></div>
+      <div class="mtotal"><div class="n">780 000 €</div><div class="w">ročne pre Denník N, pri vašom 65 percentnom podiele</div></div>
+      <div class="mshare"><span class="sp">0,47 %</span> toho istého digitálneho trhu vo výške 252,8 mil. €</div>
+    </div>
+    <div class="mdisc">Ilustratívny model, nie sľub. Predpoklady sú riadky vyššie: 150 alebo 400 firiem, priemerné predplatné 250 € mesačne v rámci zverejnených zakladateľských balíčkov a rozdelenie 65 ku 35. Aj ďalší stupeň je len malý zlomok slovenského digitálneho trhu. Skutočné čísla závisia od toho, ako rýchlo ich obchodný tím Denníka N predá, a rastú s každou pridanou firmou.</div>
+  </section>
+  <div class="src">Zdroje: IAB Slovakia, AdEx 2025 (digitálna reklama 252,8 mil. €, nárast o 8,3 percenta; video 57,0 mil. €, nárast o 15,2 percenta). Unimedia, odhad čistých reklamných investícií 2025 (celkom 473,5 mil. €). Obe organizácie používajú odlišné vymedzenie trhu, preto sa každé číslo uvádza na vlastnom základe.</div>
+  <div class="seclabel">Prečo sú lokálne firmy vynechané</div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Peniaze pre tvorcov sú organizované pre národné značky</div>
+    <div class="note" style="font-size:13.5px;">Výdavky na tvorcov a influencerov rastú rýchlo a sú organizované pre národné a globálne značky, ktoré pracujú s veľkými tvorcami, cez agentúry a globálne platformy. Lokálna firma sa do toho nevie zapojiť. Obchody sa oceňujú podľa počtu sledovateľov, bez čísel pre jej vlastné mesto. Firma s jednou prevádzkou má platiť za národného influencera, ktorého sledovatelia sú rozptýlení všade a len hŕstka je nablízku. Nevie nájsť ani preveriť tvorcov, ktorí tam žijú. Nemá ľudí ani čas robiť marketing s tvorcami sama. A užívacie práva sú právny zmätok. Najrýchlejšie rastúca časť marketingových výdavkov lokálne firmy míňa.</div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Denník N už ten vzťah má</div>
+    <div class="note" style="font-size:13.5px;">Denník N už má dôveru a obchodné vzťahy presne s týmito firmami, cez svojich čitateľov a obchodný tím po celom Slovensku. Magpie je produkt, ktorý im jeho obchodný tím konečne môže predať: mesačné predplatné pre každého lokálneho inzerenta, ktorého Denník N už obsluhuje, opakujúce sa, s 65 percentným podielom pre Denník N. Udržiava peniaze lokálneho marketingu v práci na Slovensku, namiesto aby unikali ku globálnym platformám. Tvorcovia Magpie sú lokálni a každý z nich ukáže publikum, ktoré skutočne má vo svojom meste, skôr než si firma vyberie. Zoradení sú podľa tohto lokálneho dosahu, nie podľa celkového počtu sledovateľov, takže firma si objedná niekoho, ktorého sledovatelia sú susedia, ktorí môžu skutočne vojsť dnu. Je to prvýkrát, čo lokálne firmy majú cestu, ktorá pre ne skutočne funguje, a na Slovensku existuje len cez Denník N.</div>
+  </div>
+  <div class="seclabel">Ako to funguje</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Firma vidí skutočné lokálne čísla</div><div class="note">Každý tvorca ukáže, koľko jeho sledovateľov skutočne žije nablízku, skôr než si firma niekoho vyberie. Lokálny dosah na prvom mieste, počet sledovateľov na druhom.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Objedná si tvorcu</div><div class="note">Tvorca navštívi firmu, zažije ju ako zákazník a zverejní o nej príspevok pre lokálne publikum, ktoré ho sleduje.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Získa návratnosť, ktorú vie skutočne sledovať</div><div class="note">Jeden jednoduchý prehľad: príspevky, dosah a zákazníci, ktorí sa z toho spočítali. Hodnotené podľa čísel, nie sľubov.</div>
+  </div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Zadarmo</div>
+    <div class="lbl" style="font-size:15.5px;">Prvá kampaň firmy</div>
+    <div class="note">Prvá kampaň je zadarmo. Firma stále tvorcu pohostí alebo mu zaplatí. Magpie si z prvej kampane neberie nič.</div>
+  </div>
+  <div class="seclabel">Kto stojí za Magpie</div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff sa venuje digitálnej stratégii pre mediálne spoločnosti viac ako 12 rokov. Založil tri vlastné startupy a pracoval so spoločnosťami z Fortune 100 a globálnymi influencermi. Magpie je priesečníkom toho všetkého: mediálneho biznisu, biznisu tvorcov a lokálneho biznisu.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Spoločnosť za Magpie</div>
+      <div class="note">Magpie vyvíja a prevádzkuje Extra Medium LLC, Jeffova spoločnosť so sídlom vo Virginia Beach vo Virgínii.</div>
+    </div>
+    <div class="card">
+      <div class="big">Čo je Magpie</div>
+      <div class="lbl">Lokálny trh s tvorcami</div>
+      <div class="note">Firmy si objednávajú preverených, schválených lokálnych tvorcov, pred výberom vidia skutočné lokálne publikum každého tvorcu, tvorcovia sú zoradení podľa lokálneho dosahu a nie podľa celkového počtu sledovateľov, získajú návratnosť, ktorú vedia sledovať, a užívacie práva majú vyriešené.</div>
+    </div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Ako funguje partnerský model</div>
+    <div class="note" style="font-size:13.5px;">Magpie otvára jeden trh naraz, s jedným mediálnym partnerom v každom. Partner neplatí nič a berie 65 percent z každého eura Magpie vo svojom trhu, vrátane firiem, ktoré sa zaregistrujú priamo. Stranou partnera je propagácia na jeho vlastných kanáloch a jeho obchodný tím, ktorý ponúka Magpie popri ostatných mediálnych produktoch, ktoré predáva. Je to podiel na príjmoch, nie nákup.</div>
+  </div>
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Tvorcovia sa pridávajú každý deň</div>
+    <div class="s">Spúšťame mesto po meste, krajinu po krajine • jeden mediálny partner na trh</div>
+  </section>
+  <section class="close">
+    <h2>Táto stránka bola vytvorená pre Denník N.<br>Slovenské miesto je len pre jedného partnera.</h2>
+    <p>Ak vás tvar tejto ponuky zaujme, celý obraz je spísaný a pripravený na odoslanie. Stačí poslať e-mail a je váš.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Poslať e-mail</a>
+  </section>
+  <div class="signoff">Jeden mediálny partner pre každý trh alebo krajinu</div>
+  <div class="foot">Magpie sídli vo Virginia Beach a spúšťa sa v mestách a krajinách po celom svete.<br>Táto stránka je súkromná a neuvedená.</div>
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
+
+</body>
+</html>

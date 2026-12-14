@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HVG Kiadó × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">HVG Kiadó <span class="x">×</span> Magpie</div>
+    <div class="private">Privát oldal, készült a következő számára: <b>HVG Kiadó</b>.</div>
+    <div class="rule"></div>
+  </header>
+  <section class="headline">
+    <div class="kicker">Budapest és Magyarország, egy partner</div>
+    <h1>Magyarország a HVG-t olvassa.<br><span class="grad">Itt a helyi piac, amely a következő lehet az övék.</span></h1>
+    <p class="sub">A HVG Kiadó Magyarország vezető független kiadója: a HVG hetilap, a hvg.hu, a hvg360, könyvek és magazinok, valamint az Eduline és a Jobline. Értékesítési csapata már ma is hívja a vállalkozásokat szerte az országban. A Magpie a helyi alkotók piaca, és pontosan erre épül: egy megbízható helyi névre és a mögötte álló értékesítési csapatra.</p>
+  </section>
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Nézze meg a platformot élőben</span><span class="d">3 perc</span></div>
+  </section>
+  <div class="watchlink">Nézze meg bármikor itt: <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">Az ajánlat</div>
+  <section class="zerocard">
+    <div class="zero">0 Ft</div>
+    <div class="zt">Ennyit fizet a HVG Kiadó</div>
+    <div class="zs">Nincs belépési díj. Nincs havi díj. Semmilyen költség.<br>Az egyetlen pénz, amely mozog, a vállalkozások előfizetése.</div>
+  </section>
+  <section class="flow">
+    <div class="step">A helyi vállalkozások előfizetést fizetnek</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">a HVG Kiadónak</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">a Magpie-nak</div></div>
+    </div>
+  </section>
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">a Magpie minden forintjából Magyarországon</div>
+      <div class="note">Beleértve azokat a vállalkozásokat is, amelyek közvetlenül jelentkeznek. Ha Magyarországon keletkezik, a HVG Kiadó részesedik belőle. A HVG Kiadó velünk együtt birtokolja a piacot Magyarországon, kizárólagosan.</div>
+    </div>
+    <div class="card">
+      <div class="big">Az Önök része</div>
+      <div class="lbl">A HVG felületei és értékesítési csapata</div>
+      <div class="note">Promóció a HVG saját csatornáin, és az értékesítési csapata, amely a Magpie-t a többi eladott médiatermék mellett kínálja.</div>
+    </div>
+  </div>
+  <div class="seclabel">A pénz a reklámban</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">231,8 Mrd Ft</div>
+    <div class="lbl" style="font-size:15.5px;">digitális reklámköltés Magyarországon 2025-ben</div>
+    <div class="note">Az IAB Hungary AdEx 2025-ben 231,8 milliárd forintra teszi a digitális reklámot, 11,2 százalékos növekedéssel. Ennek nagyjából kétharmada globális szereplőkhöz megy, és szinte semmi sincs helyi vállalkozásokra szervezve.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">415,9 Mrd Ft</div>
+      <div class="lbl">a teljes magyar médiapiac 2025-ben</div>
+      <div class="note">A Magyar Reklámszövetség 2025-ös médiatortája 415,9 milliárd forint. A digitális a legnagyobb szelet, és a leggyorsabban növekvők között van.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">a digitális költésből globális szereplőknél landol</div>
+      <div class="note">Az MRSZ adatai szerint a globális szereplők a teljes médiaköltés 36,1 százalékát, a digitálison belül 65 százalékát viszik. A helyi marketingpénz kiszivárog az országból, ahelyett hogy helyi médiánál dolgozna.</div>
+    </div>
+  </div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">79 600 Ft / 139 600 Ft / 279 600 Ft</div>
+    <div class="lbl" style="font-size:15.5px;">Ennyit fizet egy vállalkozás, havonta</div>
+    <div class="note">Három havi csomag, amelyek közül egy magyar vállalkozás választhat, a szokásos alapító árakból, 199, 349 és 699 dollárból átszámítva, feltételezett 400 forintos dollárárfolyamon. Ez az ár a vállalkozás előfizetése, soha nem a partner költsége. A HVG Kiadó nem fizet semmit, és minden forint 65 százalékát megkapja.</div>
+  </div>
+  <section class="model">
+    <div class="mt">Mit jelenthetne ez a HVG Kiadónak</div>
+    <div class="rung">
+      <div class="rungtag">A kiindulópont</div>
+      <div class="mrow"><span class="mk">Helyi vállalkozások a Magpie-n Magyarországon</span><span class="mv">150</span></div>
+      <div class="mrow"><span class="mk">Átlagos előfizetés, havonta</span><span class="mv">100 000 Ft</span></div>
+      <div class="mrow"><span class="mk">A Magpie bevétele Magyarországon, évente</span><span class="mv">180 000 000 Ft</span></div>
+      <div class="mtotal"><div class="n">117 000 000 Ft</div><div class="w">évente a HVG Kiadónak, az Önök 65 százalékos részesedésével</div></div>
+      <div class="mshare"><span class="sp">0,08%</span> a 231,8 Mrd Ft-os magyar digitális reklámpiacból</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">A következő lépcső</div>
+      <div class="mrow"><span class="mk">Helyi vállalkozások a Magpie-n Magyarországon</span><span class="mv">400</span></div>
+      <div class="mrow"><span class="mk">Átlagos előfizetés, havonta</span><span class="mv">100 000 Ft</span></div>
+      <div class="mrow"><span class="mk">A Magpie bevétele Magyarországon, évente</span><span class="mv">480 000 000 Ft</span></div>
+      <div class="mtotal"><div class="n">312 000 000 Ft</div><div class="w">évente a HVG Kiadónak, az Önök 65 százalékos részesedésével</div></div>
+      <div class="mshare"><span class="sp">0,21%</span> ugyanabból a 231,8 Mrd Ft-os digitális piacból</div>
+    </div>
+    <div class="mdisc">Szemléltető modell, nem ígéret. A feltételezések a fenti sorok: 150 vagy 400 vállalkozás, átlagosan 100 000 Ft havi előfizetés (körülbelül 250 dollár a feltételezett 400 forintos árfolyamon, a közzétett alapító csomagokon belül) és a 65 és 35 közötti megosztás. Még a következő lépcső is csak kis töredéke a magyar digitális piacnak. A valódi számok attól függenek, milyen gyorsan adja el a HVG értékesítési csapata, és minden hozzáadott vállalkozással nőnek.</div>
+  </section>
+  <div class="src">Források: IAB Hungary, AdEx 2025 (digitális reklám 231,8 Mrd Ft, növekedés 11,2 százalék). Magyar Reklámszövetség, 2025-ös médiatorta (teljes médiapiac 415,9 Mrd Ft; globális szereplők részesedése a digitális költésen belül 65 százalék).</div>
+  <div class="seclabel">Miért maradnak ki a helyi vállalkozások</div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Az alkotói pénz nemzeti márkákra van szervezve</div>
+    <div class="note" style="font-size:13.5px;">Az alkotókra és influencerekre fordított költés gyorsan nő, és nemzeti meg globális márkákra van szervezve, amelyek nagy alkotókkal dolgoznak, ügynökségeken és globális platformokon keresztül. Egy helyi vállalkozás nem tud ebbe bekapcsolódni. Az üzleteket követőszám alapján árazzák, a saját városára vonatkozó számok nélkül. Egyetlen telephellyel rendelkező vállalkozástól azt kérik, fizessen egy országos influencerért, akinek követői mindenfelé szétszóródnak, és csak maroknyian vannak a közelben. Nem tudja megtalálni és ellenőrizni az ott élő alkotókat. Nincs embere és ideje arra, hogy maga fusson alkotói marketinget. A felhasználási jogok pedig jogi kuszaság. A marketingköltés leggyorsabban növekvő szelete elkerüli a helyi vállalkozásokat.</div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">A HVG már rendelkezik ezzel a kapcsolattal</div>
+    <div class="note" style="font-size:13.5px;">A HVG már rendelkezik a bizalommal és az értékesítési kapcsolatokkal pontosan ezekkel a vállalkozásokkal, olvasóin és értékesítési csapatán keresztül szerte Magyarországon. A Magpie az a termék, amelyet az értékesítési csapata végre el tud nekik adni: havi előfizetés minden helyi hirdetőnek, akit a HVG már kiszolgál, ismétlődően, a HVG 65 százalékos részesedésével. A helyi marketingpénzt Magyarországon tartja munkában, ahelyett hogy globális platformokhoz szivárogna. A Magpie alkotói helyiek, és mindegyikük megmutatja, milyen közönsége van valójában a saját városában, mielőtt egy vállalkozás választana. A helyi elérésük alapján vannak rangsorolva, nem az összes követőjük száma alapján, így a vállalkozás olyasvalakit foglal le, akinek követői szomszédok, akik tényleg be tudnak lépni az ajtón. Ez az első alkalom, hogy a helyi vállalkozásoknak van egy útjuk, amely tényleg működik számukra, és Magyarországon ez csak a HVG-n keresztül létezik.</div>
+  </div>
+  <div class="seclabel">Hogyan működik</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">A vállalkozás valódi helyi számokat lát</div><div class="note">Minden alkotó megmutatja, hány követője él valójában a közelben, mielőtt a vállalkozás bárkit választana. Először a helyi elérés, másodszor a követőszám.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Lefoglal egy alkotót</div><div class="note">Az alkotó felkeresi a vállalkozást, ügyfélként éli meg, és posztol róla a helyi közönségének, amely követi őt.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Olyan megtérülést kap, amelyet tényleg követni tud</div><div class="note">Egy egyszerű jelentés: a posztok, az elérés és az ebből számolt ügyfelek. Számok alapján ítélve, nem ígéretek alapján.</div>
+  </div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Ingyenes</div>
+    <div class="lbl" style="font-size:15.5px;">A vállalkozás első kampánya</div>
+    <div class="note">Az első kampány ingyenes. A vállalkozás továbbra is vendégül látja az alkotót, vagy fizet neki. A Magpie az elsőből semmit nem vesz el.</div>
+  </div>
+  <div class="seclabel">Ki áll a Magpie mögött</div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff több mint 12 éve foglalkozik digitális stratégiával médiavállalatoknál. Három saját startupot alapított, és Fortune 100 vállalatokkal meg globális influencerekkel dolgozott. A Magpie mindezek metszéspontja: a médiabizniszé, az alkotói bizniszé és a helyi vállalkozásoké.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">A Magpie mögött álló vállalat</div>
+      <div class="note">A Magpie-t az Extra Medium LLC építi és működteti, Jeff vállalata, székhelye Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Mi a Magpie</div>
+      <div class="lbl">A helyi alkotói piactér</div>
+      <div class="note">A vállalkozások ellenőrzött, jóváhagyott helyi alkotókat foglalnak le, választás előtt látják minden alkotó valódi helyi közönségét, az alkotók helyi elérés alapján vannak rangsorolva, nem az összes követő alapján, követhető megtérülést kapnak, és a felhasználási jogok rendezve vannak számukra.</div>
+    </div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Hogyan működik a partnermodell</div>
+    <div class="note" style="font-size:13.5px;">A Magpie egyszerre egy piacot nyit meg, mindegyikben egy médiapartnerrel. A partner nem fizet semmit, és a piacán a Magpie minden forintjának 65 százalékát megkapja, beleértve a közvetlenül jelentkező vállalkozásokat is. A partner része a saját csatornáin történő promóció és az értékesítési csapata, amely a Magpie-t a többi eladott médiatermék mellett kínálja. Ez bevételmegosztás, nem vásárlás.</div>
+  </div>
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Alkotók csatlakoznak minden nap</div>
+    <div class="s">Városról városra, országról országra indulunk • piaconként egy médiapartner</div>
+  </section>
+  <section class="close">
+    <h2>Ez az oldal a HVG Kiadónak készült.<br>A magyarországi hely csak egy partneré.</h2>
+    <p>Ha ennek a formája felkelti az érdeklődését, a teljes kép le van írva és készen áll az elküldésre. Csak küldjön egy e-mailt, és az Öné.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">E-mail küldése</a>
+  </section>
+  <div class="signoff">Minden piacra vagy országra egy médiapartner</div>
+  <div class="foot">A Magpie székhelye Virginia Beach, és városokban meg országokban indul szerte a világon.<br>Ez az oldal privát és nem nyilvános.</div>
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
+
+</body>
+</html>

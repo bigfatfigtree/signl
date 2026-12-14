@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grupa RMF × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Grupa RMF <span class="x">×</span> Magpie</div>
+    <div class="private">Prywatna strona, przygotowana dla <b>Grupa RMF</b>.</div>
+    <div class="rule"></div>
+  </header>
+  <section class="headline">
+    <div class="kicker">Wrocław i Dolny Śląsk, jeden partner</div>
+    <h1>Wrocław słucha Radia GRA.<br><span class="grad">Oto lokalny rynek, który może należeć do RMF.</span></h1>
+    <p class="sub">Grupa RMF to największa grupa radiowa w Polsce: RMF FM, RMF MAXX, RMF Classic i Radio GRA we Wrocławiu, stacja, która mówi do tego miasta każdego dnia. Magpie to lokalny rynek twórców i działa dokładnie na tym: zaufana lokalna marka i zespół sprzedaży, który za nią stoi.</p>
+  </section>
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Zobacz platformę na żywo</span><span class="d">3 minuty</span></div>
+  </section>
+  <div class="watchlink">Zobacz w każdej chwili na <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">Oferta</div>
+  <section class="zerocard">
+    <div class="zero">0 zł</div>
+    <div class="zt">Tyle płaci Grupa RMF</div>
+    <div class="zs">Żadnej opłaty wstępnej. Żadnej opłaty miesięcznej. Żadnych kosztów.<br>Jedyne pieniądze, które się poruszają, to abonamenty firm.</div>
+  </section>
+  <section class="flow">
+    <div class="step">Lokalne firmy płacą abonamenty</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">dla Grupy RMF</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">dla Magpie</div></div>
+    </div>
+  </section>
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">każdej złotówki Magpie na Dolnym Śląsku</div>
+      <div class="note">W tym firm, które zgłoszą się bezpośrednio. Jeśli zarabia się na Dolnym Śląsku, Grupa RMF ma w tym udział. Grupa RMF posiada ten rynek razem z nami, na wyłączność.</div>
+    </div>
+    <div class="card">
+      <div class="big">Wasza strona</div>
+      <div class="lbl">Radio GRA, sieć RMF i zespół sprzedaży</div>
+      <div class="note">Wsparcie promocyjne w Radiu GRA i kanałach grupy oraz zespół sprzedaży, który oferuje Magpie obok innych produktów medialnych, które sprzedaje.</div>
+    </div>
+  </div>
+  <div class="seclabel">Pieniądze w reklamie</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">10,9 mld zł</div>
+    <div class="lbl" style="font-size:15.5px;">reklamy internetowej w Polsce w 2025 roku</div>
+    <div class="note">IAB Polska i PwC AdEx wyceniają reklamę internetową w Polsce w 2025 roku na 10,9 miliarda złotych, o 14,6 procent więcej niż rok wcześniej. Prawie nic z tego nie jest zorganizowane dla lokalnych firm.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">blisko 14 mld zł</div>
+      <div class="lbl">cały rynek reklamowy Polski w 2025 roku</div>
+      <div class="note">Publicis Groupe Polska szacuje rynek reklamowy netto w 2025 roku na blisko 14 miliard złotych. Pieniądze rosną, a lokalne firmy nadal nie mają prostego sposobu, aby kupić lokalnych twórców.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">445 300</div>
+      <div class="lbl">podmiotów zarejestrowanych na Dolnym Śląsku</div>
+      <div class="note">Rejestr REGON liczy 445 300 podmiotów w województwie dolnośląskim (2024). To baza firm, do których zespół sprzedaży RMF już dziś ma relacje.</div>
+    </div>
+  </div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">796 zł / 1 396 zł / 2 796 zł</div>
+    <div class="lbl" style="font-size:15.5px;">Tyle płaci firma, miesięcznie</div>
+    <div class="note">Trzy miesięczne plany do wyboru dla firmy z Dolnego Śląska, przeliczone ze standardowych cen założycielskich 199, 349 i 699 dolarów przy założonym kursie 4,0 zł za 1 dolara. Ta cena to abonament firmy, nigdy koszt partnera. Grupa RMF nie płaci nic i bierze 65 procent każdej złotówki.</div>
+  </div>
+  <section class="model">
+    <div class="mt">Co to mogłoby oznaczać dla Grupy RMF</div>
+    <div class="rung">
+      <div class="rungtag">Punkt startowy</div>
+      <div class="mrow"><span class="mk">Lokalne firmy na Magpie na Dolnym Śląsku</span><span class="mv">150</span></div>
+      <div class="mrow"><span class="mk">Średni abonament, miesięcznie</span><span class="mv">1 000 zł</span></div>
+      <div class="mrow"><span class="mk">Przychody Magpie na Dolnym Śląsku, rocznie</span><span class="mv">1 800 000 zł</span></div>
+      <div class="mtotal"><div class="n">1 170 000 zł</div><div class="w">rocznie dla Grupy RMF, przy Waszym udziale 65 procent</div></div>
+      <div class="mshare"><span class="sp">0,02%</span> polskiego rynku reklamy internetowej wartego 10,9 mld zł</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Następny stopień</div>
+      <div class="mrow"><span class="mk">Lokalne firmy na Magpie na Dolnym Śląsku</span><span class="mv">400</span></div>
+      <div class="mrow"><span class="mk">Średni abonament, miesięcznie</span><span class="mv">1 000 zł</span></div>
+      <div class="mrow"><span class="mk">Przychody Magpie na Dolnym Śląsku, rocznie</span><span class="mv">4 800 000 zł</span></div>
+      <div class="mtotal"><div class="n">3 120 000 zł</div><div class="w">rocznie dla Grupy RMF, przy Waszym udziale 65 procent</div></div>
+      <div class="mshare"><span class="sp">0,04%</span> tego samego rynku reklamy internetowej wartego 10,9 mld zł</div>
+    </div>
+    <div class="mdisc">Model poglądowy, nie obietnica. Założenia to linie powyżej: 150 albo 400 firm, średni abonament 1 000 zł miesięcznie (około 250 dolarów przy założonym kursie 4,0 zł za 1 dolara, w ramach opublikowanych planów założycielskich) oraz podział 65 do 35. Dolny Śląsk liczy 445 300 zarejestrowanych podmiotów, więc nawet następny stopień to mały ułamek rynku. Prawdziwe liczby zależą od tego, jak szybko zespół RMF to sprzeda, i rosną z każdą dodaną firmą.</div>
+  </section>
+  <div class="src">Źródła: IAB Polska i PwC, badanie AdEx za 2025 rok (reklama internetowa 10,9 mld zł, wzrost o 14,6 procent). Publicis Groupe Polska, raport o rynku reklamowym 2025 (rynek netto blisko 14 mld zł). Profil regionalny Dolnego Śląska, Urząd Marszałkowski, kwiecień 2026 (445 300 podmiotów w rejestrze REGON, 2024).</div>
+  <div class="seclabel">Dlaczego lokalne firmy są pomijane</div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Pieniądze twórców są zorganizowane dla marek ogólnopolskich</div>
+    <div class="note" style="font-size:13.5px;">Wydatki na twórców i influencerów rosną szybko i są zorganizowane dla marek ogólnopolskich i globalnych, pracujących z dużymi twórcami, przez agencje i platformy. Lokalna firma nie umie się w to włączyć. Umowy wycenia się według liczby obserwujących, bez liczb dla jej własnego miasta. Firma z jedną lokalizacją ma płacić za ogólnopolskiego influencera, którego obserwujący są rozproszeni wszędzie, a tylko garstka jest w pobliżu. Nie potrafi znaleźć ani zweryfikować twórców, którzy tam mieszkają. Nie ma ludzi ani czasu, aby sama prowadzić marketing z twórcami. A prawa do wykorzystania to prawny węzeł. Najszybciej rosnąca część wydatków marketingowych omija lokalne firmy.</div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Grupa RMF już ma tę relację</div>
+    <div class="note" style="font-size:13.5px;">Grupa RMF już ma zaufanie i relacje sprzedażowe dokładnie z tymi firmami, przez Radio GRA i swoją sieć na Dolnym Śląsku. Magpie to produkt, który jej zespół sprzedaży wreszcie może im sprzedać: miesięczny abonament dla każdego lokalnego reklamodawcy, którego RMF już obsługuje, powtarzalny, z udziałem 65 procent dla RMF. Zatrzymuje pieniądze lokalnego marketingu w regionie, zamiast oddawać je globalnym platformom. Twórcy Magpie są lokalni i każdy z nich pokazuje publiczność, jaką naprawdę ma we Wrocławiu i okolicy, zanim firma kogokolwiek wybierze. Są ustawiani według tego lokalnego zasięgu, a nie łącznej liczby obserwujących, więc firma zamawia kogoś, którego obserwujący to sąsiedzi, którzy naprawdę mogą wejść do środka. To pierwszy raz, kiedy lokalne firmy mają drogę, która naprawdę dla nich działa, a na Dolnym Śląsku istnieje ona tylko przez Grupę RMF.</div>
+  </div>
+  <div class="seclabel">Jak to działa</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Firma widzi prawdziwe lokalne liczby</div><div class="note">Każdy twórca pokazuje, ilu jego obserwujących naprawdę mieszka w pobliżu, zanim firma kogokolwiek wybierze. Lokalny zasięg na pierwszym miejscu, liczba obserwujących na drugim.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Zamawia twórcę</div><div class="note">Twórca odwiedza firmę, doświadcza jej jak klient i publikuje o niej dla lokalnej publiczności, która go obserwuje.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Dostaje zwrot, który naprawdę może śledzić</div><div class="note">Jeden prosty raport: publikacje, zasięg i klienci z tego policzeni. Oceniane na liczbach, nie na obietnicach.</div>
+  </div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Za darmo</div>
+    <div class="lbl" style="font-size:15.5px;">Pierwsza kampania firmy</div>
+    <div class="note">Pierwsza kampania jest za darmo. Firma nadal gości twórcę albo mu płaci. Magpie nie bierze nic z pierwszej kampanii.</div>
+  </div>
+  <div class="seclabel">Kto stoi za Magpie</div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div>
+    <div class="note" style="font-size:13.5px;">Jeff od ponad 12 lat zajmuje się strategią cyfrową dla firm medialnych. Założył trzy własne startupy i pracował z firmami z listy Fortune 100 oraz globalnymi influencerami. Magpie łączy to wszystko: biznes medialny, biznes twórców i biznes lokalny.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Firma stojąca za Magpie</div>
+      <div class="note">Magpie buduje i prowadzi Extra Medium LLC, firma Jeffa z siedzibą w Virginia Beach w Wirginii.</div>
+    </div>
+    <div class="card">
+      <div class="big">Czym jest Magpie</div>
+      <div class="lbl">Lokalny rynek twórców</div>
+      <div class="note">Firmy zamawiają sprawdzonych, zatwierdzonych lokalnych twórców, przed wyborem widzą prawdziwą lokalną publiczność każdego twórcy, twórcy są ustawiani według lokalnego zasięgu, a nie łącznej liczby obserwujących, dostają zwrot, który mogą śledzić, a prawa do wykorzystania mają załatwione.</div>
+    </div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Jak działa model partnerski</div>
+    <div class="note" style="font-size:13.5px;">Magpie otwiera jeden rynek naraz, z jednym partnerem medialnym na każdym. Partner nie płaci nic i bierze 65 procent każdej złotówki Magpie na swoim rynku, w tym firm, które zgłoszą się bezpośrednio. Stroną partnera jest promocja na własnych kanałach i zespół sprzedaży oferujący Magpie obok innych produktów medialnych, które sprzedaje. To udział w przychodach, nie zakup.</div>
+  </div>
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Twórcy dołączają każdego dnia</div>
+    <div class="s">Startujemy miasto po mieście, kraj po kraju • jeden partner medialny na rynek</div>
+  </section>
+  <section class="close">
+    <h2>Ta strona powstała dla Grupy RMF.<br>Miejsce na Dolnym Śląsku jest tylko dla jednego partnera.</h2>
+    <p>Jeśli kształt tej propozycji Was zainteresuje, cały obraz jest spisany i gotowy do wysłania. Wystarczy wysłać e-mail i jest Wasz.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Wyślij e-mail</a>
+  </section>
+  <div class="signoff">Jeden partner medialny na każdy rynek lub kraj</div>
+  <div class="foot">Magpie ma siedzibę w Virginia Beach i startuje w miastach i krajach na całym świecie.<br>Ta strona jest prywatna i niepubliczna.</div>
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
+
+</body>
+</html>
