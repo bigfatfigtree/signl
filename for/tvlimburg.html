@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TV Limburg × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">TV Limburg <span class="x">×</span> Magpie</div>
+    <div class="private">Een privépagina, gemaakt voor <b>TV Limburg</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Belgisch Limburg, één partner</div>
+    <h1>Limburg kijkt naar TV Limburg.<br><span class="grad">Dit is de lokale markt die het erna kan bezitten.</span></h1>
+    <p class="sub">TV Limburg is de regionale televisiezender van de provincie Limburg, met studio's op de Corda Campus in Hasselt en een provincie van ruim 900.000 inwoners. Sinds 2025 is de zender weer in lokale handen. Magpie is de lokale creatormarktplaats, en die draait precies op wat TV Limburg al heeft: een vertrouwde lokale naam en een team dat elke dag bij Limburgse bedrijven over de vloer komt.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Zie het platform in werking</span><span class="d">3 minutes</span></div>
+  </section>
+  <div class="watchlink">Altijd te zien op <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">De Deal</div>
+
+  <section class="zerocard">
+    <div class="zero">0 €</div>
+    <div class="zt">Wat TV Limburg betaalt</div>
+    <div class="zs">Geen startkosten. Geen maandelijkse kosten. Geen kosten van welke aard dan ook.<br>Het enige geld dat beweegt, zijn de abonnementen die bedrijven betalen.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Lokale bedrijven betalen abonnementen</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">naar TV Limburg</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">naar Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">van elke euro van Magpie in Belgisch Limburg</div>
+      <div class="note">Inclusief bedrijven die zich rechtstreeks bij Magpie aanmelden. Als het in Limburg wordt verdiend, deelt TV Limburg erin mee. TV Limburg bezit de markt samen met ons in Limburg, exclusief.</div>
+    </div>
+    <div class="card">
+      <div class="big">Jullie deel</div>
+      <div class="lbl">Televisie, digitaal en een verkoopteam</div>
+      <div class="note">Promotie op de zender en de digitale kanalen van TV Limburg, en uw verkoopteam dat Magpie aanbiedt naast de andere mediaproducten die het al verkoopt.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Het Geld in Creators</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">45,3%</div>
+    <div class="lbl" style="font-size:15.5px;">van de merken en bureaus in de Benelux geeft meer dan 200.000 € per jaar uit aan influencer marketing</div>
+    <div class="note">Dat is meer dan het Europese gemiddelde van 35,7 procent. Het geld voor creators is er. Het is alleen bijna nooit georganiseerd voor lokale bedrijven.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">91,3%</div>
+      <div class="lbl">verwacht die uitgaven de komende 12 maanden te verhogen</div>
+      <div class="note">De bestedingen aan creators groeien in de hele Benelux. Lokale bedrijven in Limburg hebben nog steeds geen eenvoudige, lokale manier om mee te doen.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">94.292</div>
+      <div class="lbl">btw-plichtige ondernemingen in de provincie Limburg</div>
+      <div class="note">Bijna 95 procent van de Limburgse vestigingen met personeel is een kmo, volgens UNIZO Limburg en POM Limburg. Dat zijn precies de bedrijven die TV Limburg al kent.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">En het publiek luistert al naar creators</div>
+    <div class="note" style="font-size:13.5px;">Meer dan de helft van de Belgische consumenten volgt influencers of creators, en merken werken steeds vaker met tientallen creators per jaar. Wat lokale bedrijven nooit hebben gehad, is een eenvoudige, lokale ingang, verkocht door een naam die ze al vertrouwen.</div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€ 183 / € 321 / € 643</div>
+    <div class="lbl" style="font-size:15.5px;">Wat een bedrijf betaalt, per maand</div>
+    <div class="note">Drie maandelijkse formules waaruit een bedrijf kan kiezen, omgerekend van de oprichtersprijzen van 199, 349 en 699 dollar tegen 0,92 euro per dollar. Die prijs is het abonnement van het bedrijf, nooit een kost voor de partner. TV Limburg betaalt niets en ontvangt 65 procent van elke euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Wat dit voor TV Limburg zou kunnen betekenen</div>
+    <div class="rung">
+      <div class="rungtag">Het startpunt</div>
+      <div class="mrow"><span class="mk">Lokale bedrijven op Magpie in Belgisch Limburg</span><span class="mv">200</span></div>
+      <div class="mrow"><span class="mk">Gemiddeld abonnement, per maand</span><span class="mv">€ 250</span></div>
+      <div class="mrow"><span class="mk">Omzet van Magpie in Belgisch Limburg, per jaar</span><span class="mv">€ 600.000</span></div>
+      <div class="mtotal"><div class="n">€ 390.000</div><div class="w">per jaar naar TV Limburg, tegen uw aandeel van 65 procent</div></div>
+      <div class="mshare"><span class="sp">0,2%</span> van de 94.292 btw-plichtige ondernemingen in de provincie</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">De volgende trede</div>
+      <div class="mrow"><span class="mk">Lokale bedrijven op Magpie in Belgisch Limburg</span><span class="mv">600</span></div>
+      <div class="mrow"><span class="mk">Gemiddeld abonnement, per maand</span><span class="mv">€ 250</span></div>
+      <div class="mrow"><span class="mk">Omzet van Magpie in Belgisch Limburg, per jaar</span><span class="mv">€ 1.800.000</span></div>
+      <div class="mtotal"><div class="n">€ 1.170.000</div><div class="w">per jaar naar TV Limburg, tegen uw aandeel van 65 procent</div></div>
+      <div class="mshare"><span class="sp">0,6%</span> van de 94.292 btw-plichtige ondernemingen in de provincie</div>
+    </div>
+    <div class="mdisc">Illustratief model, geen belofte. De aannames zijn de regels hierboven: 200 of 600 bedrijven, een gemiddeld abonnement van € 250 per maand, tussen de gepubliceerde formules van € 183, € 321 en € 643, en de verdeling 65/35. De provincie telt 94.292 btw-plichtige ondernemingen, dus zelfs de volgende trede is een klein deel van de markt. De werkelijke cijfers hangen af van hoe snel het team van TV Limburg verkoopt, en ze groeien met elk bedrijf dat erbij komt.</div>
+  </section>
+
+  <div class="src">Bronnen: Kolsquare, The Future of Influencer Marketing 2026/2027, september 2026 (45,3 procent van de merken en bureaus in de Benelux geeft meer dan 200.000 euro per jaar uit; 91,3 procent verwacht een stijging). Statbel, via belgiestat.be (94.292 btw-plichtige ondernemingen in de provincie Limburg). UNIZO Limburg en POM Limburg, persbericht Dag van de Ondernemer 2026 (22.405 vestigingen met personeel eind 2024, waarvan bijna 95 procent kmo).</div>
+
+  <div class="seclabel">Waarom Lokale Bedrijven Buiten de Boot Vallen</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Het creatorgeld is georganiseerd voor nationale merken</div>
+    <div class="note" style="font-size:13.5px;">Influencer marketing in de Benelux wordt gedomineerd door nationale merken die met grote creators werken, via bureaus en platformen. Een lokaal bedrijf kan daar niet inkopen. Deals worden geprijsd op aantallen volgers, zonder cijfers voor de eigen gemeente. Een bedrijf met één vestiging betaalt voor een nationale influencer van wie de volgers overal verspreid zitten, met maar een handvol in de eigen stad. Het kan de creators die er wonen niet vinden of beoordelen. Het heeft geen personeel en geen tijd om creatormarketing zelf te runnen. En de gebruiksrechten zijn een juridisch kluwen. Het snelst groeiende deel van de marketinguitgaven gaat zo aan lokale bedrijven voorbij.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">TV Limburg heeft de relatie al</div>
+    <div class="note" style="font-size:13.5px;">TV Limburg heeft het vertrouwen en de verkooprelaties met precies die bedrijven al, in elke gemeente van de provincie. Magpie is het product dat uw team hun eindelijk kan verkopen: een maandelijks abonnement voor elke lokale adverteerder die TV Limburg al bedient, terugkerend, tegen het aandeel van 65 procent van TV Limburg. Zo blijft lokaal marketinggeld in Limburg werken in plaats van weg te lekken naar de grote platformen. Dit is helemaal nieuw: voor het eerst hebben lokale bedrijven een ingang die echt voor hen werkt, en in Limburg bestaat die alleen via TV Limburg.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Lokale creators, gemeten op hun lokale publiek</div>
+    <div class="note" style="font-size:13.5px;">Neem een restaurant met één vestiging in Hasselt of Genk. In het nationale model betaalt het voor een influencer van wie de volgers over het hele land verspreid zitten, mensen die nooit zullen binnenstappen. Op Magpie boekt het een creator van wie de volgers in de buurt wonen, buren die echt kunnen binnenkomen. De creators van Magpie zijn lokaal, en elke creator laat zien welk deel van zijn publiek lokaal is voordat een bedrijf kiest. Ze worden gerangschikt op dat lokale bereik, niet op hun totale aantal volgers.</div>
+  </div>
+
+  <div class="seclabel">Hoe Het Werkt</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Een bedrijf ziet echte lokale cijfers</div>
+    <div class="note">Elke creator laat zien hoeveel van zijn volgers echt in de buurt wonen, voordat het bedrijf iemand kiest. Lokaal bereik eerst, totaal aantal volgers daarna.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Het boekt een creator</div>
+    <div class="note">De creator komt langs, beleeft het bedrijf als een klant en post erover voor het lokale publiek dat hem volgt.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Het krijgt rendement dat het echt kan volgen</div>
+    <div class="note">Eén eenvoudig rapport: de posts, het bereik en de klanten die daaruit zijn geteld. Beoordeeld op cijfers, niet op beloftes.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratis</div>
+    <div class="lbl" style="font-size:15.5px;">De eerste campagne van een bedrijf</div>
+    <div class="note">Uw eerste campagne is gratis. Het bedrijf nodigt de creator uit of betaalt de creator. Magpie neemt niets op de eerste campagne.</div>
+  </div>
+
+  <div class="seclabel">Wie Er Achter Magpie Zit</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Oprichter</div>
+    <div class="note" style="font-size:13.5px;">Jeff geeft al meer dan 12 jaar leiding aan de digitale strategie van mediabedrijven. Hij heeft drie eigen startups gelanceerd en gewerkt met Fortune 100 bedrijven en wereldwijde influencers. Magpie zit op het kruispunt van dat alles: het mediabedrijf, het creatorbedrijf en het lokale bedrijf.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Het bedrijf achter Magpie</div>
+      <div class="note">Magpie wordt gebouwd en gerund door Extra Medium LLC, het bedrijf van Jeff, gevestigd in Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Magpie</div>
+      <div class="lbl">De lokale creatormarktplaats</div>
+      <div class="note">Bedrijven boeken gecontroleerde en goedgekeurde lokale creators, zien het werkelijke lokale publiek van elke creator voordat ze kiezen, met creators gerangschikt op dat lokale bereik in plaats van op hun totale aantal volgers, krijgen rendement dat ze kunnen volgen en hebben de gebruiksrechten voor hen geregeld.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Hoe het partnermodel werkt</div>
+    <div class="note" style="font-size:13.5px;">Magpie heeft deze markt nog niet geopend. Het opent ze met één exclusieve mediapartner, en het creatorplatform is al live en groeit wereldwijd. De partner betaalt niets en ontvangt 65 procent van elke euro van Magpie in zijn markt, inclusief bedrijven die zich rechtstreeks aanmelden. Het deel van de partner is promotie op zijn eigen kanalen en zijn verkoopteam dat Magpie aanbiedt naast de andere mediaproducten die het verkoopt. Het is een omzetdeling, geen aankoop.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators sluiten zich elke dag aan</div>
+    <div class="s">Lancering stad voor stad, land voor land <span class="dot">•</span> één mediapartner per markt</div>
+  </section>
+
+  <section class="close">
+    <h2>Deze pagina is gemaakt voor TV Limburg.<br>De Limburgse plaats is voor één partner alleen.</h2>
+    <p>Als de vorm u aanspreekt, ligt het volledige dossier geschreven klaar om te versturen. Stuur gewoon een e-mail en het is van u.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Stuur een e-mail</a>
+  </section>
+
+  <div class="signoff">Eén mediapartner voor elke markt of elk land</div>
+
+  <div class="foot">Magpie is gevestigd in Virginia Beach en lanceert in steden en landen over de hele wereld.<br>Deze pagina is privé en niet vermeld.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>

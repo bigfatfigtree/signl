@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Notélé × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Notélé <span class="x">×</span> Magpie</div>
+    <div class="private">Une page privée, réalisée pour <b>Notélé</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">La Wallonie picarde, un seul partenaire</div>
+    <h1>La Wallonie picarde regarde Notélé.<br><span class="grad">Voici le marché local qu'elle peut détenir ensuite.</span></h1>
+    <p class="sub">Notélé est le média de proximité de la Wallonie picarde : le seul service de télévision locale des 23 communes du territoire, de Tournai à Mouscron et Ath, diffusé par VOO, Telenet et Proximus, pour une population d'environ 350 000 habitants. Magpie est la place de marché locale des créateurs, et elle fonctionne exactement sur ce que Notélé possède déjà : un nom local de confiance et une présence dans chaque commune.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Voir la plateforme en vrai</span><span class="d">3 minutes</span></div>
+  </section>
+  <div class="watchlink">À voir à tout moment sur <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">L'Accord</div>
+
+  <section class="zerocard">
+    <div class="zero">0 €</div>
+    <div class="zt">Ce que paie Notélé</div>
+    <div class="zs">Aucun frais initial. Aucun frais mensuel. Aucun coût d'aucune sorte.<br>Le seul argent qui circule, ce sont les abonnements payés par les entreprises.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Les entreprises locales paient des abonnements</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">pour Notélé</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">pour Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">de chaque euro de Magpie en Wallonie picarde</div>
+      <div class="note">Y compris les entreprises qui s'inscrivent directement auprès de Magpie. Si c'est gagné en Wallonie picarde, Notélé en reçoit sa part. Notélé détient le marché avec nous en Wallonie picarde, en exclusivité.</div>
+    </div>
+    <div class="card">
+      <div class="big">Votre part</div>
+      <div class="lbl">Télévision, digital et une équipe commerciale</div>
+      <div class="note">La promotion sur l'antenne et les supports digitaux de Notélé, et son équipe qui propose Magpie à côté des autres actifs médias qu'elle vend déjà.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">L'Argent des Créateurs</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">8 424</div>
+    <div class="lbl" style="font-size:15.5px;">établissements sur le territoire de la Wallonie picarde</div>
+    <div class="note">Les très petites et petites entreprises de moins de 50 personnes représentent 94,9 pour cent de ces établissements. Ce sont exactement les entreprises que Notélé croise chaque jour.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">83%</div>
+      <div class="lbl">des annonceurs interrogés en Belgique et en France ont fait du marketing d'influence l'an dernier</div>
+      <div class="note">Selon le Baromètre de l'influence 2026 d'Efluenz. Les budgets des créateurs sont devenus une habitude chez les marques, mais presque jamais une possibilité organisée pour une petite entreprise locale.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">350 000</div>
+      <div class="lbl">habitants dans les 23 communes de Wallonie picarde</div>
+      <div class="note">Un seul territoire, un seul média local de télévision, et des entreprises dans chaque commune qui dépensent déjà en communication, souvent hors du territoire.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Et le public écoute déjà les créateurs</div>
+    <div class="note" style="font-size:13.5px;">Notélé compte 7,8 millions de pages vues sur son site et 2,3 millions de visiteurs uniques. Les habitants suivent leurs créateurs comme ils suivent leur média local. Ce que les entreprises du territoire n'ont jamais eu, c'est une voie d'accès simple et locale, vendue par un nom auquel elles font déjà confiance.</div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">183 € / 321 € / 643 €</div>
+    <div class="lbl" style="font-size:15.5px;">Ce qu'une entreprise paie, par mois</div>
+    <div class="note">Trois formules mensuelles au choix pour une entreprise, converties des prix fondateurs de 199, 349 et 699 dollars au taux de 0,92 euro pour un dollar. Ce prix est l'abonnement de l'entreprise, jamais un coût pour le partenaire. Notélé ne paie rien et perçoit 65 pour cent de chaque euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Ce que cela pourrait signifier pour Notélé</div>
+    <div class="rung">
+      <div class="rungtag">Le point de départ</div>
+      <div class="mrow"><span class="mk">Entreprises locales sur Magpie en Wallonie picarde</span><span class="mv">60</span></div>
+      <div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">250 €</span></div>
+      <div class="mrow"><span class="mk">Revenus de Magpie en Wallonie picarde, par an</span><span class="mv">180 000 €</span></div>
+      <div class="mtotal"><div class="n">117 000 €</div><div class="w">par an pour Notélé, avec votre part de 65 pour cent</div></div>
+      <div class="mshare"><span class="sp">0,7%</span> des 8 424 établissements du territoire</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Le niveau supérieur</div>
+      <div class="mrow"><span class="mk">Entreprises locales sur Magpie en Wallonie picarde</span><span class="mv">180</span></div>
+      <div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">250 €</span></div>
+      <div class="mrow"><span class="mk">Revenus de Magpie en Wallonie picarde, par an</span><span class="mv">540 000 €</span></div>
+      <div class="mtotal"><div class="n">351 000 €</div><div class="w">par an pour Notélé, avec votre part de 65 pour cent</div></div>
+      <div class="mshare"><span class="sp">2,1%</span> des 8 424 établissements du territoire</div>
+    </div>
+    <div class="mdisc">Modèle illustratif, et non une promesse. Les hypothèses sont les lignes ci-dessus : 60 ou 180 entreprises, un abonnement moyen de 250 euros par mois, entre les formules publiées de 183, 321 et 643 euros, et le partage 65/35. Le territoire compte 8 424 établissements, donc même le niveau supérieur reste une petite fraction du parc local. Les chiffres réels dépendent de la vitesse à laquelle les équipes vendront, et ils grandissent avec chaque entreprise ajoutée.</div>
+  </section>
+
+  <div class="src">Sources : Conseil de développement de Wallonie picarde, Atlas socio-économique de la Wallonie picarde (8 424 établissements, 94,9 pour cent de TPE et PME, environ 350 000 habitants pour 23 communes). Efluenz, Baromètre de l'influence 2026, rapporté par Media Marketing, février 2026 (83 pour cent des annonceurs interrogés en Belgique et en France ont utilisé le marketing d'influence). Notélé, page LinkedIn de l'entreprise (7,8 millions de pages vues, 2,3 millions de visiteurs uniques).</div>
+
+  <div class="seclabel">Pourquoi les Entreprises Locales Restent à l'Écart</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">L'argent des créateurs est organisé pour les marques nationales</div>
+    <div class="note" style="font-size:13.5px;">Le marketing d'influence est organisé pour des marques nationales qui travaillent avec de grands créateurs, via des agences et des plateformes. Une entreprise locale ne peut pas y accéder. Les tarifs sont fixés au nombre d'abonnés, sans aucun chiffre pour sa propre commune. Une entreprise avec un seul établissement paie un influenceur national dont les abonnés sont éparpillés partout, avec seulement une poignée en Wallonie picarde. Elle ne peut ni trouver ni évaluer les créateurs qui vivent là. Elle n'a ni le personnel ni le temps de mener elle-même un marketing de créateurs. Et les droits d'utilisation sont un casse-tête juridique. La part des dépenses marketing qui croît le plus vite passe tout simplement à côté des entreprises locales.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Notélé détient déjà la relation</div>
+    <div class="note" style="font-size:13.5px;">Notélé détient déjà la confiance des entreprises du territoire, commune par commune, comme le média qui raconte leur vie locale. Magpie est le produit que son équipe peut enfin leur vendre : un abonnement mensuel pour chaque annonceur local que Notélé sert déjà, récurrent, avec la part de 65 pour cent de Notélé. L'argent du marketing local continue de travailler en Wallonie picarde, au lieu de fuir vers les grandes plateformes. C'est entièrement nouveau : pour la première fois, les entreprises locales disposent d'une voie d'accès qui fonctionne vraiment pour elles, et en Wallonie picarde, elle n'existe qu'à travers Notélé.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Des créateurs locaux, mesurés à leur audience locale</div>
+    <div class="note" style="font-size:13.5px;">Prenons un commerce avec un seul établissement à Tournai ou à Mouscron. Dans le modèle national, il paie un influenceur dont les abonnés sont éparpillés dans tout le pays, des gens qui ne franchiront jamais sa porte. Sur Magpie, il réserve un créateur dont les abonnés vivent dans sa commune, des voisins qui peuvent réellement entrer. Les créateurs de Magpie sont locaux, et chaque créateur montre quelle part de son audience est locale avant que l'entreprise choisisse. Ils sont classés sur cette portée locale, et non sur leur nombre total d'abonnés.</div>
+  </div>
+
+  <div class="seclabel">Comment Ça Marche</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">L'entreprise voit de vrais chiffres locaux</div>
+    <div class="note">Chaque créateur montre combien de ses abonnés vivent réellement à proximité, avant que l'entreprise choisisse qui que ce soit. La portée locale d'abord, le nombre d'abonnés ensuite.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Elle réserve un créateur</div>
+    <div class="note">Le créateur se rend sur place, vit l'entreprise comme un client et publie pour l'audience locale qui le suit.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Elle obtient un retour qu'elle peut vraiment mesurer</div>
+    <div class="note">Un rapport simple : les publications, la portée et les clients comptés à partir d'elles. Jugé sur des chiffres, pas sur des promesses.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratuit</div>
+    <div class="lbl" style="font-size:15.5px;">La première campagne de l'entreprise</div>
+    <div class="note">Votre première campagne est gratuite. L'entreprise continue d'inviter ou de payer le créateur. Magpie ne prend rien sur la première.</div>
+  </div>
+
+  <div class="seclabel">Qui Est Derrière Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Fondateur</div>
+    <div class="note" style="font-size:13.5px;">Jeff dirige la stratégie digitale d'entreprises de médias depuis plus de 12 ans. Il a lancé trois startups à lui et travaillé avec des entreprises du Fortune 100 et des influenceurs mondiaux. Magpie se situe à l'intersection de tout cela : le business des médias, le business des créateurs et le business local.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">La société derrière Magpie</div>
+      <div class="note">Magpie est construit et exploité par Extra Medium LLC, la société de Jeff, basée à Virginia Beach, en Virginie.</div>
+    </div>
+    <div class="card">
+      <div class="big">Magpie</div>
+      <div class="lbl">La place de marché locale des créateurs</div>
+      <div class="note">Les entreprises réservent des créateurs locaux vérifiés et approuvés, voient l'audience locale réelle de chaque créateur avant de choisir, les créateurs étant classés sur cette portée locale plutôt que sur leur nombre total d'abonnés, obtiennent un retour mesurable et ont les droits d'utilisation gérés pour elles.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Comment fonctionne le modèle de partenariat</div>
+    <div class="note" style="font-size:13.5px;">Magpie n'a pas encore ouvert ce marché. Il l'ouvre avec un seul partenaire média, et la plateforme des créateurs est déjà en ligne et grandit dans le monde entier. Le partenaire ne paie rien et perçoit 65 pour cent de chaque euro de Magpie dans son marché, y compris les entreprises qui s'inscrivent directement. La part du partenaire, c'est la promotion sur ses propres supports et son équipe commerciale qui propose Magpie à côté des autres actifs médias qu'elle vend. C'est un partage de revenus, pas un achat.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Des créateurs nous rejoignent chaque jour</div>
+    <div class="s">Lancement ville par ville, pays par pays <span class="dot">•</span> un partenaire média par marché</div>
+  </section>
+
+  <section class="close">
+    <h2>Cette page a été réalisée pour Notélé.<br>La place de la Wallonie picarde est pour un seul partenaire.</h2>
+    <p>Si le format vous intéresse, le dossier complet est rédigé et prêt à être envoyé. Envoyez simplement un e-mail et il est à vous.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Envoyer un e-mail</a>
+  </section>
+
+  <div class="signoff">Un partenaire média pour chaque marché ou pays</div>
+
+  <div class="foot">Magpie est basé à Virginia Beach et se lance dans des villes et des pays du monde entier.<br>Cette page est privée et non référencée.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
