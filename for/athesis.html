@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gruppo Athesis × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Gruppo Athesis <span class="x">×</span> Magpie</div>
+    <div class="private">Una pagina privata, creata per <b>Gruppo Athesis</b>.</div>
+    <div class="rule"></div>
+  </header>
+  <section class="headline">
+    <div class="kicker">Verona e il Veneto, un partner</div>
+    <h1>Verona, Vicenza, Brescia e Mantova leggono Gruppo Athesis.<br><span class="grad">Ecco il mercato locale che il gruppo può possedere per prossimo.</span></h1>
+    <p class="sub">Gruppo Athesis è il gruppo editoriale di Verona e del territorio tra Lombardia e Veneto: L'Arena, Il Giornale di Vicenza, Bresciaoggi, la Gazzetta di Mantova, Radio Verona, Telearena e Telemantova, con un pubblico totale di oltre 7 milioni di persone, oltre 15.000 clienti aziendali e un team commerciale che incontra le imprese locali ogni giorno. Magpie è un marketplace locale di creator, e funziona proprio con questo: un nome locale di fiducia e il team commerciale dietro di esso.</p>
+  </section>
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Vedere la piattaforma in azione</span><span class="d">3 minuti</span></div>
+  </section>
+  <div class="watchlink">Guardalo quando vuoi su <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">L'accordo</div>
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">Quanto paga Gruppo Athesis</div>
+    <div class="zs">Nessun costo di attivazione. Nessun canone mensile. Nessun costo di alcun tipo.<br>L'unico denaro che si muove sono gli abbonamenti pagati dalle imprese.</div>
+  </section>
+  <section class="flow">
+    <div class="step">Le imprese locali pagano abbonamenti</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">a Gruppo Athesis</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">a Magpie</div></div>
+    </div>
+  </section>
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">di ogni euro Magpie in Verona e nel suo territorio</div>
+      <div class="note">Incluse le imprese che si registrano direttamente. Se viene guadagnato in Verona e nel suo territorio, Gruppo Athesis ne riceve la sua parte. Gruppo Athesis possiede il mercato con noi, in esclusiva.</div>
+    </div>
+    <div class="card">
+      <div class="big">La vostra parte</div>
+      <div class="lbl">Portata pubblicitaria e team commerciale</div>
+      <div class="note">Peso pubblicitario sui propri canali di Gruppo Athesis, e il suo team commerciale offre Magpie accanto agli altri prodotti media che vende.</div>
+    </div>
+  </div>
+  <div class="seclabel">I soldi nel creator marketing</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">91.333</div>
+    <div class="lbl" style="font-size:15.5px;">imprese nella provincia di Verona</div>
+    <div class="note">La Camera di Commercio di Verona conta uno stock di 91.333 imprese in provincia al 31 dicembre 2024. Gruppo Athesis serve già oltre 15.000 clienti aziendali. È la base di imprese a cui oggi manca un modo semplice per entrare nel creator marketing.</div>
+  </div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€199 / €349 / €699</div>
+    <div class="lbl" style="font-size:15.5px;">Quanto paga un'impresa al mese</div>
+    <div class="note">Tre livelli mensili tra cui un'impresa locale può scegliere: i prezzi di lancio di € 199, € 349 e € 699. Il prezzo è l'abbonamento dell'impresa, mai un costo per il partner. Gruppo Athesis non paga nulla e riceve il 65 per cento di ogni importo.</div>
+  </div>
+  <section class="model">
+    <div class="mt">Cosa potrebbe significare per Gruppo Athesis</div>
+    <div class="rung">
+      <div class="rungtag">Punto di partenza</div>
+      <div class="mrow"><span class="mk">Imprese locali su Magpie in Verona e nel suo territorio</span><span class="mv">200</span></div>
+      <div class="mrow"><span class="mk">Abbonamento medio al mese</span><span class="mv">€ 250</span></div>
+      <div class="mrow"><span class="mk">Fatturato Magpie in Verona e nel suo territorio all'anno</span><span class="mv">€ 600.000</span></div>
+      <div class="mtotal"><div class="n">€ 390.000</div><div class="w">all'anno a Gruppo Athesis, con la sua quota del 65 per cento</div></div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Passo successivo</div>
+      <div class="mrow"><span class="mk">Imprese locali su Magpie in Verona e nel suo territorio</span><span class="mv">600</span></div>
+      <div class="mrow"><span class="mk">Abbonamento medio al mese</span><span class="mv">€ 250</span></div>
+      <div class="mrow"><span class="mk">Fatturato Magpie in Verona e nel suo territorio all'anno</span><span class="mv">€ 1.800.000</span></div>
+      <div class="mtotal"><div class="n">€ 1.170.000</div><div class="w">all'anno a Gruppo Athesis, con la sua quota del 65 per cento</div></div>
+    </div>
+    <div class="mdisc">Un modello illustrativo, non una promessa. Le ipotesi sono nelle righe sopra: 200 o 600 imprese, un abbonamento medio di € 250 al mese e una ripartizione 65 a 35. La base è il numero di imprese citato sotto per Verona e nel suo territorio. I numeri reali dipendono dalla velocità con cui il team commerciale di Gruppo Athesis vende, e crescono con ogni impresa in più.</div>
+  </section>
+  <div class="src">Fonti: Camera di Commercio di Verona, comunicato 28 gennaio 2025 (stock di 91.333 imprese in provincia al 31 dicembre 2024). Gruppo Athesis, comunicati 2025 (pubblico totale oltre 7 milioni, oltre 15.000 clienti aziendali; L'Arena, Il Giornale di Vicenza, Bresciaoggi, Gazzetta di Mantova).</div>
+  <div class="seclabel">Perché le imprese locali restano fuori</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">I soldi dei creator sono organizzati per i marchi nazionali</div><div class="note" style="font-size:13.5px;">Il creator marketing è organizzato per marchi nazionali che lavorano con grandi creator tramite agenzie e piattaforme globali. Un impresa locale non riesce a entrarci. I prezzi si basano sul numero totale di follower, senza numeri per la propria città. Un impresa con una sola sede paga un creator nazionale i cui follower sono sparsi ovunque e solo una manciata vive nella sua città. Non può trovare né verificare i creator che vivono lì. Non ha personale né tempo per gestire da sola il creator marketing. E i diritti di utilizzo sono un groviglio legale. La parte di spesa di marketing che cresce più in fretta passa oltre le imprese locali.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Gruppo Athesis ha già la relazione</div><div class="note" style="font-size:13.5px;">Gruppo Athesis ha già la fiducia e le relazioni commerciali con esattamente queste imprese. Magpie è il prodotto che il suo team commerciale può finalmente vendere loro: un abbonamento mensile per ogni cliente pubblicitario locale che il gruppo già serve, ricorrente, con una quota del 65 per cento per Gruppo Athesis. Così il denaro del marketing locale resta efficace in Verona e nel suo territorio invece di fluire verso piattaforme globali. Per la prima volta le imprese locali hanno un modo che funziona per entrare, e in Verona e nel suo territorio esiste solo tramite Gruppo Athesis.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Misurati sul pubblico locale</div><div class="note" style="font-size:13.5px;">I creator su Magpie sono locali, e ognuno mostra il pubblico che ha davvero nella sua città prima che un'impresa scelga. Sono ordinati in base a quella portata locale, non al numero totale di follower, così un'impresa prenota una persona i cui follower sono vicini che possono davvero entrare dalla porta. Un impresa a Verona non paga un nome nazionale con solo pochi follower a Verona.</div></div>
+  <div class="seclabel">Come funziona</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">Un impresa vede numeri locali reali</div><div class="note">Ogni creator mostra quanti dei suoi follower vivono davvero nelle vicinanze, prima che un'impresa scelga qualcuno. Prima la portata locale, poi il numero di follower.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Prenota il creator</div><div class="note">Il creator visita l'impresa, la vive come un cliente e pubblica contenuti per il suo pubblico locale.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Ottiene un ritorno che può davvero monitorare</div><div class="note">Un report semplice: i post, la portata e i clienti contati da essi. Misurato in numeri, non in promesse.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratis</div>
+    <div class="lbl" style="font-size:15.5px;">La prima campagna di un'impresa</div>
+    <div class="note">L'impresa continua a pagare il creator o lo invita a un esperienza. Magpie non prende nulla dalla prima campagna.</div>
+  </div>
+  <div class="seclabel">Chi c'è dietro Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff ha guidato per oltre 12 anni la strategia digitale di aziende media. Ha fondato tre startup proprie e ha lavorato con aziende Fortune 100 e influencer globali. Magpie è l intersezione di tutto questo: il business dei media, il business dei creator e l'impresa locale.</div></div>
+  <div class="grid2">
+    <div class="card"><div class="big">Extra Medium</div><div class="lbl">L'azienda dietro Magpie</div><div class="note">Magpie è costruita e gestita da Extra Medium LLC, l azienda di Jeff con sede a Virginia Beach, Virginia.</div></div>
+    <div class="card"><div class="big">Cosa è Magpie</div><div class="lbl">Un marketplace locale di creator</div><div class="note">Le imprese prenotano creator locali verificati e approvati, vedono il pubblico locale reale di ogni creator prima di scegliere, ottengono un ritorno monitorabile e i diritti di utilizzo vengono gestiti per loro.</div></div>
+  </div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Come funziona il modello di partnership</div><div class="note" style="font-size:13.5px;">Magpie apre un mercato alla volta, con un partner media per mercato. Il partner non paga nulla e riceve il 65 per cento di ogni euro Magpie nel suo mercato, incluse le imprese che si registrano direttamente. La parte del partner è la promozione sui propri canali e il suo team commerciale che offre Magpie accanto agli altri prodotti media che vende. È una condivisione dei ricavi, non un acquisto.</div></div>
+  <div class="card wide"><div class="note" style="font-size:13.5px;">La piattaforma funziona già in euro, quindi Gruppo Athesis non finanzia alcuna localizzazione.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">I creator si aggiungono ogni giorno</div><div class="s">Lancio città per città, paese per paese <span class="dot">•</span> un partner media per mercato</div></section>
+  <section class="close">
+    <h2>Questa pagina è stata creata per Gruppo Athesis.<br>Il posto a Verona e nel suo territorio spetta a un solo partner.</h2>
+    <p>Se la forma vi interessa, il quadro completo è scritto e pronto da inviare. Inviate semplicemente un email e sarà vostro.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Invia un email</a>
+  </section>
+  <div class="signoff">Un partner media per ogni mercato o paese</div>
+  <div class="foot">Magpie ha sede a Virginia Beach e si lancia in città e paesi in tutto il mondo.<br>Questa pagina è privata e non elencata.</div>
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
