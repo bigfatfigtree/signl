@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hermes Comunicacions × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Hermes Comunicacions <span class="x">×</span> Magpie</div>
+    <div class="private">Una pàgina privada, feta per a <b>Hermes Comunicacions</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Catalunya, un sol soci</div>
+    <h1>Catalunya llegeix El Punt Avui cada dia.<br><span class="grad">Aquest és el mercat local que Hermes pot fer seu.</span></h1>
+    <p class="sub">Hermes Comunicacions és el grup de premsa en català de referència: El Punt Avui, L'Esportiu, Presència, L'Econòmic i Catalonia Today, amb una xarxa comercial que parla cada dia amb les empreses del país. Magpie és el mercat local de creadors, i funciona exactament amb això: marques locals de confiança i els equips que venen per elles.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Mireu la plataforma en directe</span><span class="d">3 minuts</span></div>
+  </section>
+  <div class="watchlink">Mireu-la quan vulgueu a <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">L'acord</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">El que paga Hermes Comunicacions</div>
+    <div class="zs">Sense quota inicial. Sense quota mensual. Sense cap cost de cap mena.<br>L'únic diner que es mou és el de les subscripcions que paguen les empreses.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Les empreses locals paguen subscripcions</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">per a Hermes</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">per a Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">de cada euro de Magpie a Catalunya</div>
+      <div class="note">Incloses les empreses que s'hi inscriuen directament. Si es guanya a Catalunya, Hermes hi participa. Hermes fa seu el mercat amb nosaltres a Catalunya, en exclusiva.</div>
+    </div>
+    <div class="card">
+      <div class="big">La vostra part</div>
+      <div class="lbl">Publicitat i equip comercial</div>
+      <div class="note">Pes publicitari als canals propis d'Hermes, i el seu equip comercial oferint Magpie al costat dels altres productes de mitjans que ja ven.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Els diners dels creadors</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">6.211 M€</div>
+    <div class="lbl" style="font-size:15.5px;">d'inversió publicitària digital a Espanya el 2025</div>
+    <div class="note">La publicitat digital va créixer un 11,2 per cent en un any i ja concentra la major part de la inversió en mitjans. Gairebé res d'això està organitzat per a les empreses locals.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">158,4 M€</div>
+      <div class="lbl">de màrqueting d'influencers a Espanya el 2025</div>
+      <div class="note">Un creixement del 25,9 per cent en un any, segons IAB Spain i PwC. Els diners van cap als creadors, però les empreses locals encara no hi tenen una via d'entrada senzilla.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">618.781</div>
+      <div class="lbl">empreses amb establiments a Catalunya</div>
+      <div class="note">Dades de l'INE i l'Idescat a 1 de gener de 2025. Catalunya és la comunitat amb més empreses actives de tot l'Estat, i la gran majoria són empreses locals.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">I el públic ja segueix els creadors</div>
+    <div class="note" style="font-size:13.5px;">La despesa en creadors i en vídeo digital és la que més creix de tot el mercat publicitari. La demanda està demostrada amb les xifres del mateix sector. El que les empreses locals no han tingut mai és una manera local i senzilla d'entrar-hi, venuda per un nom en qui ja confien.</div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€199 / €349 / €699</div>
+    <div class="lbl" style="font-size:15.5px;">El que paga una empresa, al mes</div>
+    <div class="note">Tres plans mensuals de fundador entre els quals una empresa catalana pot triar: 199, 349 i 699 euros al mes. Aquest preu és la subscripció de l'empresa, mai un cost per al soci. Hermes no paga res i es queda el 65 per cent de cada euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Què podria significar per a Hermes</div>
+    <div class="rung">
+      <div class="rungtag">El punt de partida</div>
+      <div class="mrow"><span class="mk">Empreses locals a Magpie a Catalunya</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Subscripció mitjana, al mes</span><span class="mv">€250</span></div>
+      <div class="mrow"><span class="mk">Ingressos de Magpie a Catalunya, a l'any</span><span class="mv">900.000 €</span></div>
+      <div class="mtotal"><div class="n">585.000 €</div><div class="w">a l'any per a Hermes, amb la seva part del 65 per cent</div></div>
+      <div class="mshare"><span class="sp">0,05%</span> de les 618.781 empreses amb establiments a Catalunya</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">El pas següent</div>
+      <div class="mrow"><span class="mk">Empreses locals a Magpie a Catalunya</span><span class="mv">900</span></div>
+      <div class="mrow"><span class="mk">Subscripció mitjana, al mes</span><span class="mv">€250</span></div>
+      <div class="mrow"><span class="mk">Ingressos de Magpie a Catalunya, a l'any</span><span class="mv">2.700.000 €</span></div>
+      <div class="mtotal"><div class="n">1.755.000 €</div><div class="w">a l'any per a Hermes, amb la seva part del 65 per cent</div></div>
+      <div class="mshare"><span class="sp">0,15%</span> de les mateixes 618.781 empreses de Catalunya</div>
+    </div>
+    <div class="mdisc">Model il·lustratiu, no una promesa. Les hipòtesis són les línies de dalt: 300 o 900 empreses, una subscripció mitjana de 250 euros al mes dins dels plans de fundador publicats de 199, 349 i 699 euros, i la divisió 65/35. Les xifres reals depenen de la velocitat amb què l'equip d'Hermes ho vengui, i creixen amb cada empresa que s'hi afegeix.</div>
+  </section>
+
+  <div class="src">Fonts: IAB Spain i PwC, Estudio de Inversión Publicitaria en Medios Digitales 2026, febrer de 2026 (publicitat digital a Espanya el 2025: 6.211,2 milions d'euros, un 11,2 per cent més; màrqueting d'influencers: 158,4 milions d'euros, un 25,9 per cent més). INE, Directorio Central de Empresas, i Idescat, empreses amb establiments a Catalunya a 1 de gener de 2025: 618.781.</div>
+
+  <div class="seclabel">Per què les empreses locals en queden fora</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Els diners dels creadors estan organitzats per a les marques nacionals</div>
+    <div class="note" style="font-size:13.5px;">El màrqueting de creadors està organitzat per a marques nacionals i globals que treballen amb grans creadors, a través d'agències i plataformes. Una empresa local no hi pot entrar. Els acords es preuen pel nombre total de seguidors, sense xifres del seu propi poble o ciutat. Una empresa amb un sol establiment paga per un influencer nacional amb seguidors escampats per tot arreu i només uns quants a la seva ciutat. No pot trobar ni avaluar els creadors que viuen a prop seu. No té personal ni temps per gestionar el màrqueting de creadors pel seu compte. I els drets d'ús són un embolic legal. La part de la despesa de màrqueting que més creix passa de llarg de les empreses locals.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Hermes ja té la relació</div>
+    <div class="note" style="font-size:13.5px;">Hermes ja té la confiança i les relacions comercials amb exactament aquestes empreses. Magpie és el producte que el seu equip comercial finalment els pot vendre: una subscripció mensual per a cada anunciant local a qui Hermes ja serveix, recurrent, amb el 65 per cent per a Hermes. Manté els diners del màrqueting local treballant a Catalunya, en lloc de marxar cap a les plataformes globals. Els creadors de Magpie són locals, i cadascun mostra el públic que té realment a Catalunya abans que l'empresa triï. Es classifiquen per aquest abast local, no pel nombre total de seguidors, de manera que una empresa reserva algú els seguidors del qual són veïns que poden entrar realment per la porta. És la primera vegada que les empreses locals tenen una via d'entrada que els funciona de veritat, i a Catalunya només existeix a través d'Hermes.</div>
+  </div>
+
+  <div class="seclabel">Com funciona</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Una empresa veu xifres locals reals</div>
+    <div class="note">Cada creador mostra quants dels seus seguidors viuen realment a prop, abans que l'empresa triï ningú. Abast local primer, nombre de seguidors després.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Reserva un creador</div>
+    <div class="note">El creador visita l'empresa, la viu com un client i en publica contingut per al públic local que el segueix.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Obté un retorn que pot seguir de veritat</div>
+    <div class="note">Un informe senzill: les publicacions, l'abast i els clients comptats a partir d'aquí. Es jutja amb xifres, no amb promeses.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratis</div>
+    <div class="lbl" style="font-size:15.5px;">La primera campanya d'una empresa</div>
+    <div class="note">La primera campanya és gratis. L'empresa continua compensant o pagant el creador. Magpie no es queda res de la primera.</div>
+  </div>
+
+  <div class="seclabel">Qui hi ha darrere de Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, fundador</div>
+    <div class="note" style="font-size:13.5px;">Jeff ha dirigit l'estratègia digital d'empreses de mitjans durant més de 12 anys. Ha posat en marxa tres startups pròpies i ha treballat amb empreses de la llista Fortune 100 i amb creadors globals. Magpie és a la intersecció de tot això: el negoci dels mitjans, el negoci dels creadors i l'empresa local.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">L'empresa darrere de Magpie</div>
+      <div class="note">Magpie l'ha construïda i la gestiona Extra Medium LLC, l'empresa de Jeff, amb seu a Virginia Beach, a Virgínia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Què és Magpie</div>
+      <div class="lbl">El mercat local de creadors</div>
+      <div class="note">Les empreses reserven creadors locals verificats i aprovats, veuen el públic local real de cada creador abans de triar, amb els creadors classificats per aquest abast local i no pel nombre total de seguidors, obtenen un retorn que poden seguir i tenen els drets d'ús resolts.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Com funciona el model de soci</div>
+    <div class="note" style="font-size:13.5px;">Magpie obre un mercat cada vegada, amb un soci de mitjans a cada mercat. El soci no paga res i es queda el 65 per cent de cada euro de Magpie al seu mercat, incloses les empreses que s'hi inscriuen directament. La part del soci és la promoció als seus propis canals i el seu equip comercial oferint Magpie al costat dels altres productes de mitjans que ven. És una participació en els ingressos, no una compra. La plataforma ja funciona en euros, de manera que Hermes no finança cap localització.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Cada dia s'hi afegeixen creadors</div>
+    <div class="s">Llançament ciutat a ciutat, país a país <span class="dot">•</span> un soci de mitjans per mercat</div>
+  </section>
+
+  <section class="close">
+    <h2>Aquesta pàgina s'ha fet per a Hermes Comunicacions.<br>El lloc de Catalunya és per a un sol soci.</h2>
+    <p>Si la forma us interessa, el quadre complet està escrit i a punt per enviar. Només cal que envieu un correu i serà vostre.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Envia un correu</a>
+  </section>
+
+  <div class="signoff">Un soci de mitjans per a cada mercat o país</div>
+
+  <div class="foot">Magpie té la seu a Virginia Beach i es llança a ciutats i països de tot el món.<br>Aquesta pàgina és privada i no està indexada.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
