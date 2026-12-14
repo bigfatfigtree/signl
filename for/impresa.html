@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Impresa × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Impresa <span class="x">×</span> Magpie</div>
+    <div class="private">Uma página privada, feita para a <b>Impresa</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Portugal, um parceiro</div>
+    <h1>Lisboa e o Porto veem a SIC e leem o Expresso todos os dias.<br><span class="grad">Este é o mercado local que a Impresa pode deter a seguir.</span></h1>
+    <p class="sub">A Impresa é o grupo de media com a televisão e a imprensa de referência em Portugal: a SIC, a SIC Notícias, o Expresso e um alcance digital nacional, com uma equipa comercial que fala com empresas locais todos os dias. A Magpie é um mercado local de criadores, e funciona exatamente com isso: um nome local de confiança e a equipa comercial que está por trás dele.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Veja a plataforma em ação</span><span class="d">3 minutos</span></div>
+  </section>
+  <div class="watchlink">Veja quando quiser em <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">O acordo</div>
+
+  <section class="zerocard">
+    <div class="zero">€0</div>
+    <div class="zt">O que a Impresa paga</div>
+    <div class="zs">Sem taxa de adesão. Sem mensalidade. Sem custos de qualquer tipo.<br>O único dinheiro que se move é o das subscrições pagas pelas empresas.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">As empresas locais pagam subscrições</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">Para a Impresa</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">Para a Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">de cada euro da Magpie no mercado da Impresa</div>
+      <div class="note">Incluindo as empresas que se inscrevem diretamente. Se a receita for gerada em Portugal, a Impresa recebe a sua parte. A Impresa detém o mercado connosco, em exclusivo.</div>
+    </div>
+    <div class="card">
+      <div class="big">A vossa parte</div>
+      <div class="lbl">Espaço publicitário e equipa comercial</div>
+      <div class="note">Peso publicitário nos canais da própria Impresa, e a sua equipa comercial a apresentar a Magpie juntamente com os outros produtos de media que já vende.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">O dinheiro dos criadores</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">702 M€</div>
+    <div class="lbl" style="font-size:15.5px;">de investimento publicitário em Portugal em 2024</div>
+    <div class="note">Desse total, 215 milhões de euros foram para o digital, cerca de um terço do mercado. O OberCom descreve um cenário dominado pela Google e pela Meta, em que a concentração nas plataformas globais reduz a capacidade negocial dos media nacionais.</div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">183 € / 321 € / 643 €</div>
+    <div class="lbl" style="font-size:15.5px;">O que uma empresa paga por mês</div>
+    <div class="note">Três níveis mensais à escolha da empresa, convertidos dos preços de fundador de 199, 349 e 699 dólares, a uma taxa de 0,92 euros por dólar. É a subscrição da empresa, nunca um custo do parceiro. A Impresa não paga nada e recebe 65 por cento de cada euro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">O que isto pode significar para a Impresa</div>
+    <div class="rung">
+      <div class="rungtag">Ponto de partida</div>
+      <div class="mrow"><span class="mk">Empresas locais na Magpie, no mercado da Impresa</span><span class="mv">250</span></div>
+      <div class="mrow"><span class="mk">Subscrição média por mês</span><span class="mv">183 €</span></div>
+      <div class="mrow"><span class="mk">Receita anual da Magpie no mercado</span><span class="mv">549 000 €</span></div>
+      <div class="mtotal"><div class="n">356 850 €</div><div class="w">por ano para a Impresa, na sua quota de 65 por cento</div></div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Passo seguinte</div>
+      <div class="mrow"><span class="mk">Empresas locais na Magpie, no mercado da Impresa</span><span class="mv">750</span></div>
+      <div class="mrow"><span class="mk">Subscrição média por mês</span><span class="mv">183 €</span></div>
+      <div class="mrow"><span class="mk">Receita anual da Magpie no mercado</span><span class="mv">1 647 000 €</span></div>
+      <div class="mtotal"><div class="n">1 070 550 €</div><div class="w">por ano para a Impresa, na sua quota de 65 por cento</div></div>
+    </div>
+    <div class="mdisc">Modelo ilustrativo, não é uma promessa. Hipóteses nas linhas acima: 250 ou 750 empresas, subscrição média de 183 euros por mês, e divisão 65/35. Os valores reais dependem da velocidade a que a equipa comercial da Impresa vende, e crescem com cada empresa que se junta.</div>
+  </section>
+
+  <div class="src">Fontes: OberCom, Anuário da Comunicação 2024 (investimento publicitário total de 702 milhões de euros em 2024, digital de 215 milhões de euros), valores nacionais, conforme reportado pelo Clube Português de Imprensa.</div>
+
+  <div class="seclabel">Porque ficam as empresas locais de fora</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">O dinheiro dos criadores está organizado para as marcas nacionais</div>
+    <div class="note" style="font-size:13.5px;">O marketing de criadores está organizado para marcas nacionais que trabalham com grandes criadores, através de agências e plataformas globais. Uma empresa local não entra nesse circuito. Os preços são fixados pelo número total de seguidores, sem números da sua própria cidade. Uma empresa com um só estabelecimento acaba a pagar por um criador nacional cujos seguidores estão espalhados por todo o lado, com apenas alguns na sua cidade. Não consegue encontrar nem avaliar criadores que vivam perto de si. Não tem equipa nem tempo para gerir marketing de criadores sozinha. E os direitos de utilização são uma confusão jurídica. A parte do dinheiro de marketing que mais cresce passa ao lado das empresas locais.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">A Impresa já tem a relação</div>
+    <div class="note" style="font-size:13.5px;">A Impresa já tem a confiança e as relações comerciais com exatamente estas empresas. A Magpie é o produto que a sua equipa comercial finalmente lhes pode vender: uma subscrição mensal para cada anunciante local que a Impresa já serve, recorrente, com a quota de 65 por cento para a Impresa. Mantém o dinheiro do marketing local a trabalhar em Portugal, em vez de fugir para as plataformas globais. É a primeira vez que as empresas locais têm uma forma que funciona de entrar neste mercado, e em Portugal só existe através da Impresa.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Medido pela audiência local</div>
+    <div class="note" style="font-size:13.5px;">Os criadores da Magpie são locais, e cada um mostra a audiência que realmente tem na sua cidade, antes de a empresa escolher. São ordenados por esse alcance local, e não pelo número total de seguidores, por isso a empresa reserva alguém cujos seguidores são vizinhos que podem mesmo entrar pela porta. Uma empresa de Lisboa não paga por um nome nacional com apenas alguns seguidores em Lisboa.</div>
+  </div>
+
+  <div class="seclabel">Como funciona</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">A empresa vê os números locais reais</div>
+    <div class="note">Cada criador mostra quantos dos seus seguidores vivem realmente por perto, antes de a empresa escolher alguém. Alcance local primeiro, número de seguidores depois.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Reserva o criador</div>
+    <div class="note">O criador visita a empresa, vive a experiência como cliente e publica para a sua audiência local que o segue.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Recebe um retorno que consegue mesmo acompanhar</div>
+    <div class="note">Um relatório simples: publicações, alcance e clientes daí resultantes. Medido com números, não com promessas.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Grátis</div>
+    <div class="lbl" style="font-size:15.5px;">A primeira campanha da empresa</div>
+    <div class="note">A empresa continua a pagar ao criador, ou a oferecer-lhe a experiência. A Magpie não fica com nada da primeira campanha.</div>
+  </div>
+
+  <div class="seclabel">Quem está por trás da Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, fundador</div>
+    <div class="note" style="font-size:13.5px;">Jeff liderou a estratégia digital de empresas de media durante mais de 12 anos. Lançou três startups suas e trabalhou com empresas da Fortune 100 e com criadores globais. A Magpie está na intersecção de tudo isso: o negócio dos media, o negócio dos criadores e a empresa local.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">A empresa por trás da Magpie</div>
+      <div class="note">A Magpie é construída e operada pela Extra Medium LLC, a empresa de Jeff, sediada em Virginia Beach, na Virgínia.</div>
+    </div>
+    <div class="card">
+      <div class="big">O que é a Magpie</div>
+      <div class="lbl">Um mercado local de criadores</div>
+      <div class="note">As empresas reservam criadores locais verificados e aprovados, veem a audiência local real de cada criador antes de escolher, recebem um retorno que podem acompanhar, e os direitos de utilização são tratados por elas.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Como funciona o modelo de parceiro</div>
+    <div class="note" style="font-size:13.5px;">A Magpie abre um mercado de cada vez, com um parceiro de media em cada um. O parceiro não paga nada e recebe 65 por cento de cada euro da Magpie no seu mercado, incluindo as empresas que se inscrevem diretamente. A parte do parceiro é publicidade nos seus próprios canais e a sua equipa comercial a apresentar a Magpie juntamente com os outros produtos de media que vende. É uma partilha de receita, não uma compra.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="note" style="font-size:13.5px;">A plataforma já funciona em euros hoje, por isso a Impresa não financia nenhuma localização.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Criadores a juntarem-se todos os dias</div>
+    <div class="s">Lançamento cidade a cidade, país a país <span class="dot">•</span> um parceiro de media por mercado</div>
+  </section>
+
+  <section class="close">
+    <h2>Esta página foi feita para a Impresa.<br>O lugar de Portugal é para um só parceiro.</h2>
+    <p>Se o formato lhe interessar, o quadro completo está escrito e pronto a enviar. Basta enviar um email e ele é seu.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a>
+  </section>
+
+  <div class="signoff">Um parceiro de media para cada mercado ou país</div>
+
+  <div class="foot">A Magpie está sediada em Virginia Beach e lança-se em cidades e países em todo o mundo.<br>Esta página é privada e não está listada.</div>
+
+</div>
+
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
