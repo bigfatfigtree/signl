@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VK Media × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">VK Media <span class="x">×</span> Magpie</div>
+    <div class="private">En privat sida, gjord för <b>VK Media</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Västerbotten, en partner</div>
+    <h1>Umeå och Västerbotten läser VK Media.<br><span class="grad">Här är den lokala marknad den kan äga härnäst.</span></h1>
+    <p class="sub">VK Media är mediehuset i Västerbotten: Västerbottens Kuriren i Umeå och Folkbladet, med en räckvidd på över 100 000 personer varje dag och ett säljteam som redan träffar lokala företag. Magpie är den lokala skaparmarknaden, och den bygger på precis det: ett lokalt namn som folk litar på, och teamet som säljer för det.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Se plattformen i drift</span><span class="d">3 minuter</span></div>
+  </section>
+  <div class="watchlink">Se den när som helst på <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Avtalet</div>
+
+  <section class="zerocard">
+    <div class="zero">0 kr</div>
+    <div class="zt">Vad VK Media betalar</div>
+    <div class="zs">Ingen startavgift. Ingen månadsavgift. Inga kostnader av något slag.<br>De enda pengar som rör sig är företag som betalar prenumerationer.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Lokala företag betalar prenumerationer</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">till VK Media</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">till Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">av varje Magpie krona i Västerbotten</div>
+      <div class="note">Inklusive företag som anmäler sig direkt. Tjänas det i Västerbotten delar VK Media i det. VK Media äger marknaden med oss i Västerbotten, exklusivt.</div>
+    </div>
+    <div class="card">
+      <div class="big">Er sida</div>
+      <div class="lbl">Annonsutrymme och ett säljteam</div>
+      <div class="note">Marknadsföring i VK Medias egna kanaler, och dess säljteam som erbjuder Magpie tillsammans med de andra medieprodukter de säljer.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Pengarna i skapare</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">40,5 mdr kr</div>
+    <div class="lbl" style="font-size:15.5px;">i internetannonsering i Sverige 2025</div>
+    <div class="note">IRM mätte Sveriges internetannonsering till 40,5 miljarder kronor 2025, upp 6,4 procent, och 77,7 procent av all medieannonsering på 52,2 miljarder kronor. Nästan inget av det är organiserat för lokala företag.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">52,2 mdr kr</div>
+      <div class="lbl">i total medieannonsering i Sverige 2025</div>
+      <div class="note">Hela den svenska mediemarknaden var 52,2 miljarder kronor 2025 enligt IRM. Den största delen gick till internet, och mycket av den gick till globala plattformar.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">100 000+</div>
+      <div class="lbl">personer når VK Media varje dag</div>
+      <div class="note">Det är den lokala räckvidd lokala företag redan litar på i Västerbotten, ett län med cirka 280 000 invånare. Magpie ger det säljteamet en prenumerationsprodukt att sälja till samma företag.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">2 070 kr / 3 630 kr / 7 270 kr</div>
+    <div class="lbl" style="font-size:15.5px;">Vad ett företag betalar per månad</div>
+    <div class="note">Tre månadsplaner ett företag i Västerbotten kan välja mellan, omräknade från de fasta grundpriserna på 199, 349 och 699 amerikanska dollar med en antagen kurs på 10,4 kronor per dollar. Priset är företagets prenumeration, aldrig en kostnad för partnern. VK Media betalar ingenting och får 65 procent av varje krona.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Vad det kan betyda för VK Media</div>
+    <div class="rung">
+      <div class="rungtag">Startpunkten</div>
+      <div class="mrow"><span class="mk">Lokala företag på Magpie i Västerbotten</span><span class="mv">80</span></div>
+      <div class="mrow"><span class="mk">Genomsnittlig prenumeration per månad</span><span class="mv">2 600 kr</span></div>
+      <div class="mrow"><span class="mk">Magpie omsättning i Västerbotten per år</span><span class="mv">2 496 000 kr</span></div>
+      <div class="mtotal"><div class="n">1 622 400 kr</div><div class="w">om året till VK Media, med dess andel på 65 procent</div></div>
+      <div class="mshare"><span class="sp">0,006%</span> av Sveriges internetannonsering på 40,5 miljarder kronor</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Nästa steg</div>
+      <div class="mrow"><span class="mk">Lokala företag på Magpie i Västerbotten</span><span class="mv">240</span></div>
+      <div class="mrow"><span class="mk">Genomsnittlig prenumeration per månad</span><span class="mv">2 600 kr</span></div>
+      <div class="mrow"><span class="mk">Magpie omsättning i Västerbotten per år</span><span class="mv">7 488 000 kr</span></div>
+      <div class="mtotal"><div class="n">4 867 200 kr</div><div class="w">om året till VK Media, med dess andel på 65 procent</div></div>
+      <div class="mshare"><span class="sp">0,02%</span> av samma internetmarknad på 40,5 miljarder kronor</div>
+    </div>
+    <div class="mdisc">En illustrativ modell, inte ett löfte. Antagandena är raderna ovan: 80 eller 240 företag, en genomsnittlig prenumeration på 2 600 kronor i månaden (cirka 250 dollar, inom de publicerade grundplanerna omräknade med 10,4 kronor per dollar), och delningen 65/35. Västerbotten har cirka 280 000 invånare, så även nästa steg är en liten del av marknaden. De verkliga siffrorna beror på hur snabbt VK Medias säljteam säljer det, och de växer med varje företag som läggs till.</div>
+  </section>
+
+  <div class="src">Källor: IRM, årsstatistik 2025 för Sverige (internetannonsering 40 525 miljoner kronor, upp 6,4 procent; total medieannonsering 52 167 miljoner kronor). VK Medias eget rekryteringsmaterial (räckvidd över 100 000 personer dagligen, cirka 140 anställda). Västerbottens län har cirka 280 000 invånare.</div>
+
+  <div class="seclabel">Varför lokala företag lämnas utanför</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Skaparpengarna är organiserade för nationella varumärken</div>
+    <div class="note" style="font-size:13.5px;">Annonspengarna är organiserade för nationella och globala varumärken som arbetar med stora skapare genom byråer och plattformar. Ett lokalt företag kommer inte in. Affärer prissätts efter följarantal, utan siffror för dess egen stad. Ett företag med ett ställe ombeds betala för en nationell profil vars följare är spridda överallt, med bara en handfull i dess egen stad. Det kan inte hitta eller granska skaparna som bor där. Det har varken personal eller tid att driva skaparmarknadsföring själv. Och nyttjanderätter är en juridisk röra. Den snabbast växande delen av marknadsföringen passerar lokala företag förbi.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">VK Media har redan relationen</div>
+    <div class="note" style="font-size:13.5px;">VK Media har redan förtroendet och säljrelationerna till just dessa företag i Umeå och Västerbotten. Magpie är produkten det teamet äntligen kan sälja till dem: en månadsprenumeration för varje lokal annonsör VK Media redan betjänar, återkommande, med VK Medias andel på 65 procent. Det håller lokala marknadsföringspengar i arbete i Västerbotten i stället för att de läcker till de globala plattformarna. Det här är första gången lokala företag har en väg in som faktiskt fungerar för dem, och i Västerbotten finns den bara genom VK Media.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Mätt på lokal publik</div>
+    <div class="note" style="font-size:13.5px;">Magpies skapare är lokala, och var och en visar publiken de faktiskt har i Västerbotten innan ett företag väljer. De rankas efter den lokala räckvidden, inte efter totalt följarantal, så ett företag bokar en person vars följare är grannar som faktiskt kan gå in genom dörren. Ett företag i Umeå betalar inte för ett nationellt namn med bara några få följare i Umeå.</div>
+  </div>
+
+  <div class="seclabel">Så fungerar det</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Ett företag ser verkliga lokala siffror</div>
+    <div class="note">Varje skapare visar hur många av följarna som faktiskt bor i närheten, innan företaget väljer någon. Lokal räckvidd först, följarantal sedan.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Det bokar en skapare</div>
+    <div class="note">Skaparen besöker företaget, upplever det som en kund och publicerar om det till den lokala publik som följer dem.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Det får avkastning det faktiskt kan följa</div>
+    <div class="note">En enkel rapport: inläggen, räckvidden och kunderna som räknas från det. Bedömt på siffror, inte löften.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratis</div>
+    <div class="lbl" style="font-size:15.5px;">Ett företags första kampanj</div>
+    <div class="note">Företagets första kampanj är gratis. Företaget betalar eller kompenserar fortfarande skaparen. Magpie tar ingenting på den första.</div>
+  </div>
+
+  <div class="seclabel">Vem står bakom Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, grundare</div>
+    <div class="note" style="font-size:13.5px;">Jeff har lett digital strategi för medieföretag i över 12 år. Han har startat tre egna startups och arbetat med Fortune 100 företag och globala profiler. Magpie står i skärningspunkten mellan allt det: mediebranschen, skaparbranschen och det lokala företaget.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Företaget bakom Magpie</div>
+      <div class="note">Magpie byggs och drivs av Extra Medium LLC, Jeffs företag, baserat i Virginia Beach, Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Vad Magpie är</div>
+      <div class="lbl">Den lokala skaparmarknaden</div>
+      <div class="note">Företag bokar granskade och godkända lokala skapare, ser varje skapares faktiska lokala publik innan de väljer, med skapare rankade efter lokal räckvidd framför totalt följarantal, får avkastning de kan följa, och får nyttjanderätter ordnade åt sig.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Så fungerar partnermodellen</div>
+    <div class="note" style="font-size:13.5px;">Magpie öppnar en marknad i taget, med en mediepartner i varje. Partnern betalar ingenting och får 65 procent av varje Magpie krona på sin marknad, inklusive företag som anmäler sig direkt. Partnerns sida är marknadsföring i egna kanaler och ett säljteam som erbjuder Magpie tillsammans med de andra medieprodukter de säljer. Det är en intäktsdelning, inte ett köp. Dessa marknader öppnar med den exklusiva partnern, och i Västerbotten frågar vi VK Media först.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Skapare ansluter varje dag</div>
+    <div class="s">Lanseras stad för stad, land för land <span class="dot">•</span> en mediepartner per marknad</div>
+  </section>
+
+  <section class="close">
+    <h2>Den här sidan gjordes för VK Media.<br>Platsen i Västerbotten går till bara en partner.</h2>
+    <p>Om formen på det intresserar er är hela bilden nedskriven och redo att skickas. Skicka bara ett mejl, så är den er.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Skicka ett mejl</a>
+  </section>
+
+  <div class="signoff">En mediepartner för varje marknad eller land</div>
+
+  <div class="foot">Magpie är baserat i Virginia Beach och lanseras i städer och länder runt om i världen.<br>Den här sidan är privat och inte listad någonstans.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Polaris Media × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Polaris Media <span class="x">×</span> Magpie</div>
+    <div class="private">En privat side, laget for <b>Polaris Media</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Midt Norge, én partner</div>
+    <h1>Trøndelag og Midt Norge leser Polaris Media.<br><span class="grad">Her er det lokale markedet det kan eie videre.</span></h1>
+    <p class="sub">Polaris Media er mediehuset i Midt Norge: Adresseavisen i Trondheim og rundt 30 lokale og regionale titler i Trøndelag, Møre og Romsdal og Nordvestlandet, med et salgsteam som allerede besøker lokale bedrifter hver dag. Magpie er det lokale skaper markedet, og det bygger på akkurat det: et lokalt navn folk stoler på, og teamet som selger for det.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Se plattformen i bruk</span><span class="d">3 minutter</span></div>
+  </section>
+  <div class="watchlink">Se den når som helst på <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Avtalen</div>
+
+  <section class="zerocard">
+    <div class="zero">kr 0</div>
+    <div class="zt">Hva Polaris Media betaler</div>
+    <div class="zs">Ingen oppstartsavgift. Ingen månedsavgift. Ingen kostnader av noe slag.<br>De eneste pengene som beveger seg, er bedrifter som betaler abonnement.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Lokale bedrifter betaler abonnement</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">til Polaris Media</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">til Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">av hver Magpie krone i Midt Norge</div>
+      <div class="note">Inkludert bedrifter som melder seg på direkte. Tjenes det i Midt Norge, deler Polaris Media i det. Polaris Media eier markedet sammen med oss i Midt Norge, eksklusivt.</div>
+    </div>
+    <div class="card">
+      <div class="big">Deres del</div>
+      <div class="lbl">Annonseplass og et salgsteam</div>
+      <div class="note">Promotering i Polaris Medias egne kanaler, og salgsteamet som tilbyr Magpie sammen med de andre medieproduktene de selger.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Pengene i skapere</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">kr 21,7 mrd.</div>
+    <div class="lbl" style="font-size:15.5px;">i internettannonsering i Norge i 2025</div>
+    <div class="note">IRM målte internettannonsering i Norge til 21,7 milliarder kroner i 2025, opp 9 prosent. Nesten ingenting av det er organisert for lokale bedrifter.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">kr 13,5 mrd.</div>
+      <div class="lbl">til globale plattformer fra det norske annonsemarkedet</div>
+      <div class="note">Medietilsynet anslår at globale aktører som Google og Facebook tok rundt 13,5 milliarder kroner fra det norske annonsemarkedet i 2025, om lag 47 prosent av markedet.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">kr 3,7 mrd.</div>
+      <div class="lbl">til norske aviser i annonseinntekter i 2025</div>
+      <div class="note">Norske aviser fikk 3,7 milliarder kroner i annonseinntekter i 2025, et historisk lavt nivå ifølge Medietilsynet. Pengene har flyttet seg, og mye har flyttet ut.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">kr 2 090 / kr 3 665 / kr 7 340</div>
+    <div class="lbl" style="font-size:15.5px;">Hva en bedrift betaler per måned</div>
+    <div class="note">Tre månedsplaner en bedrift i Midt Norge kan velge mellom, regnet om fra de faste grunnprisene på 199, 349 og 699 amerikanske dollar med en antatt kurs på 10,5 kroner per dollar. Prisen er bedriftens abonnement, aldri en kostnad for partneren. Polaris Media betaler ingenting og får 65 prosent av hver krone.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Hva det kan bety for Polaris Media</div>
+    <div class="rung">
+      <div class="rungtag">Startpunktet</div>
+      <div class="mrow"><span class="mk">Lokale bedrifter på Magpie i Midt Norge</span><span class="mv">150</span></div>
+      <div class="mrow"><span class="mk">Gjennomsnittlig abonnement per måned</span><span class="mv">kr 2 625</span></div>
+      <div class="mrow"><span class="mk">Magpie omsetning i Midt Norge per år</span><span class="mv">kr 4 725 000</span></div>
+      <div class="mtotal"><div class="n">kr 3 071 250</div><div class="w">i året til Polaris Media, med deres andel på 65 prosent</div></div>
+      <div class="mshare"><span class="sp">0,02%</span> av Norges internettannonsering på 21,7 milliarder kroner</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Neste trinn</div>
+      <div class="mrow"><span class="mk">Lokale bedrifter på Magpie i Midt Norge</span><span class="mv">450</span></div>
+      <div class="mrow"><span class="mk">Gjennomsnittlig abonnement per måned</span><span class="mv">kr 2 625</span></div>
+      <div class="mrow"><span class="mk">Magpie omsetning i Midt Norge per år</span><span class="mv">kr 14 175 000</span></div>
+      <div class="mtotal"><div class="n">kr 9 213 750</div><div class="w">i året til Polaris Media, med deres andel på 65 prosent</div></div>
+      <div class="mshare"><span class="sp">0,07%</span> av det samme internettmarkedet på 21,7 milliarder kroner</div>
+    </div>
+    <div class="mdisc">En illustrerende modell, ikke et løfte. Forutsetningene er linjene over: 150 eller 450 bedrifter, et gjennomsnittlig abonnement på 2 625 kroner i måneden (om lag 250 dollar, innenfor de publiserte grunnplanene regnet om med 10,5 kroner per dollar), og delingen 65/35. Bare Trøndelag hadde 55 129 virksomheter ved inngangen til 2025 ifølge SSB, så selv neste trinn er en liten del av markedet. De virkelige tallene avhenger av hvor raskt salgsteamet til Polaris Media selger det, og de vokser med hver bedrift som kommer til.</div>
+  </section>
+
+  <div class="src">Kilder: IRM, årsstatistikk for Norge 2025 (internettannonsering 21,7 milliarder kroner; total annonseomsetning 28,9 milliarder kroner før sponsorater og events). Medietilsynet, rapport om medieøkonomi 2021 til 2025 (globale aktører om lag 13,5 milliarder kroner og 47 prosent av markedet i 2025; avisenes annonseinntekter 3,7 milliarder kroner). SSB, virksomhetsstatistikk per 1. januar 2025 (55 129 virksomheter i Trøndelag).</div>
+
+  <div class="seclabel">Hvorfor lokale bedrifter blir stående utenfor</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Skaperpengene er organisert for nasjonale merkevarer</div>
+    <div class="note" style="font-size:13.5px;">Annonsepengene er organisert for nasjonale og globale merkevarer som jobber med store skapere gjennom byråer og plattformer. En lokal bedrift kommer ikke inn. Avtaler prises etter følgertall, uten tall for dens egen by. En bedrift med ett sted blir bedt om å betale for en nasjonal profil hvis følgere er spredt overalt, med bare en håndfull i dens egen by. Den finner ikke og kan ikke vurdere skaperne som bor der. Den har verken folk eller tid til å drive skapermarkedsføring selv. Og bruksrettigheter er et juridisk virvar. Den raskest voksende delen av markedsføringen går lokale bedrifter forbi.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Polaris Media har allerede relasjonen</div>
+    <div class="note" style="font-size:13.5px;">Polaris Media har allerede tilliten og salgsrelasjonene til akkurat disse bedriftene, gjennom avisene og salgsteamet i Trondheim og regionen. Magpie er produktet det teamet endelig kan selge dem: et månedsabonnement for hver lokal annonsør Polaris Media allerede betjener, gjentakende, med Polaris Medias andel på 65 prosent. Det holder lokale markedsføringspenger i arbeid i Midt Norge i stedet for at de lekker til de globale plattformene. Dette er første gang lokale bedrifter har en vei inn som faktisk virker for dem, og i Midt Norge finnes den bare gjennom Polaris Media.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Målt på lokalt publikum</div>
+    <div class="note" style="font-size:13.5px;">Magpies skapere er lokale, og hver av dem viser publikummet de faktisk har i Midt Norge før en bedrift velger. De rangeres etter den lokale rekkevidden, ikke etter totalt følgertall, så en bedrift booker en person hvis følgere er naboer som faktisk kan gå inn døren. En bedrift i Trondheim betaler ikke for et nasjonalt navn med bare noen få følgere i Trondheim.</div>
+  </div>
+
+  <div class="seclabel">Slik virker det</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">En bedrift ser virkelige lokale tall</div>
+    <div class="note">Hver skaper viser hvor mange av følgerne som faktisk bor i nærheten, før bedriften velger noen. Lokal rekkevidde først, følgertall deretter.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Den booker en skaper</div>
+    <div class="note">Skaperen besøker bedriften, opplever den som en kunde og publiserer om den til det lokale publikummet som følger dem.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Den får avkastning den faktisk kan følge</div>
+    <div class="note">Én enkel rapport: innleggene, rekkevidden og kundene som telles fra det. Bedømt på tall, ikke løfter.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratis</div>
+    <div class="lbl" style="font-size:15.5px;">En bedrifts første kampanje</div>
+    <div class="note">Bedriftens første kampanje er gratis. Bedriften betaler eller kompenserer fortsatt skaperen. Magpie tar ingenting på den første.</div>
+  </div>
+
+  <div class="seclabel">Hvem står bak Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, grunnlegger</div>
+    <div class="note" style="font-size:13.5px;">Jeff har ledet digital strategi for medieselskaper i over 12 år. Han har startet tre egne oppstartsselskaper og jobbet med Fortune 100 selskaper og globale profiler. Magpie står i skjæringspunktet mellom alt dette: mediebransjen, skaperbransjen og den lokale bedriften.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Selskapet bak Magpie</div>
+      <div class="note">Magpie bygges og drives av Extra Medium LLC, Jeffs selskap, med base i Virginia Beach i Virginia.</div>
+    </div>
+    <div class="card">
+      <div class="big">Hva Magpie er</div>
+      <div class="lbl">Det lokale skapermarkedet</div>
+      <div class="note">Bedrifter booker kontrollerte og godkjente lokale skapere, ser hver skapers faktiske lokale publikum før de velger, med skapere rangert etter lokal rekkevidde fremfor totalt følgertall, får avkastning de kan følge, og får bruksrettigheter ordnet for seg.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Slik virker partnermodellen</div>
+    <div class="note" style="font-size:13.5px;">Magpie åpner ett marked om gangen, med én mediepartner i hvert. Partneren betaler ingenting og får 65 prosent av hver Magpie krone i sitt marked, inkludert bedrifter som melder seg på direkte. Partnerens del er promotering i egne kanaler og et salgsteam som tilbyr Magpie sammen med de andre medieproduktene de selger. Det er en inntektsdeling, ikke et kjøp. Disse markedene åpner med den eksklusive partneren, og Polaris Media er partneren vi spør først i Midt Norge.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Skapere melder seg på hver dag</div>
+    <div class="s">Lanseres by for by, land for land <span class="dot">•</span> én mediepartner per marked</div>
+  </section>
+
+  <section class="close">
+    <h2>Denne siden ble laget for Polaris Media.<br>Plassen i Midt Norge går til bare én partner.</h2>
+    <p>Hvis formen på dette interesserer dere, er hele bildet skrevet ned og klart til å sendes. Send bare en e-post, så er det deres.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send en e-post</a>
+  </section>
+
+  <div class="signoff">Én mediepartner for hvert marked eller land</div>
+
+  <div class="foot">Magpie har base i Virginia Beach og lanseres i byer og land over hele verden.<br>Denne siden er privat og ikke oppført noe sted.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>

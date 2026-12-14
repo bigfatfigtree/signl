@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Latvijas Mediji × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Latvijas Mediji <span class="x">×</span> Magpie</div>
+    <div class="private">Privāta lapa, veidota <b>Latvijas Mediji</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="headline">
+    <div class="kicker">Latvija, viens partneris</div>
+    <h1>Latvija lasa Latvijas Mediji.<br><span class="grad">Lūk, vietējais tirgus, kas tam var piederēt tālāk.</span></h1>
+    <p class="sub">Latvijas Mediji ir viens no lielākajiem izdevējiem Latvijā: Latvijas Avīze, lielākais latviešu valodas dienas laikraksts, žurnālu portfelis, lasi.lv un liela grāmatu izdevniecība, ar pārdošanas komandu, kas jau strādā ar vietējiem uzņēmumiem. Magpie ir vietējo satura veidotāju tirgus, un tas balstās tieši uz to: vietējo vārdu, kam cilvēki uzticas, un komandu, kas to pārdod.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Skatiet platformu darbībā</span><span class="d">3 minūtes</span></div>
+  </section>
+  <div class="watchlink">Skatiet jebkurā laikā vietnē <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+
+  <div class="seclabel">Vienošanās</div>
+
+  <section class="zerocard">
+    <div class="zero">0 €</div>
+    <div class="zt">Ko maksā Latvijas Mediji</div>
+    <div class="zs">Nav sākuma maksas. Nav mēneša maksas. Nav nekādu izmaksu.<br>Vienīgā nauda, kas kustas, ir uzņēmumu maksātie abonementi.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Vietējie uzņēmumi maksā abonementus</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">Latvijas Mediji</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">no katra Magpie eiro Latvijā</div>
+      <div class="note">Ieskaitot uzņēmumus, kas piesakās tieši. Ja tas tiek nopelnīts Latvijā, Latvijas Mediji saņem savu daļu. Latvijas Mediji pieder tirgum kopā ar mums Latvijā, ekskluzīvi.</div>
+    </div>
+    <div class="card">
+      <div class="big">Jūsu puse</div>
+      <div class="lbl">Reklāmas svars un pārdošanas komanda</div>
+      <div class="note">Reklāma Latvijas Mediji savos kanālos, un tā pārdošanas komanda piedāvā Magpie līdzās citiem mediju produktiem, ko tā pārdod.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">Nauda satura veidotājos</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">94,4 milj. €</div>
+    <div class="lbl" style="font-size:15.5px;">Latvijas mediju reklāmas tirgus 2025. gadā</div>
+    <div class="note">Latvijas Reklāmas asociācijas apkopotie dati rāda, ka tirgus 2025. gadā pieauga par 1,6 procentiem līdz 94,4 miljoniem eiro. Gandrīz nekas no tā nav organizēts vietējiem uzņēmumiem.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">38,7%</div>
+      <div class="lbl">tirgus daļa televīzijai 2024. gadā, lielākā daļa</div>
+      <div class="note">Televīzija saglabāja lielāko daļu Latvijas reklāmas tirgū, bet preses reklāma turpināja kristies. Nauda pārvietojas uz digitālo un video, kur vietējiem uzņēmumiem joprojām nav organizēta ceļa iekšā.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">87%</div>
+      <div class="lbl">Latvijas iedzīvotāju lieto sociālos medijus katru dienu</div>
+      <div class="note">Publikums jau ir kopā ar satura veidotājiem katru dienu. Vietējiem uzņēmumiem nekad nav bijis vienkārša, vietēja veida, kā nopirkt šo uzmanību no uzticama vārda.</div>
+    </div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">199 € / 349 € / 699 €</div>
+    <div class="lbl" style="font-size:15.5px;">Ko uzņēmums maksā mēnesī</div>
+    <div class="note">Trīs mēneša plāni, no kuriem Latvijas uzņēmums var izvēlēties, dibinātāju cenās. Cena ir uzņēmuma abonements, nekad partnera izmaksas. Latvijas Mediji nemaksā neko un saņem 65 procentus no katra eiro.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Ko tas varētu nozīmēt Latvijas Mediji</div>
+    <div class="rung">
+      <div class="rungtag">Sākumpunkts</div>
+      <div class="mrow"><span class="mk">Vietējie uzņēmumi Magpie Latvijā</span><span class="mv">100</span></div>
+      <div class="mrow"><span class="mk">Vidējais abonements mēnesī</span><span class="mv">250 €</span></div>
+      <div class="mrow"><span class="mk">Magpie ieņēmumi Latvijā gadā</span><span class="mv">300 000 €</span></div>
+      <div class="mtotal"><div class="n">195 000 €</div><div class="w">gadā Latvijas Mediji, ar tā 65 procentu daļu</div></div>
+      <div class="mshare"><span class="sp">0,32%</span> no Latvijas 94,4 miljonu eiro reklāmas tirgus</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Nākamais pakāpiens</div>
+      <div class="mrow"><span class="mk">Vietējie uzņēmumi Magpie Latvijā</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Vidējais abonements mēnesī</span><span class="mv">250 €</span></div>
+      <div class="mrow"><span class="mk">Magpie ieņēmumi Latvijā gadā</span><span class="mv">900 000 €</span></div>
+      <div class="mtotal"><div class="n">585 000 €</div><div class="w">gadā Latvijas Mediji, ar tā 65 procentu daļu</div></div>
+      <div class="mshare"><span class="sp">0,95%</span> no tā paša 94,4 miljonu eiro reklāmas tirgus</div>
+    </div>
+    <div class="mdisc">Ilustratīvs modelis, nevis solījums. Pieņēmumi ir rindas augstāk: 100 vai 300 uzņēmumi, vidējais abonements 250 eiro mēnesī publicēto dibinātāju cenu 199, 349 un 699 eiro robežās, un dalījums 65/35. Pat nākamais pakāpiens ir maza daļa no izmērītā tirgus. Īstie skaitļi ir atkarīgi no tā, cik ātri Latvijas Mediji pārdošanas komanda to pārdod, un tie aug ar katru pievienoto uzņēmumu.</div>
+  </section>
+
+  <div class="src">Avoti: Latvijas Reklāmas asociācija (LRA), Latvijas mediju reklāmas tirgus 2025. gadā (94,4 miljoni eiro, pieaugums par 1,6 procentiem), kā publicēts dentsu Latvia. Euromedia Ownership Monitor, Latvijas ziņojums, 2025. gada izdevums (2024. gada tirgus 92,9 miljoni eiro; televīzija 38,7 procenti; 87 procenti iedzīvotāju lieto sociālos medijus katru dienu, NEPLP 2024).</div>
+
+  <div class="seclabel">Kāpēc vietējie uzņēmumi paliek ārpusē</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Satura veidotāju nauda ir organizēta nacionāliem zīmoliem</div>
+    <div class="note" style="font-size:13.5px;">Reklāmas nauda ir organizēta nacionāliem un globāliem zīmoliem, kas strādā ar lieliem satura veidotājiem caur aģentūrām un platformām. Vietējais uzņēmums nevar tajā iekļūt. Darījumi tiek vērtēti pēc sekotāju skaita, bez skaitļiem par tā paša pilsētu. Uzņēmumam ar vienu vietu tiek lūgts maksāt par nacionālu profilu, kura sekotāji ir izkaisīti visur un tikai daži ir tā pilsētā. Tas nevar atrast un pārbaudīt veidotājus, kas tur dzīvo. Tam nav ne darbinieku, ne laika, lai pašam vadītu veidotāju mārketingu. Un lietošanas tiesības ir juridisks juceklis. Ātrāk augošā mārketinga nauda iet garām vietējiem uzņēmumiem.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Latvijas Mediji jau tur attiecības</div>
+    <div class="note" style="font-size:13.5px;">Latvijas Mediji jau tur uzticību un pārdošanas attiecības ar tieši šiem uzņēmumiem visā Latvijā. Magpie ir produkts, ko tā komanda beidzot var tiem pārdot: mēneša abonements katram vietējam reklāmdevējam, ko Latvijas Mediji jau apkalpo, atkārtots, ar Latvijas Mediji 65 procentu daļu. Tas notur vietējo mārketinga naudu darbā Latvijā, nevis ļauj tai aizplūst uz globālajām platformām. Šī ir pirmā reize, kad vietējiem uzņēmumiem ir ceļš iekšā, kas viņiem patiešām darbojas, un Latvijā tas pastāv tikai caur Latvijas Mediji.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Mērīts pēc vietējās auditorijas</div>
+    <div class="note" style="font-size:13.5px;">Magpie veidotāji ir vietējie, un katrs no viņiem parāda auditoriju, kas viņam patiešām ir Latvijā, pirms uzņēmums izvēlas. Viņi tiek sarindoti pēc šīs vietējās sasniedzamības, nevis pēc kopējā sekotāju skaita, tāpēc uzņēmums rezervē cilvēku, kura sekotāji ir kaimiņi, kas patiešām var ienākt pa durvīm. Rīgas uzņēmums nemaksā par nacionālu vārdu, kam Rīgā ir tikai daži sekotāji.</div>
+  </div>
+
+  <div class="seclabel">Kā tas darbojas</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">Uzņēmums redz īstus vietējos skaitļus</div>
+    <div class="note">Katrs veidotājs parāda, cik daudz viņa sekotāju patiešām dzīvo tuvumā, pirms uzņēmums kādu izvēlas. Vietējā sasniedzamība pirmajā vietā, sekotāju skaits otrajā.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Tas rezervē veidotāju</div>
+    <div class="note">Veidotājs apmeklē uzņēmumu, piedzīvo to kā klients un publicē par to vietējai auditorijai, kas viņam seko.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Tas saņem atdevi, ko var patiešām izsekot</div>
+    <div class="note">Viens vienkāršs pārskats: publikācijas, sasniedzamība un no tā saskaitītie klienti. Vērtēts pēc skaitļiem, nevis solījumiem.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Bezmaksas</div>
+    <div class="lbl" style="font-size:15.5px;">Uzņēmuma pirmā kampaņa</div>
+    <div class="note">Uzņēmuma pirmā kampaņa ir bezmaksas. Uzņēmums joprojām maksā veidotājam vai to kompensē ar pieredzi. Magpie no pirmās neņem neko.</div>
+  </div>
+
+  <div class="seclabel">Kas stāv aiz Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, dibinātājs</div>
+    <div class="note" style="font-size:13.5px;">Jeff vairāk nekā 12 gadus ir vadījis mediju uzņēmumu digitālo stratēģiju. Viņš ir palaidis trīs savus jaunuzņēmumus un strādājis ar Fortune 100 uzņēmumiem un globāliem satura veidotājiem. Magpie ir visa tā krustpunkts: mediju bizness, veidotāju bizness un vietējais uzņēmums.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big">Extra Medium</div>
+      <div class="lbl">Uzņēmums aiz Magpie</div>
+      <div class="note">Magpie būvē un vada Extra Medium LLC, Jeff uzņēmums, kas atrodas Virdžīnijabīčā, Virdžīnijā.</div>
+    </div>
+    <div class="card">
+      <div class="big">Kas ir Magpie</div>
+      <div class="lbl">Vietējo satura veidotāju tirgus</div>
+      <div class="note">Uzņēmumi rezervē pārbaudītus un apstiprinātus vietējos veidotājus, redz katra veidotāja patieso vietējo auditoriju pirms izvēles, ar veidotājiem sarindotiem pēc vietējās sasniedzamības, nevis kopējā sekotāju skaita, saņem izsekojamu atdevi, un lietošanas tiesības tiek nokārtotas viņu vietā.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Kā darbojas partnera modelis</div>
+    <div class="note" style="font-size:13.5px;">Magpie atver vienu tirgu vienā reizē, ar vienu mediju partneri katrā. Partneris nemaksā neko un saņem 65 procentus no katra Magpie eiro savā tirgū, ieskaitot uzņēmumus, kas piesakās tieši. Partnera puse ir reklāma savos kanālos un pārdošanas komanda, kas piedāvā Magpie līdzās citiem mediju produktiem, ko tā pārdod. Tā ir ieņēmumu dalīšana, nevis pirkums. Šie tirgi atveras ar ekskluzīvo partneri, un Latvijā mēs vispirms jautājam Latvijas Mediji.</div>
+  </div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Veidotāji pievienojas katru dienu</div>
+    <div class="s">Palaists pilsētu pēc pilsētas, valsti pēc valsts <span class="dot">•</span> viens mediju partneris katram tirgum</div>
+  </section>
+
+  <section class="close">
+    <h2>Šī lapa tika veidota Latvijas Mediji.<br>Latvijas vieta ir tikai vienam partnerim.</h2>
+    <p>Ja tā forma jūs interesē, pilnais attēls ir uzrakstīts un gatavs nosūtīšanai. Vienkārši nosūtiet e-pastu, un tas ir jūsu.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Sūtīt e-pastu</a>
+  </section>
+
+  <div class="signoff">Viens mediju partneris katram tirgum vai valstij</div>
+
+  <div class="foot">Magpie atrodas Virdžīnijabīčā un tiek palaists pilsētās un valstīs visā pasaulē.<br>Šī lapa ir privāta un nav iekļauta sarakstā.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
