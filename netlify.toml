@@ -44,3 +44,1361 @@
   for = "/.well-known/apple-app-site-association"
   [headers.values]
     Content-Type = "application/json"
+
+# Play 3 consolidation (2026-12-14): five city page systems merged into two.
+# play3-consolidation
+
+[[redirects]]
+  from = "/amsterdam.html"
+  to = "/markets/amsterdam.html"
+  status = 301
+
+[[redirects]]
+  from = "/atlanta.html"
+  to = "/markets/atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/auckland.html"
+  to = "/markets/auckland.html"
+  status = 301
+
+[[redirects]]
+  from = "/austin.html"
+  to = "/markets/austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/baltimore.html"
+  to = "/markets/baltimore.html"
+  status = 301
+
+[[redirects]]
+  from = "/barcelona.html"
+  to = "/markets/barcelona.html"
+  status = 301
+
+[[redirects]]
+  from = "/belfast.html"
+  to = "/markets/belfast.html"
+  status = 301
+
+[[redirects]]
+  from = "/birmingham.html"
+  to = "/markets/birmingham.html"
+  status = 301
+
+[[redirects]]
+  from = "/bogota.html"
+  to = "/markets/bogota.html"
+  status = 301
+
+[[redirects]]
+  from = "/boston.html"
+  to = "/markets/boston.html"
+  status = 301
+
+[[redirects]]
+  from = "/brand-deals-austin.html"
+  to = "/markets/austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/brand-deals-denver.html"
+  to = "/markets/denver.html"
+  status = 301
+
+[[redirects]]
+  from = "/brand-deals-miami.html"
+  to = "/markets/miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/brand-deals-nashville.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/brand-deals-virginia-beach.html"
+  to = "/markets/virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/brand-deals-washington-dc.html"
+  to = "/markets/washington-dc.html"
+  status = 301
+
+[[redirects]]
+  from = "/budapest.html"
+  to = "/markets/budapest.html"
+  status = 301
+
+[[redirects]]
+  from = "/calgary.html"
+  to = "/markets/calgary.html"
+  status = 301
+
+[[redirects]]
+  from = "/cape-town.html"
+  to = "/markets/cape-town.html"
+  status = 301
+
+[[redirects]]
+  from = "/charlotte.html"
+  to = "/markets/charlotte.html"
+  status = 301
+
+[[redirects]]
+  from = "/charlottesville.html"
+  to = "/markets/charlottesville.html"
+  status = 301
+
+[[redirects]]
+  from = "/chicago-creators-to-watch.html"
+  to = "/markets/chicago.html"
+  status = 301
+
+[[redirects]]
+  from = "/chicago.html"
+  to = "/markets/chicago.html"
+  status = 301
+
+[[redirects]]
+  from = "/christchurch.html"
+  to = "/markets/christchurch.html"
+  status = 301
+
+[[redirects]]
+  from = "/cincinnati.html"
+  to = "/markets/cincinnati.html"
+  status = 301
+
+[[redirects]]
+  from = "/columbus.html"
+  to = "/markets/columbus.html"
+  status = 301
+
+[[redirects]]
+  from = "/copenhagen.html"
+  to = "/markets/copenhagen.html"
+  status = 301
+
+[[redirects]]
+  from = "/cote-dazur.html"
+  to = "/markets/cote-dazur.html"
+  status = 301
+
+[[redirects]]
+  from = "/dallas-creators-to-watch.html"
+  to = "/markets/dallas.html"
+  status = 301
+
+[[redirects]]
+  from = "/dallas.html"
+  to = "/markets/dallas.html"
+  status = 301
+
+[[redirects]]
+  from = "/denver.html"
+  to = "/markets/denver.html"
+  status = 301
+
+[[redirects]]
+  from = "/detroit.html"
+  to = "/markets/detroit.html"
+  status = 301
+
+[[redirects]]
+  from = "/dubai.html"
+  to = "/markets/dubai.html"
+  status = 301
+
+[[redirects]]
+  from = "/dublin.html"
+  to = "/markets/dublin.html"
+  status = 301
+
+[[redirects]]
+  from = "/durban.html"
+  to = "/markets/durban.html"
+  status = 301
+
+[[redirects]]
+  from = "/edinburgh.html"
+  to = "/markets/edinburgh.html"
+  status = 301
+
+[[redirects]]
+  from = "/edmonton.html"
+  to = "/markets/edmonton.html"
+  status = 301
+
+[[redirects]]
+  from = "/fayetteville.html"
+  to = "/markets/fayetteville.html"
+  status = 301
+
+[[redirects]]
+  from = "/for-barbershop.html"
+  to = "/for-barbershops.html"
+  status = 301
+
+[[redirects]]
+  from = "/for-nail-salon.html"
+  to = "/for-nail-salons.html"
+  status = 301
+
+[[redirects]]
+  from = "/get-comped-richmond.html"
+  to = "/markets/richmond.html"
+  status = 301
+
+[[redirects]]
+  from = "/get-paid-to-post-raleigh.html"
+  to = "/markets/raleigh.html"
+  status = 301
+
+[[redirects]]
+  from = "/gqeberha.html"
+  to = "/markets/gqeberha.html"
+  status = 301
+
+[[redirects]]
+  from = "/hampton-roads-creators-to-watch.html"
+  to = "/markets/hampton-roads.html"
+  status = 301
+
+[[redirects]]
+  from = "/hampton-roads.html"
+  to = "/markets/hampton-roads.html"
+  status = 301
+
+[[redirects]]
+  from = "/honolulu.html"
+  to = "/markets/honolulu.html"
+  status = 301
+
+[[redirects]]
+  from = "/houston.html"
+  to = "/markets/houston.html"
+  status = 301
+
+[[redirects]]
+  from = "/johannesburg.html"
+  to = "/markets/johannesburg.html"
+  status = 301
+
+[[redirects]]
+  from = "/las-vegas.html"
+  to = "/markets/las-vegas.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/chicago-creators-to-watch.html"
+  to = "/markets/chicago.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/dallas-fort-worth-creators-to-watch.html"
+  to = "/markets/dallas.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/find-local-influencers-norfolk.html"
+  to = "/learn/find-local-influencers-hampton-roads.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-beauty-creators-get-booked-in-atlanta.html"
+  to = "/markets/atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-beauty-creators-get-booked-in-austin.html"
+  to = "/markets/austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-beauty-creators-get-booked-in-los-angeles.html"
+  to = "/markets/los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-beauty-creators-get-booked-in-miami.html"
+  to = "/markets/miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-beauty-creators-get-booked-in-nashville.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-beauty-creators-get-booked-in-new-york-city.html"
+  to = "/markets/new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-beauty-creators-get-booked-in-toronto.html"
+  to = "/markets/toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-beauty-creators-get-booked-in-virginia-beach.html"
+  to = "/markets/virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-fitness-creators-get-booked-in-atlanta.html"
+  to = "/markets/atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-fitness-creators-get-booked-in-austin.html"
+  to = "/markets/austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-fitness-creators-get-booked-in-los-angeles.html"
+  to = "/markets/los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-fitness-creators-get-booked-in-miami.html"
+  to = "/markets/miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-fitness-creators-get-booked-in-nashville.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-fitness-creators-get-booked-in-new-york-city.html"
+  to = "/markets/new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-fitness-creators-get-booked-in-toronto.html"
+  to = "/markets/toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-fitness-creators-get-booked-in-virginia-beach.html"
+  to = "/markets/virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-food-creators-get-booked-in-atlanta.html"
+  to = "/markets/atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-food-creators-get-booked-in-austin.html"
+  to = "/markets/austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-food-creators-get-booked-in-los-angeles.html"
+  to = "/markets/los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-food-creators-get-booked-in-miami.html"
+  to = "/markets/miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-food-creators-get-booked-in-nashville.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-food-creators-get-booked-in-new-york-city.html"
+  to = "/markets/new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-food-creators-get-booked-in-toronto.html"
+  to = "/markets/toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-food-creators-get-booked-in-virginia-beach.html"
+  to = "/markets/virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-much-do-local-influencers-charge-in-atlanta.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-much-do-local-influencers-charge-in-nashville.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-much-do-local-influencers-charge-in-new-york-city.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-much-do-local-influencers-charge-in-richmond.html"
+  to = "/learn/find-local-influencers-richmond.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-much-do-local-influencers-charge-in-vancouver.html"
+  to = "/markets/vancouver.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-much-do-local-influencers-charge-in-washington-dc.html"
+  to = "/learn/find-local-influencers-washington-dc.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-nashville-creators-get-booked.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-beauty-creators-in-atlanta.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-beauty-creators-in-austin.html"
+  to = "/learn/find-local-influencers-austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-beauty-creators-in-los-angeles.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-beauty-creators-in-miami.html"
+  to = "/learn/find-local-influencers-miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-beauty-creators-in-nashville.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-beauty-creators-in-new-york-city.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-beauty-creators-in-toronto.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-beauty-creators-in-virginia-beach.html"
+  to = "/learn/find-local-influencers-virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-fitness-creators-in-atlanta.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-fitness-creators-in-austin.html"
+  to = "/learn/find-local-influencers-austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-fitness-creators-in-los-angeles.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-fitness-creators-in-miami.html"
+  to = "/learn/find-local-influencers-miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-fitness-creators-in-nashville.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-fitness-creators-in-new-york-city.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-fitness-creators-in-toronto.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-fitness-creators-in-virginia-beach.html"
+  to = "/learn/find-local-influencers-virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-food-creators-in-atlanta.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-food-creators-in-austin.html"
+  to = "/learn/find-local-influencers-austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-food-creators-in-los-angeles.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-food-creators-in-miami.html"
+  to = "/learn/find-local-influencers-miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-food-creators-in-nashville.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-food-creators-in-new-york-city.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-food-creators-in-toronto.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-food-creators-in-virginia-beach.html"
+  to = "/learn/find-local-influencers-virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-micro-influencers-in-atlanta.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-micro-influencers-in-austin.html"
+  to = "/learn/find-local-influencers-austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-micro-influencers-in-hampton-roads.html"
+  to = "/learn/find-local-influencers-hampton-roads.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-micro-influencers-in-los-angeles.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-micro-influencers-in-miami.html"
+  to = "/learn/find-local-influencers-miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-micro-influencers-in-nashville.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-micro-influencers-in-new-york-city.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-micro-influencers-in-toronto.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-find-micro-influencers-in-vancouver.html"
+  to = "/markets/vancouver.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-atlanta.html"
+  to = "/markets/atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-austin.html"
+  to = "/markets/austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-boston.html"
+  to = "/markets/boston.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-chicago.html"
+  to = "/markets/chicago.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-dallas-fort-worth.html"
+  to = "/markets/dallas.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-denver.html"
+  to = "/markets/denver.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-houston.html"
+  to = "/markets/houston.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-las-vegas.html"
+  to = "/markets/las-vegas.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-london.html"
+  to = "/markets/london.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-los-angeles.html"
+  to = "/markets/los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-miami.html"
+  to = "/markets/miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-new-orleans.html"
+  to = "/markets/new-orleans.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-new-york-city.html"
+  to = "/markets/new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-orlando.html"
+  to = "/markets/orlando.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-phoenix.html"
+  to = "/markets/phoenix.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-raleigh.html"
+  to = "/markets/raleigh.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-richmond.html"
+  to = "/markets/richmond.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-san-diego.html"
+  to = "/markets/san-diego.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-seattle.html"
+  to = "/markets/seattle.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-tampa.html"
+  to = "/markets/tampa.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-toronto.html"
+  to = "/markets/toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-virginia-beach.html"
+  to = "/markets/virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-brand-deals-in-washington-dc.html"
+  to = "/markets/washington-dc.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-atlanta.html"
+  to = "/markets/atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-austin.html"
+  to = "/markets/austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-boston.html"
+  to = "/markets/boston.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-chicago.html"
+  to = "/markets/chicago.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-dallas-fort-worth.html"
+  to = "/markets/dallas.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-denver.html"
+  to = "/markets/denver.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-houston.html"
+  to = "/markets/houston.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-las-vegas.html"
+  to = "/markets/las-vegas.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-london.html"
+  to = "/markets/london.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-los-angeles.html"
+  to = "/markets/los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-miami.html"
+  to = "/markets/miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-nashville.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-new-orleans.html"
+  to = "/markets/new-orleans.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-new-york-city.html"
+  to = "/markets/new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-orlando.html"
+  to = "/markets/orlando.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-phoenix.html"
+  to = "/markets/phoenix.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-raleigh.html"
+  to = "/markets/raleigh.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-richmond.html"
+  to = "/markets/richmond.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-san-diego.html"
+  to = "/markets/san-diego.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-seattle.html"
+  to = "/markets/seattle.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-tampa.html"
+  to = "/markets/tampa.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-toronto.html"
+  to = "/markets/toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-virginia-beach.html"
+  to = "/markets/virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/how-to-get-comped-meals-in-washington-dc.html"
+  to = "/markets/washington-dc.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-atlanta-bars-and-nightlife.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-atlanta-boutiques.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-atlanta-cafes-and-coffee-shops.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-atlanta-restaurants.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-atlanta-salons-and-barbershops.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-atlanta-spas-and-med-spas.html"
+  to = "/learn/find-local-influencers-atlanta.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-austin-restaurants.html"
+  to = "/learn/find-local-influencers-austin.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-boston-restaurants.html"
+  to = "/learn/find-local-influencers-boston.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-chicago-restaurants.html"
+  to = "/learn/find-local-influencers-chicago.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-dallas-fort-worth-restaurants.html"
+  to = "/learn/find-local-influencers-dallas-fort-worth.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-denver-restaurants.html"
+  to = "/learn/find-local-influencers-denver.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-hampton-roads-bars-and-nightlife.html"
+  to = "/learn/find-local-influencers-hampton-roads.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-hampton-roads-boutiques.html"
+  to = "/learn/find-local-influencers-hampton-roads.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-hampton-roads-cafes-and-coffee-shops.html"
+  to = "/learn/find-local-influencers-hampton-roads.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-hampton-roads-spas-and-med-spas.html"
+  to = "/learn/find-local-influencers-hampton-roads.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-houston-restaurants.html"
+  to = "/learn/find-local-influencers-houston.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-las-vegas-restaurants.html"
+  to = "/learn/find-local-influencers-las-vegas.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-london-restaurants.html"
+  to = "/learn/find-local-influencers-london.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-los-angeles-bars-and-nightlife.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-los-angeles-boutiques.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-los-angeles-cafes-and-coffee-shops.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-los-angeles-restaurants.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-los-angeles-salons-and-barbershops.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-los-angeles-spas-and-med-spas.html"
+  to = "/learn/find-local-influencers-los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-miami-bars-and-nightlife.html"
+  to = "/learn/find-local-influencers-miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-miami-boutiques.html"
+  to = "/learn/find-local-influencers-miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-miami-cafes-and-coffee-shops.html"
+  to = "/learn/find-local-influencers-miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-miami-salons-and-barbershops.html"
+  to = "/learn/find-local-influencers-miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-miami-spas-and-med-spas.html"
+  to = "/learn/find-local-influencers-miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-nashville-bars-and-nightlife.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-nashville-boutiques.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-nashville-cafes-and-coffee-shops.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-nashville-restaurants.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-nashville-salons-and-barbershops.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-nashville-spas-and-med-spas.html"
+  to = "/learn/find-local-influencers-nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-new-orleans-restaurants.html"
+  to = "/learn/find-local-influencers-new-orleans.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-new-york-city-bars-and-nightlife.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-new-york-city-boutiques.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-new-york-city-cafes-and-coffee-shops.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-new-york-city-restaurants.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-new-york-city-salons-and-barbershops.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-new-york-city-spas-and-med-spas.html"
+  to = "/learn/find-local-influencers-new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-orlando-restaurants.html"
+  to = "/learn/find-local-influencers-orlando.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-phoenix-restaurants.html"
+  to = "/learn/find-local-influencers-phoenix.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-raleigh-restaurants.html"
+  to = "/learn/find-local-influencers-raleigh.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-richmond-restaurants.html"
+  to = "/learn/find-local-influencers-richmond.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-san-diego-restaurants.html"
+  to = "/learn/find-local-influencers-san-diego.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-seattle-restaurants.html"
+  to = "/learn/find-local-influencers-seattle.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-tampa-restaurants.html"
+  to = "/learn/find-local-influencers-tampa.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-toronto-bars-and-nightlife.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-toronto-boutiques.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-toronto-cafes-and-coffee-shops.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-toronto-restaurants.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-toronto-salons-and-barbershops.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-toronto-spas-and-med-spas.html"
+  to = "/learn/find-local-influencers-toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/influencer-marketing-for-virginia-beach-restaurants.html"
+  to = "/learn/find-local-influencers-virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/london-creators-to-watch.html"
+  to = "/markets/london.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/nashville-it-city-for-local-influencers.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/nashville-it-city-for-small-creators.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/raleigh-creators-to-watch.html"
+  to = "/markets/raleigh.html"
+  status = 301
+
+[[redirects]]
+  from = "/learn/seattle-creators-to-watch.html"
+  to = "/markets/seattle.html"
+  status = 301
+
+[[redirects]]
+  from = "/lisbon.html"
+  to = "/markets/lisbon.html"
+  status = 301
+
+[[redirects]]
+  from = "/local-list-denver.html"
+  to = "/markets/denver.html"
+  status = 301
+
+[[redirects]]
+  from = "/local-list-miami.html"
+  to = "/markets/miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/local-list-nashville.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/local-list-virginia-beach.html"
+  to = "/markets/virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/london-creators-to-watch.html"
+  to = "/markets/london.html"
+  status = 301
+
+[[redirects]]
+  from = "/london.html"
+  to = "/markets/london.html"
+  status = 301
+
+[[redirects]]
+  from = "/los-angeles.html"
+  to = "/markets/los-angeles.html"
+  status = 301
+
+[[redirects]]
+  from = "/manchester.html"
+  to = "/markets/manchester.html"
+  status = 301
+
+[[redirects]]
+  from = "/melbourne.html"
+  to = "/markets/melbourne.html"
+  status = 301
+
+[[redirects]]
+  from = "/mexico-city.html"
+  to = "/markets/mexico-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/miami.html"
+  to = "/markets/miami.html"
+  status = 301
+
+[[redirects]]
+  from = "/milwaukee.html"
+  to = "/markets/milwaukee.html"
+  status = 301
+
+[[redirects]]
+  from = "/minneapolis.html"
+  to = "/markets/minneapolis.html"
+  status = 301
+
+[[redirects]]
+  from = "/montreal.html"
+  to = "/markets/montreal.html"
+  status = 301
+
+[[redirects]]
+  from = "/myrtle-beach.html"
+  to = "/markets/myrtle-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/nashville-creators-to-watch.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/nashville.html"
+  to = "/markets/nashville.html"
+  status = 301
+
+[[redirects]]
+  from = "/new-orleans.html"
+  to = "/markets/new-orleans.html"
+  status = 301
+
+[[redirects]]
+  from = "/new-york-city.html"
+  to = "/markets/new-york-city.html"
+  status = 301
+
+[[redirects]]
+  from = "/orlando.html"
+  to = "/markets/orlando.html"
+  status = 301
+
+[[redirects]]
+  from = "/paris.html"
+  to = "/markets/paris.html"
+  status = 301
+
+[[redirects]]
+  from = "/philadelphia.html"
+  to = "/markets/philadelphia.html"
+  status = 301
+
+[[redirects]]
+  from = "/phoenix.html"
+  to = "/markets/phoenix.html"
+  status = 301
+
+[[redirects]]
+  from = "/pittsburgh.html"
+  to = "/markets/pittsburgh.html"
+  status = 301
+
+[[redirects]]
+  from = "/pretoria.html"
+  to = "/markets/pretoria.html"
+  status = 301
+
+[[redirects]]
+  from = "/raleigh-creators-to-watch.html"
+  to = "/markets/raleigh.html"
+  status = 301
+
+[[redirects]]
+  from = "/raleigh.html"
+  to = "/markets/raleigh.html"
+  status = 301
+
+[[redirects]]
+  from = "/richmond.html"
+  to = "/markets/richmond.html"
+  status = 301
+
+[[redirects]]
+  from = "/san-antonio.html"
+  to = "/markets/san-antonio.html"
+  status = 301
+
+[[redirects]]
+  from = "/san-diego.html"
+  to = "/markets/san-diego.html"
+  status = 301
+
+[[redirects]]
+  from = "/san-francisco.html"
+  to = "/markets/san-francisco.html"
+  status = 301
+
+[[redirects]]
+  from = "/san-juan.html"
+  to = "/markets/san-juan.html"
+  status = 301
+
+[[redirects]]
+  from = "/sao-paulo.html"
+  to = "/markets/sao-paulo.html"
+  status = 301
+
+[[redirects]]
+  from = "/seattle-creators-to-watch.html"
+  to = "/markets/seattle.html"
+  status = 301
+
+[[redirects]]
+  from = "/seattle.html"
+  to = "/markets/seattle.html"
+  status = 301
+
+[[redirects]]
+  from = "/seoul.html"
+  to = "/markets/seoul.html"
+  status = 301
+
+[[redirects]]
+  from = "/stellenbosch.html"
+  to = "/markets/stellenbosch.html"
+  status = 301
+
+[[redirects]]
+  from = "/sydney.html"
+  to = "/markets/sydney.html"
+  status = 301
+
+[[redirects]]
+  from = "/tampa.html"
+  to = "/markets/tampa.html"
+  status = 301
+
+[[redirects]]
+  from = "/tokyo.html"
+  to = "/markets/tokyo.html"
+  status = 301
+
+[[redirects]]
+  from = "/toronto.html"
+  to = "/markets/toronto.html"
+  status = 301
+
+[[redirects]]
+  from = "/vancouver.html"
+  to = "/markets/vancouver.html"
+  status = 301
+
+[[redirects]]
+  from = "/virginia-beach.html"
+  to = "/markets/virginia-beach.html"
+  status = 301
+
+[[redirects]]
+  from = "/washington-dc.html"
+  to = "/markets/washington-dc.html"
+  status = 301
+
+[[redirects]]
+  from = "/wellington.html"
+  to = "/markets/wellington.html"
+  status = 301
+
+[[redirects]]
+  from = "/winnipeg.html"
+  to = "/markets/winnipeg.html"
+  status = 301
