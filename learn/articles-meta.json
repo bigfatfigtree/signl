@@ -1711,5 +1711,15 @@
   "audience": "businesses",
   "topic": "rates-and-pay",
   "dek": "Two honest lanes in Vancouver: a comped visit at the cost of the experience, or the creator's own listed rate from a $50 floor, moved by the deliverable, the usage term, and how local the audience is."
+ },
+ "what-to-do-when-a-brand-wants-to-edit-your-post.html": {
+  "audience": "creators",
+  "dek": "Factual fixes are free and fast. A voice rewrite is a different product: where the line sits, the three checks, and the one message that keeps your voice.",
+  "topic": "rates-and-pay"
+ },
+ "raleigh-gyms-and-fitness-studios-working-with-local-creators.html": {
+  "audience": "businesses",
+  "dek": "Off peak classes are the inventory: Raleigh creators who actually train there, one clear deliverable, and trial bookings as the measure.",
+  "topic": "local-marketing"
  }
 }
