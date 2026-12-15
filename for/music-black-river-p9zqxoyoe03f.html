@@ -115,6 +115,7 @@ h1{font-family:"Anton",sans-serif;font-weight:400;font-size:35px;line-height:1.0
 .field input:focus{border-color:#0AA6C2;background:#fff}
 .submit{width:100%;margin-top:20px;font-family:inherit;font-weight:700;font-size:15.5px;min-height:52px;border:none;border-radius:999px;background:var(--grad);color:#fff;cursor:pointer}
 .formfine{font-size:11.5px;color:var(--faint);line-height:1.55;margin-top:13px;text-align:center}
+.formerr{font-size:13px;color:#B3261E;line-height:1.5;margin-top:12px;text-align:center}
 .fine{font-size:11.5px;color:var(--faint);line-height:1.55;margin:20px 2px 2px}
 .minifoot{font-size:11.5px;color:var(--faint);padding:6px 0 12px;line-height:1.5}
 .minifoot .brand{font-size:12.5px;color:var(--ink2)}
@@ -313,7 +314,7 @@ h1{font-family:"Anton",sans-serif;font-weight:400;font-size:35px;line-height:1.0
         <p>You still pay or comp the creators you choose, at their rate, with merch, or with tickets to the show. That part is always your call.</p>
         <p>There is more of the story on the main page, if you want the full picture first. <a href="https://magpielocal.com/street-team">See Magpie Street Team</a></p>
       </div>
-      <form class="formcard" id="signup" novalidate>
+      <form class="formcard" id="signup" novalidate data-market="Nashville" data-category="Music" data-musickind="label">
         <div class="fl">Sign up Black River Entertainment</div>
         <div class="fs">It takes a minute. No card, nothing to pay, and no commitment.</div>
         <div class="field">
@@ -333,7 +334,8 @@ h1{font-family:"Anton",sans-serif;font-weight:400;font-size:35px;line-height:1.0
           <input id="fphone" name="phone" type="tel" placeholder="(615) 555-0100" autocomplete="tel">
         </div>
         <button class="submit" type="submit">Sign up as a label</button>
-        <div class="formfine">We only use this to reach you about your account. Nothing else, ever.</div>
+        <div class="formerr" id="formerr" style="display:none"></div>
+        <div class="formfine">Signing up creates your Magpie Street Team account. You agree to our Terms and Privacy Policy, and to account and marketing emails from Magpie.</div>
       </form>
     </div>
 
@@ -365,8 +367,50 @@ function showDone(){
   document.getElementById('done').style.display='block';
   window.scrollTo(0,0);
 }
-document.getElementById('signup').addEventListener('submit', function(e){ e.preventDefault(); showDone(); });
-if (new URLSearchParams(location.search).get('done') === '1') showDone();
+(function(){
+  var form = document.getElementById('signup');
+  if (!form) return;
+  var btn = form.querySelector('.submit');
+  var errBox = document.getElementById('formerr');
+  function val(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  function fail(msg){
+    if (errBox){ errBox.textContent = msg; errBox.style.display = 'block'; }
+    if (btn){ btn.disabled = false; if (btn.getAttribute('data-label')) btn.textContent = btn.getAttribute('data-label'); }
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (btn && btn.disabled) return;
+    var p = (location.pathname || '').replace(/\/+$/, '');
+    var slug = p.indexOf('/for/') === 0 ? p.slice(5) : '';
+    if (errBox) errBox.style.display = 'none';
+    if (btn){ btn.setAttribute('data-label', btn.textContent); btn.disabled = true; btn.textContent = 'Signing you up...'; }
+    fetch('https://app.magpielocal.com/api/page-signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        pageSlug: slug,
+        businessName: val('fbiz') || val('fco'),
+        contactName: val('fname'),
+        email: val('femail'),
+        phone: val('fphone'),
+        market: form.getAttribute('data-market') || '',
+        category: form.getAttribute('data-category') || '',
+        neighborhood: form.getAttribute('data-neighborhood') || '',
+        city: form.getAttribute('data-city') || '',
+        musicKind: form.getAttribute('data-musickind') || '',
+        'bot-field': ''
+      })
+    }).then(function(r){
+      return r.json().then(function(d){ return { status: r.status, d: d }; });
+    }).then(function(res){
+      if (res.status === 200 && res.d && res.d.ok){ showDone(); return; }
+      if (res.d && res.d.code === 'exists'){ fail('This email already has a Magpie account. Sign in at app.magpielocal.com, or use Forgot password there to set a new password.'); return; }
+      fail((res.d && res.d.error) || 'That sign-up did not go through. Try again.');
+    }).catch(function(){
+      fail('That sign-up did not go through. Check your connection and try again.');
+    });
+  });
+})();
 </script>
 <script>
 (function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
