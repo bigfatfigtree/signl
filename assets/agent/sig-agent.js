@@ -58,14 +58,14 @@ window.SIG_CONFIG = {
     costCreator: "Creators pay nothing to join, and comped visits are always free. The only creator cost anywhere is 3% on a paid booking, so you keep 97% of your rate. That is the whole list.",
     costBoth: "For businesses: founding plans run $199 to $699 a month, with $100 off the first month and a 3-month minimum. For creators: free to join, and the only cost is 3% on a paid booking. Pick a door and I will walk you through your side in full.",
     localReach: "Local reach is the share of a creator's audience that actually lives in the market. A creator with 6,240 followers and 58% local reach puts roughly 3,600 neighbors in front of a business. A national account with a million followers might have 200 people in the same city. Magpie ranks on the local number.",
-    deliverable: "A comped visit is 1 post or reel, plus 1 story that shares the post. 48 hours is the standard the creator is held to, and one week is the hard deadline. A post inside the week counts as delivered.",
+    deliverable: "A comped visit is 1 post or reel, plus 1 story that shares the post. the Standard Visit, honest and disclosed. A post inside the week counts as delivered.",
     ugc: "Yes, in effect, and the local part is the point. Generic UGC is content from anyone, anywhere, often people who have never visited. On Magpie, local creators your customers already follow post to their own audiences, right here in your city. Any post can be licensed for your own channels and ads: a paid booking includes one standard license, 90 days of repost and ad use, and a comped post can be licensed at the creator's listed fee, with the creator approving each use and keeping 97%. Until it is licensed, a comped post is native share only.",
     rights: "Rights follow the visit, never the plan. A comped visit is native share only: the business can reshare the post natively with credit, with no ad use. A paid booking includes one standard license: 90 days of repost and paid ad use, agreed inside the booking terms. To license a comped post, the business pays the creator's listed licensing fee, the creator approves each use, and the creator keeps 97%. Nothing is ever perpetual.",
     guarantee: "That is covered by the Visit Guarantee. If a week passes with no post, the visit does not count against the plan and it is replaced. The visit itself is made good, never a cash refund.",
     rollover: "Unused visits roll into the next month, then expire. One month of carry, maximum.",
     cities: "Magpie is rolling out across founding markets worldwide, and founding enrollment is open now. Nashville is the priority market. The Cities page carries the full list.",
     tiers: "You can join from 500 followers. Tiers are set by your stacked audience: Neighbors from 500 to 2,000, Locals from 2,000 to 15,000, and Headliners above 15,000. Businesses rank you on local reach, so a small audience that lives in one city beats a big audience scattered everywhere.",
-    momentum: "Momentum is Magpie's on-time score for creators. Post inside 48 hours and you earn +20 Momentum. It builds badges and priority in business invites, so the creators who deliver on time get booked more.",
+    momentum: "Momentum is Magpie's on-time score for creators. Deliver your posts and you earn Momentum. It builds badges and priority in business invites, so the creators who deliver on time get booked more.",
     paidHow: "Creators set their own rate, from $50. The business pays the rate plus 3%, the money is held by Magpie, the creator is paid within 48 hours after they complete the booking, and the creator keeps 97%. A paid booking also includes one standard license: 90 days of repost and ad use.",
     isLive: "Magpie is built and rolling out now. Founding creator rosters are forming across founding markets, founding businesses are joining the founding list, and markets activate as their rosters fill, Nashville first. Founding enrollment is open today.",
     contact: "Fastest route is right here: pick your side below and I will take you straight to the page that does the job. If you would rather write to a human, the team reads hello@magpielocal.com.",
@@ -111,7 +111,7 @@ window.SIG_CONFIG = {
       {
         say: [
           "The creator visits with a code, so the visit is verified in store. Then comes the post: 1 post or reel, plus 1 story that shares the post.",
-          "48 hours is the standard. One week is the hard deadline. The visit is tracked to the post, and results land on your dashboard at day 7, 14, and 30."
+          "The Standard Visit: honest and disclosed, live at least 30 days. The visit is tracked to the post, and results land on your dashboard at day 7, 14, and 30."
         ],
         card: "track",
         chips: [
@@ -166,7 +166,7 @@ window.SIG_CONFIG = {
       },
       {
         say: [
-          "Momentum is how on-time creators get booked more. Post inside 48 hours and you earn +20 Momentum. It builds badges and priority in invites, so the creators who deliver get found first."
+          "Momentum is how on-time creators get booked more. Deliver your posts and you earn Momentum. It builds badges and priority in invites, so the creators who deliver get found first."
         ],
         card: "momentum",
         chips: [
@@ -289,7 +289,7 @@ window.SIG_CONFIG = {
     },
     momentum: function () {
       return '<div class="sigx-card sigx-momentum"><span class="sigx-momentum-big">+20</span>' +
-        '<div><b>Momentum for a post inside 48 hours</b><p>Badges and priority in invites. On-time creators get booked more.</p></div></div>';
+        '<div><b>Momentum for delivered posts</b><p>Badges and priority in invites. On-time creators get booked more.</p></div></div>';
     }
   };
 
