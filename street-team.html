@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  MAGPIE STREET TEAM — landing page, UNDER REVIEW.
+  Built 2026-12-14 on Jeff's order for his eyes only.
+  DO NOT DEPLOY, DO NOT LINK from navigation, NOT in the sitemap
+  until Jeff approves it. CTA routes to the app business door
+  with the street-team source, the concept destination from the
+  approved v6 music screens; the music signup step is a later build.
+  ============================================================ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magpie Street Team | Local Creators for Your Release and Your Shows</title>
+<meta name="description" content="Magpie Street Team puts local creators behind your music. Pick your cities, see each creator's local followers before you choose, send your offer, and get a report you can forward. For artists, independent labels, managers, promoters and venues.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles-v2.css?v=19">
+<style>
+/* Street Team landing (2026-12-14): st- scoped. Settled blue system
+   (#0E4066 / #0A2E4A / #062137), fine premium type per Jeff's ruling:
+   no display block lettering anywhere on this page. */
+.st{font-family:'Inter',-apple-system,"Helvetica Neue",Arial,sans-serif;color:#14181D;background:#fff}
+.st *{box-sizing:border-box}
+.st h1,.st h2,.st h3{font-family:'Manrope',sans-serif}
+.st p{margin:0}
+.st-sec{padding:74px 0}
+.st-sec.tint{background:#EFF5F9}
+.st-kick{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#006AFC;margin-bottom:12px;font-family:'Archivo',sans-serif}
+.st-h2{font-size:clamp(25px,3.1vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.14;color:#0B3556;margin:0 0 14px}
+.st-lede{font-size:16.5px;line-height:1.6;color:#4E5A63;max-width:640px}
+.st-grid{display:grid;gap:18px;margin-top:34px}
+.st-g3{grid-template-columns:1fr}
+.st-g4{grid-template-columns:1fr}
+@media(min-width:720px){.st-g3{grid-template-columns:repeat(3,1fr)}.st-g4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.st-g4{grid-template-columns:repeat(4,1fr)}}
+.st-card{background:#fff;border:1px solid #E3E9EE;border-radius:20px;padding:24px 22px;box-shadow:0 2px 12px rgba(11,53,86,.05)}
+.st-card h3{font-size:18px;font-weight:800;color:#0B3556;margin:0 0 8px;letter-spacing:-.01em}
+.st-card p{font-size:15px;line-height:1.58;color:#55606A}
+.st-ic{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#006AFC,#03C9AB 60%,#2FE07E);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.st-ic svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.st-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#006AFC,#03C9AB 60%,#2FE07E);color:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.st-wide{margin-top:18px;border:1.5px dashed #C4D3DE;border-radius:20px;padding:22px;display:flex;gap:18px;align-items:flex-start;background:#FBFDFE}
+.st-wide .st-ic{margin-bottom:0;flex:none}
+.st-wide h3{font-size:18px;font-weight:800;color:#0B3556;margin:0 0 6px}
+.st-wide p{font-size:15px;line-height:1.58;color:#55606A}
+.st-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(92deg,#006AFC,#03C9AB 55%,#2FE07E);color:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;letter-spacing:.01em;padding:16px 32px;border-radius:14px;text-decoration:none;box-shadow:0 14px 30px -12px rgba(0,106,252,.55);transition:transform .18s ease,box-shadow .18s ease}
+.st-btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(0,106,252,.55)}
+.st-micro{font-size:13.5px;color:#55606A;line-height:1.5}
+.st-rule{width:64px;height:5px;border-radius:3px;background:linear-gradient(92deg,#006AFC,#03C9AB 55%,#2FE07E)}
+/* hero */
+.st-hero{position:relative;display:flex;align-items:flex-end;min-height:min(90vh,780px);background:#062137;color:#fff;overflow:hidden}
+.st-hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.st-hero .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,33,55,.90) 0%,rgba(6,33,55,.62) 44%,rgba(6,33,55,.10) 76%),linear-gradient(0deg,rgba(6,33,55,.72),rgba(6,33,55,0) 46%),linear-gradient(180deg,rgba(6,33,55,.42),rgba(6,33,55,0) 26%)}
+.st-hero-in{position:relative;z-index:2;width:100%;padding-top:150px;padding-bottom:64px}
+.st-brand{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:.24em;font-size:15px;color:#fff;text-transform:uppercase}
+.st-h1{font-size:clamp(33px,4.6vw,52px);font-weight:800;line-height:1.07;letter-spacing:-.022em;color:#fff;margin:16px 0 20px;max-width:640px}
+.st-sub{font-size:clamp(16px,1.7vw,19.5px);line-height:1.58;color:rgba(255,255,255,.93);max-width:560px}
+.st-cta-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
+.st-hero .st-micro{color:rgba(255,255,255,.82);max-width:300px}
+@media(max-width:700px){
+  .st-hero{align-items:flex-start;min-height:92vh}
+  .st-hero .bgimg{object-position:50% 50%}
+  .st-hero .scrim{background:linear-gradient(180deg,rgba(6,33,55,.86) 0%,rgba(6,33,55,.55) 52%,rgba(6,33,55,.78) 100%)}
+  .st-hero-in{padding-top:118px;padding-bottom:44px}
+  .st-brand{font-size:12.5px;letter-spacing:.2em}
+  .st-cta-row{gap:14px}
+  .st-hero .st-micro{max-width:none}
+}
+/* split photo band */
+.st-split{display:grid;grid-template-columns:1fr;border-radius:26px;overflow:hidden;border:1px solid #E3E9EE;box-shadow:0 18px 44px -22px rgba(6,33,55,.28)}
+@media(min-width:900px){.st-split{grid-template-columns:1fr 1fr}}
+.st-split .ph{min-height:320px}
+.st-split .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.st-split .tx{padding:42px 38px;display:flex;flex-direction:column;justify-content:center;background:#fff}
+@media(max-width:700px){.st-split .tx{padding:30px 24px}.st-split .ph{min-height:250px}}
+/* blue band */
+.st-blue{background:linear-gradient(150deg,#0E4066,#0A2E4A 55%,#062137);border-radius:26px;padding:52px 46px;color:#fff;box-shadow:0 24px 50px -24px rgba(6,33,55,.5)}
+@media(max-width:700px){.st-blue{padding:36px 26px}}
+.st-blue .st-kick{color:#8FD8FF}
+.st-blue .st-h2{color:#fff}
+.st-blue p{font-size:16.5px;line-height:1.65;color:rgba(255,255,255,.9);max-width:760px}
+.st-blue.center{text-align:center}
+.st-blue.center p{margin:0 auto}
+.st-blue.center .st-brand{margin-bottom:14px}
+.st-blue .st-micro{color:rgba(255,255,255,.78)}
+/* who layout */
+.st-who{display:grid;grid-template-columns:1fr;gap:18px;margin-top:34px}
+@media(min-width:900px){.st-who{grid-template-columns:.9fr 1.6fr}}
+.st-who .ph{border-radius:20px;overflow:hidden;min-height:300px}
+.st-who .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.st-who .cards{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:720px){.st-who .cards{grid-template-columns:1fr 1fr}}
+
+/* v2 visual pass (2026-12-14): photo-led moments, photo strip, real app screens in phone frames */
+.st-moment{padding:0;overflow:hidden}
+.st-moment .mph{height:210px}
+.st-moment .mph img{width:100%;height:100%;object-fit:cover;display:block}
+.st-moment .mtx{padding:22px}
+.st-strip{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+@media(min-width:720px){.st-strip{grid-template-columns:repeat(3,1fr)}}
+.st-strip .sph{border-radius:20px;overflow:hidden;height:280px}
+.st-strip .sph img{width:100%;height:100%;object-fit:cover;display:block}
+.st-dash{display:grid;grid-template-columns:1fr;gap:34px;margin-top:38px;align-items:start}
+@media(min-width:900px){.st-dash{grid-template-columns:400px 1fr}}
+.st-phone{max-width:340px;margin:0 auto;background:#fff;border:1px solid #D8E2EA;border-radius:38px;padding:10px;box-shadow:0 30px 60px -28px rgba(6,33,55,.35)}
+.st-phone img{width:100%;display:block;border-radius:29px}
+.st-shot-cap{text-align:center;font-size:13.5px;color:#55606A;line-height:1.5;margin-top:16px}
+.st-steps{display:grid;gap:14px}
+.st-steps .st-card{display:flex;gap:16px;align-items:flex-start}
+.st-steps .st-num{margin-bottom:0;flex:none}
+.st-find{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+@media(min-width:900px){.st-find{grid-template-columns:1fr 400px}}
+</style>
+</head>
+<body>
+<header class="site-head over-hero">
+  <div class="wrap head-in">
+    <a href="index.html" aria-label="Magpie home"><img class="logo-img" src="assets/logo.png" alt="Magpie"></a>
+    <nav class="main-nav">
+      <a href="creators.html">For Creators</a>
+      <a href="business-audit.html">Business Audit</a>
+      <a href="businesses.html">For Businesses</a>
+      <a href="why-local.html">Why Local</a>
+      <a href="cities.html">Markets</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="creator-faq.html">FAQ</a>
+      <a href="learn/">Learn</a>
+      <a href="about.html">About</a>
+      <a href="https://app.magpielocal.com" target="_blank" rel="noopener" data-get-app>Get app</a>
+    </nav>
+    <div class="head-actions">
+      <a class="head-audit" href="ai-visibility-audit.html">Audit Your Brand</a>
+      <a class="btn btn-small head-cta" href="#apply">Apply Now</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg class="nt-b" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="nt-x" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mn-profile" type="button" aria-label="Ask Maggie">
+      <img src="assets/maggie-logo/curious.jpg" alt="" width="54" height="54">
+      <span class="mn-profile-txt"><b>Maggie</b><i>Your Magpie guide · ask me anything</i></span>
+      <span class="mn-profile-go" aria-hidden="true">&rarr;</span>
+    </button>
+    <nav class="wrap" aria-label="Mobile">
+      <a class="mn-link" href="creators.html">Creators <span>&rarr;</span></a>
+      <a class="mn-link" href="business-audit.html">Business Audit <span>&rarr;</span></a>
+      <a class="mn-link" href="businesses.html">Businesses <span>&rarr;</span></a>
+      <a class="mn-link" href="why-local.html">Why Local <span>&rarr;</span></a>
+      <a class="mn-link" href="cities.html">Markets <span>&rarr;</span></a>
+      <a class="mn-link" href="pricing.html">Pricing <span>&rarr;</span></a>
+      <a class="mn-link" href="creator-faq.html">FAQ <span>&rarr;</span></a>
+      <a class="mn-link" href="learn/">Learn <span>&rarr;</span></a>
+      <a class="mn-link" href="about.html">About <span>&rarr;</span></a>
+      <a class="mn-link" href="https://app.magpielocal.com" target="_blank" rel="noopener" data-get-app>Get app <span>&rarr;</span></a>
+      <a class="mn-link" href="ai-visibility-audit.html">Audit Your Brand <span>&rarr;</span></a>
+        <a class="mn-link mn-signin" href="https://app.magpielocal.com">Sign in</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="st">
+
+  <!-- ================= HERO ================= -->
+  <section class="st-hero">
+    <picture>
+      <source media="(max-width:700px)" srcset="assets/photos/street-team-hero-mobile.jpg">
+      <img class="bgimg" src="assets/photos/street-team-hero.jpg" alt="A singer at the keyboard, gripping the mic under blue stage light">
+    </picture>
+    <div class="scrim"></div>
+    <div class="wrap st-hero-in">
+      <div class="st-brand">Magpie Street Team</div>
+      <h1 class="st-h1">Your song. Their city.</h1>
+      <div class="st-rule"></div>
+      <p class="st-sub" style="margin-top:20px">Local creators post about your release and your shows, in the cities you choose. You see how many of their followers actually live there before you book anyone.</p>
+      <div class="st-cta-row">
+        <a class="st-btn" href="https://app.magpielocal.com/?src=street-team">Start a music campaign</a>
+        <span class="st-micro"><strong>Your first campaign is free.</strong> You still pay or comp the creator.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHEN MUSIC NEEDS A PUSH ================= -->
+  <section class="st-sec">
+    <div class="wrap">
+      <div class="st-kick">When music needs a push</div>
+      <h2 class="st-h2">Three moments, one street team.</h2>
+      <p class="st-lede">Music moves on dates. A release lands, tickets go on sale, the show happens. Magpie Street Team puts local creators on all three.</p>
+      <div class="st-grid st-g3">
+        <div class="st-card st-moment">
+          <div class="mph"><img src="assets/photos/street-team-release.jpg" alt="A singer in silhouette at the microphone on a dark stage"></div>
+          <div class="mtx">
+          <h3>A release</h3>
+          <p>The week your song lands, creators in the cities you picked post about it while it is still new, to followers who live there.</p>
+          </div>
+        </div>
+        <div class="st-card st-moment">
+          <div class="mph"><img src="assets/photos/street-team-onsale.jpg" alt="A singer performing to the crowd under red stage lights"></div>
+          <div class="mtx">
+          <h3>An on-sale</h3>
+          <p>Tickets go on sale and the posts go up in the same week, aimed at people close enough to actually buy one.</p>
+          </div>
+        </div>
+        <div class="st-card st-moment">
+          <div class="mph"><img src="assets/photos/street-team-show.jpg" alt="A soul singer in a fedora at a vintage microphone, with the drummer behind him"></div>
+          <div class="mtx">
+          <h3>A show night</h3>
+          <p>Creators come to the show, post the night as it happens, and their posts keep working long after the room empties.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="st-sec tint">
+    <div class="wrap">
+      <div class="st-kick">How it works</div>
+      <h2 class="st-h2">Run it like a tour.</h2>
+      <p class="st-lede">Pick the cities the way you route a run of shows. Everything after that is choosing people and sending offers.</p>
+      <div class="st-dash">
+        <div>
+          <div class="st-phone"><img src="assets/photos/street-team-dashboard.jpg" alt="The Magpie Street Team artist home screen, showing upcoming release, show and merch dates and the tour route"></div>
+          <p class="st-shot-cap">Your home screen. Your dates and your tour, up front.</p>
+        </div>
+        <div class="st-steps">
+        <div class="st-card">
+          <div class="st-num">1</div>
+          <div><h3>Pick your cities</h3>
+          <p>Your release, your on-sale, your routing. Choose the cities and the dates, one campaign at a time.</p></div>
+        </div>
+        <div class="st-card">
+          <div class="st-num">2</div>
+          <div><h3>See local first</h3>
+          <p>Every creator shows how many of their followers live in that city before you choose. Local numbers come first, totals second.</p></div>
+        </div>
+        <div class="st-card">
+          <div class="st-num">3</div>
+          <div><h3>Send your offer</h3>
+          <p>A paid post, tickets, backstage, a giveaway, or an idea of your own. Each creator accepts or passes, every time.</p></div>
+        </div>
+        <div class="st-card">
+          <div class="st-num">4</div>
+          <div><h3>Get the report</h3>
+          <p>Every post, link, and result lands in one report, written so you can forward it to your label, your team, or your partners.</p></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WAYS TO PAY ================= -->
+  <section class="st-sec">
+    <div class="wrap">
+      <div class="st-kick">Ways to pay a creator</div>
+      <h2 class="st-h2">Pay in money, or pay in the night.</h2>
+      <p class="st-lede">Four ways most campaigns start. None of them is a fixed menu.</p>
+      <div class="st-grid st-g4">
+        <div class="st-card">
+          <div class="st-ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></div>
+          <h3>Paid post</h3>
+          <p>Their listed rate. They keep 97%, and one 90-day license is included.</p>
+        </div>
+        <div class="st-card">
+          <div class="st-ic"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2.8 2.8 0 0 0 0 5.6V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2.8 2.8 0 0 0 0-5.6V8z"/><path d="M13.5 7.5v1.8M13.5 11v2M13.5 14.7v1.8"/></svg></div>
+          <h3>Tickets to your show</h3>
+          <p>Just tickets to your show for them to post about.</p>
+        </div>
+        <div class="st-card">
+          <div class="st-ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></div>
+          <h3>Backstage</h3>
+          <p>Soundcheck, the meet and greet, the night followers dream about, where the night allows.</p>
+        </div>
+        <div class="st-card">
+          <div class="st-ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="4"/><path d="M6 14v6h12v-6M12 10v10M12 10c-4 0-5.2-1.2-5.2-2.6C6.8 5.9 8 5 9.2 5c1.7 0 2.8 2.2 2.8 5zm0 0c4 0 5.2-1.2 5.2-2.6C17.2 5.9 16 5 14.8 5 13.1 5 12 7.2 12 10z"/></svg></div>
+          <h3>A pair to give away</h3>
+          <p>An extra pair for their followers. Their post helps fill the room.</p>
+        </div>
+      </div>
+      <div class="st-wide">
+        <div class="st-ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div>
+          <h3>Or offer something of your own</h3>
+          <p>Merch, studio time, a feature, a first listen. These four are only examples. Offer whatever you want, the same way any business on Magpie can.</p>
+        </div>
+      </div>
+      <div class="st-strip">
+        <div class="sph"><img src="assets/photos/street-team-strip-1.jpg" alt="A singer under a single spotlight, reaching toward the crowd"></div>
+        <div class="sph"><img src="assets/photos/street-team-strip-2.jpg" alt="A concert crowd with hands raised under blue stage lights"></div>
+        <div class="sph"><img src="assets/photos/street-team-strip-3.jpg" alt="Close up of a soul singer belting into a vintage microphone under red light"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE MATCH ================= -->
+  <section class="st-sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="st-split">
+        <div class="tx">
+          <div class="st-kick">The match</div>
+          <h2 class="st-h2">Matched on musical taste.</h2>
+          <p style="font-size:16px;line-height:1.65;color:#4E5A63">Magpie matches on musical taste as well, so the creators you find fit your sound, not just your city. You see their local following on the card before you choose.</p>
+        </div>
+        <div class="ph"><img src="assets/photos/street-team-soul.jpg" alt="A singer in a red dress at a vintage microphone, eyes closed mid-song"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHOOSING CREATORS ================= -->
+  <section class="st-sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="st-find">
+        <div>
+          <div class="st-kick">Choosing creators</div>
+          <h2 class="st-h2">See local first.</h2>
+          <p class="st-lede">Every creator shows how many of their followers live in that city before you choose. Local numbers come first, totals second.</p>
+        </div>
+        <div>
+          <div class="st-phone"><img src="assets/photos/street-team-find.jpg" alt="The Magpie Street Team find creators screen for Nashville, showing each creator's local followers before you choose"></div>
+          <p class="st-shot-cap">Pick your city, see the local numbers, send the offers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVATION ================= -->
+  <section class="st-sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="st-blue">
+        <div class="st-kick">Built around your dates</div>
+        <h2 class="st-h2">Every city on your route is in play.</h2>
+        <p>Pick the cities your tour is hitting and run the campaign there. Release week, on-sale day, show night: your dates set the map.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO IT IS FOR ================= -->
+  <section class="st-sec" style="padding-top:6px">
+    <div class="wrap">
+      <div class="st-kick">Who it is for</div>
+      <h2 class="st-h2">Built for the people who move music.</h2>
+      <div class="st-who">
+        <div class="ph"><img src="assets/photos/street-team-singer.jpg" alt="A singer with a guitar on stage, eyes closed in pink stage haze"></div>
+        <div class="cards">
+          <div class="st-card">
+            <h3>Artists</h3>
+            <p>Your next release and your next run of shows, promoted by creators whose followers live where you are playing.</p>
+          </div>
+          <div class="st-card">
+            <h3>Independent labels</h3>
+            <p>One way to put local weight behind every release on the roster, city by city, without building a street team from scratch each time.</p>
+          </div>
+          <div class="st-card">
+            <h3>Managers</h3>
+            <p>Run creator campaigns for every artist you manage from one account, and forward the reports to whoever asks.</p>
+          </div>
+          <div class="st-card">
+            <h3>Promoters &amp; venues</h3>
+            <p>Fill the room with posts from people whose followers live near it, in the weeks before the show, not the night of.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="st-sec" id="apply" style="padding-top:6px">
+    <div class="wrap">
+      <div class="st-blue center">
+        <div class="st-brand">Magpie Street Team</div>
+        <h2 class="st-h2" style="font-size:clamp(26px,3.4vw,36px)">Put local voices behind your next release.</h2>
+        <p>Pick the city. See local first. Watch it land.</p>
+        <div style="margin-top:28px"><a class="st-btn" href="https://app.magpielocal.com/?src=street-team">Start a music campaign</a></div>
+        <p class="st-micro" style="margin-top:18px"><strong>Your first campaign is free.</strong> You still pay or comp the creator.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html"><img class="logo-img" src="assets/logo.png" alt="Magpie"></a>
+        <p class="foot-tag">Local creator marketing, city by city. Real locals. Real posts. Real walk-ins.</p>
+        <div class="social-bar">
+          <a href="https://www.instagram.com/magpielocal" target="_blank" rel="noopener" aria-label="Magpie on Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+          <a href="https://www.threads.net/@magpielocal" target="_blank" rel="noopener" aria-label="Magpie on Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
+          <a href="https://www.facebook.com/magpielocal" target="_blank" rel="noopener" aria-label="Magpie on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+          <a href="https://www.linkedin.com/company/magpielocal" target="_blank" rel="noopener" aria-label="Magpie on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://www.tiktok.com/@magpielocal" target="_blank" rel="noopener" aria-label="Magpie on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+          <a href="https://www.pinterest.com/magpielocal" target="_blank" rel="noopener" aria-label="Magpie on Pinterest"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.367 18.62.001 12.017.001L12.017 0z"/></svg></a>
+        </div>
+        <div class="foot-app">
+          <p class="foot-app-line">Get the Magpie app</p>
+          <a class="app-badge" href="https://apps.apple.com/app/magpie-local/id6837488886" target="_blank" rel="noopener" aria-label="Download Magpie on the App Store"><img src="assets/app-store-badge-white.svg" alt="Download on the App Store" width="120" height="40" loading="lazy"></a><a class="app-badge" href="https://play.google.com/store/apps/details?id=com.magpielocal.app" target="_blank" rel="noopener" aria-label="Get Magpie on Google Play"><img class="gp-img" src="assets/google-play-badge.png" alt="Get it on Google Play" width="103" height="40" loading="lazy"></a>
+        </div>
+      </div>
+      <div>
+        <p class="foot-h">Platform</p>
+        <ul>
+          <li><a href="creators.html">For Creators</a></li>
+          <li><a href="businesses.html">For Businesses</a></li>
+          <li><a href="partners.html">Media Partners</a></li>
+          <li><a href="why-local.html">Why Local Creators</a></li>
+          <li><a href="about.html">About Magpie</a></li>
+          <li><a href="alternatives.html">Platform comparison</a></li>
+          <li><a href="learn/">Learn: guides &amp; how-tos</a></li>
+          <li><a href="negocios.html">Para negocios en español</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Founding Markets</p>
+        <ul>
+          <li><a href="cities.html#united-states">United States</a></li>
+          <li><a href="cities.html#united-kingdom">United Kingdom · London, Manchester</a></li>
+          <li>Canada · Toronto, Montreal</li>
+          <li>France · Spain · Portugal</li>
+          <li>UAE · Dubai</li>
+          <li><a href="cities.html">All founding markets</a></li>
+          <li><a href="local-list.html">The Local List</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot-h">Connect</p>
+        <ul>
+          <li><a href="mailto:hello@magpielocal.com">hello@magpielocal.com</a></li>
+          <li><a href="https://www.instagram.com/magpielocal" target="_blank" rel="noopener">Instagram · @magpielocal</a></li>
+          <li><a href="https://www.tiktok.com/@magpielocal" target="_blank" rel="noopener">TikTok · @magpielocal</a></li>
+          <li><a href="https://www.facebook.com/magpielocal" target="_blank" rel="noopener">Facebook · Magpie</a></li>
+          <li><a href="https://www.linkedin.com/company/magpielocal" target="_blank" rel="noopener">LinkedIn · Magpie</a></li>
+          <li><a href="https://www.pinterest.com/magpielocal" target="_blank" rel="noopener">Pinterest · @magpielocal</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Magpie. All rights reserved.</span>
+      <span>A product of <a href="https://xmedium.co">Extra Medium</a></span>
+      <span>Founding creators forming now, sign up in your city</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="credits.html">Credits</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js?v=8"></script>
+<script src="assets/get-app.js?v=1" defer></script>
+<script>
+(function(){
+  var head = document.querySelector('.site-head.over-hero');
+  if (head) {
+    var onScrollHead = function(){ head.classList.toggle('scrolled', window.scrollY > 30); };
+    window.addEventListener('scroll', onScrollHead, { passive: true });
+    onScrollHead();
+  }
+})();
+</script>
+</body>
+</html>
