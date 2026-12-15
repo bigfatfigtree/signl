@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ESH Médias × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  /* header */
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  /* headline */
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  /* video */
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  /* section labels */
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  /* deal */
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  /* money flow */
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  /* market money */
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  /* how it works */
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  /* momentum */
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  /* close */
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+  /* placeband: recipient logo + place photo (Very Customized standard, 2026-12-14) */
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-photo{ width:100%; height:210px; object-fit:cover; display:block; }
+  .placeband .pb-row{ display:flex; align-items:center; justify-content:center; padding:16px 18px 8px; }
+  .placeband .pb-row.only{ padding:20px 18px; }
+  .placeband .pb-logo{ max-height:44px; max-width:220px; width:auto; height:auto; display:block; }
+  .placeband .pb-logo.on-dark{ background:#101418; border-radius:10px; padding:10px 16px; max-height:64px; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:2px 18px 16px; line-height:1.5; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">ESH Médias <span class="x">×</span> Magpie</div>
+    <div class="private">Une page privée, réalisée pour <b>ESH Médias</b>.</div>
+    <div class="rule"></div>
+  </header>
+  <section class="placeband">
+    <div class="pb-row only"><img class="pb-logo" src="partner-assets/eshmedias-logo.png" alt="ESH Médias logo"></div>
+  </section>
+
+  <section class="headline">
+    <div class="kicker">La Suisse romande, un seul partenaire</div>
+    <h1>Neuchâtel, le Valais et la Côte lisent ESH Médias.<br><span class="grad">Voici le marché local que le groupe peut détenir ensuite.</span></h1>
+    <p class="sub">ESH Médias est le principal groupe média indépendant de Suisse romande : ArcInfo à Neuchâtel, Le Nouvelliste en Valais, La Côte, Le Nord Vaudois et d'autres titres régionaux, avec une participation principale dans Rhône FM et sa propre régie locale, Impactmédias, qui vend chaque jour aux entreprises de la région. Magpie est la place de marché locale des créateurs, et elle fonctionne exactement sur ce que le groupe possède déjà : des noms locaux de confiance et des équipes qui vendent sur place.</p>
+  </section>
+
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Voir la plateforme en vrai</span><span class="d">3 minutes</span></div>
+  </section>
+
+  <div class="seclabel">L'Accord</div>
+
+  <section class="zerocard">
+    <div class="zero">CHF 0</div>
+    <div class="zt">Ce que paie ESH Médias</div>
+    <div class="zs">Aucun frais initial. Aucun frais mensuel. Aucun coût d'aucune sorte.<br>Le seul argent qui circule, ce sont les abonnements payés par les entreprises.</div>
+  </section>
+
+  <section class="flow">
+    <div class="step">Les entreprises locales paient des abonnements</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">pour ESH Médias</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">pour Magpie</div></div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">de chaque franc Magpie en Suisse romande</div>
+      <div class="note">Y compris les entreprises qui s'inscrivent directement auprès de Magpie. Si c'est gagné dans les marchés d'ESH Médias, le groupe en reçoit sa part. ESH Médias détient le marché avec nous, en exclusivité.</div>
+    </div>
+    <div class="card">
+      <div class="big">Votre part</div>
+      <div class="lbl">Promotion et une équipe commerciale locale</div>
+      <div class="note">La promotion sur les titres et les supports du groupe, et ses équipes, dont Impactmédias, qui proposent Magpie à côté des autres offres qu'elles vendent déjà aux entreprises locales.</div>
+    </div>
+  </div>
+
+  <div class="seclabel">L'Argent des Créateurs</div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">CHF 6,12 milliards</div>
+    <div class="lbl" style="font-size:15.5px;">de pression publicitaire totale en Suisse en 2024</div>
+    <div class="note">Dont CHF 2,1 milliards pour la publicité digitale, en hausse de 4,6 pour cent. Les marques déplacent de vrais budgets vers le digital et les créateurs, et presque rien de tout cela n'est organisé pour les entreprises locales.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">185 000+</div>
+      <div class="lbl">lecteurs print chaque jour pour les quotidiens du groupe</div>
+      <div class="note">Et environ 190 000 visiteurs par jour sur le digital et les applications, soit plus de 2 millions de visites par semaine, selon les chiffres du groupe lui-même.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">113 124</div>
+      <div class="lbl">établissements dans le canton de Vaud, le Valais et le canton de Neuchâtel</div>
+      <div class="note">Selon STATENT 2023 : 66 791 établissements dans le canton de Vaud, 32 000 en Valais et 14 333 dans le canton de Neuchâtel. C'est le parc d'annonceurs locaux que les titres du groupe touchent chaque jour.</div>
+    </div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Et le public écoute déjà les créateurs</div>
+    <div class="note" style="font-size:13.5px;">La demande est prouvée dans le monde entier. Ce que les entreprises locales n'ont jamais eu, c'est une voie d'accès simple et locale, vendue par un nom auquel elles font déjà confiance.</div>
+  </div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">CHF 199 / CHF 349 / CHF 699</div>
+    <div class="lbl" style="font-size:15.5px;">Ce qu'une entreprise paie, par mois</div>
+    <div class="note">Trois formules mensuelles au choix pour une entreprise locale : les prix fondateurs de CHF 199, CHF 349 et CHF 699. Ce prix est l'abonnement de l'entreprise, jamais un coût pour le partenaire. ESH Médias ne paie rien et perçoit 65 pour cent de chaque franc.</div>
+  </div>
+
+  <section class="model">
+    <div class="mt">Ce que cela pourrait signifier pour ESH Médias</div>
+    <div class="rung">
+      <div class="rungtag">Le point de départ, une région</div>
+      <div class="mrow"><span class="mk">Entreprises locales sur Magpie dans une région</span><span class="mv">150</span></div>
+      <div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">CHF 250</span></div>
+      <div class="mrow"><span class="mk">Revenus de Magpie dans cette région, par an</span><span class="mv">CHF 450 000</span></div>
+      <div class="mtotal"><div class="n">CHF 292 500</div><div class="w">par an pour ESH Médias, avec votre part de 65 pour cent</div></div>
+      <div class="mshare">La même forme dans chaque région que le groupe ouvre avec nous, une région à la fois</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Le niveau suivant, une région</div>
+      <div class="mrow"><span class="mk">Entreprises locales sur Magpie dans une région</span><span class="mv">400</span></div>
+      <div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">CHF 250</span></div>
+      <div class="mrow"><span class="mk">Revenus de Magpie dans cette région, par an</span><span class="mv">CHF 1 200 000</span></div>
+      <div class="mtotal"><div class="n">CHF 780 000</div><div class="w">par an pour ESH Médias, avec votre part de 65 pour cent</div></div>
+      <div class="mshare"><span class="sp">65%</span> de chaque franc Magpie dans chaque région ouverte, inscriptions directes comprises</div>
+    </div>
+    <div class="mdisc">Modèle illustratif, et non une promesse. Les hypothèses sont les lignes ci-dessus. Les chiffres réels dépendent de la vitesse à laquelle les équipes vendront, et ils grandissent avec chaque entreprise ajoutée.</div>
+  </section>
+
+  <div class="seclabel">Dans Toute la Suisse Romande du Groupe</div>
+
+  <section class="model">
+    <div class="mt">Le même point de départ, additionné sur les régions du groupe</div>
+    <div style="font-size:13.5px; color:#aeb9c4; line-height:1.6; text-align:center; margin-top:12px;">Le point de départ demande peu à chaque région : 150 entreprises par région. Les estimations ci-dessous gardent exactement ce même point de départ pour chaque région.</div>
+    <div class="rung">
+      <div class="rungtag">Estimation, deux régions ouvertes</div>
+      <div class="mrow"><span class="mk">Régions ouvertes</span><span class="mv">2</span></div>
+      <div class="mrow"><span class="mk">Entreprises par région, le point de départ</span><span class="mv">150</span></div>
+      <div class="mrow"><span class="mk">Revenus de Magpie, par an</span><span class="mv">CHF 900 000</span></div>
+      <div class="mtotal"><div class="n">CHF 585 000</div><div class="w">par an pour ESH Médias sur deux régions, avec votre part de 65 pour cent</div></div>
+      <div class="mshare">Chaque phase tient debout toute seule, et le groupe décide jusqu'où elle va.</div>
+    </div>
+    <div class="rung">
+      <div class="rungtag">Estimation, trois régions ouvertes</div>
+      <div class="mrow"><span class="mk">Régions ouvertes</span><span class="mv">3</span></div>
+      <div class="mrow"><span class="mk">Entreprises par région, le point de départ</span><span class="mv">150</span></div>
+      <div class="mrow"><span class="mk">Revenus de Magpie, par an</span><span class="mv">CHF 1 350 000</span></div>
+      <div class="mtotal"><div class="n">CHF 877 500</div><div class="w">par an pour ESH Médias sur trois régions, avec votre part de 65 pour cent</div></div>
+      <div class="mshare">Chaque phase tient debout toute seule, et le groupe décide jusqu'où elle va.</div>
+    </div>
+    <div class="mdisc">Estimations illustratives, et non des promesses. Méthode : chaque région reprend les mêmes hypothèses que le modèle ci-dessus, 150 entreprises à CHF 250 en moyenne par mois. Aucune de ces estimations n'utilise le niveau supérieur par région.</div>
+  </section>
+
+  <div class="src">Sources : ESH Médias, site du groupe, 2026 (plus de 185 000 lecteurs print, environ 190 000 visiteurs par jour, plus de 2 millions de visites par semaine). Media Focus, résumé annuel 2024 (pression publicitaire totale de CHF 6,12 milliards en Suisse en 2024, dont CHF 2,1 milliards pour le digital, en hausse de 4,6 pour cent). Office fédéral de la statistique, STATENT 2023 (66 791 établissements dans le canton de Vaud, 32 000 en Valais, 14 333 dans le canton de Neuchâtel).</div>
+
+  <div class="seclabel">Pourquoi les Entreprises Locales Restent à l'Écart</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">L'argent des créateurs est organisé pour les marques nationales</div>
+    <div class="note" style="font-size:13.5px;">Cet argent est organisé pour des marques nationales qui travaillent avec de grands créateurs, via des agences et des plateformes. Une entreprise locale ne peut pas y accéder. Les tarifs sont fixés au nombre d'abonnés, sans aucun chiffre pour sa propre ville. Une entreprise avec un seul établissement paie un influenceur national dont les abonnés sont éparpillés partout, avec seulement une poignée près de chez elle. Elle ne peut ni trouver ni évaluer les créateurs qui vivent là. Elle n'a ni le personnel ni le temps de mener elle-même un marketing de créateurs. Et les droits d'utilisation sont un casse-tête juridique. La part des dépenses marketing qui croît le plus vite passe tout simplement à côté des entreprises locales.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">ESH Médias détient déjà la relation</div>
+    <div class="note" style="font-size:13.5px;">ESH Médias détient déjà la confiance et les relations commerciales avec exactement ces entreprises, par ses titres et par Impactmédias. Magpie est le produit que ses équipes peuvent enfin leur vendre : un abonnement mensuel pour chaque annonceur local que le groupe sert déjà, récurrent, avec la part de 65 pour cent d'ESH Médias. L'argent du marketing local continue de travailler en Suisse romande, au lieu de fuir vers les plateformes mondiales. Les créateurs de Magpie sont locaux, et chaque créateur montre quelle part de son audience vit réellement dans sa région, avant que l'entreprise choisisse. Ils sont classés sur cette portée locale, et non sur leur nombre total d'abonnés, donc une entreprise réserve une personne dont les abonnés sont des voisins qui peuvent réellement entrer chez elle. Pour la première fois, les entreprises locales disposent d'une voie d'accès qui fonctionne vraiment pour elles, et en Suisse romande, elle n'existe qu'à travers ESH Médias.</div>
+  </div>
+
+  <div class="seclabel">Comment Ça Marche</div>
+
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt">
+    <div class="lbl">L'entreprise voit de vrais chiffres locaux</div>
+    <div class="note">Chaque créateur montre combien de ses abonnés vivent réellement à proximité, avant que l'entreprise choisisse qui que ce soit. La portée locale d'abord, le nombre d'abonnés ensuite.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt">
+    <div class="lbl">Elle réserve un créateur</div>
+    <div class="note">Le créateur se rend sur place, vit l'entreprise comme un client et publie pour l'audience locale qui le suit.</div>
+  </div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt">
+    <div class="lbl">Elle obtient un retour qu'elle peut vraiment mesurer</div>
+    <div class="note">Un rapport simple : les publications, la portée et les clients comptés à partir d'elles. Jugé sur des chiffres, pas sur des promesses.</div>
+  </div></div>
+
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratuit</div>
+    <div class="lbl" style="font-size:15.5px;">La première campagne de l'entreprise</div>
+    <div class="note">L'entreprise continue d'inviter ou de payer le créateur. Magpie ne prend rien sur la première.</div>
+  </div>
+
+  <div class="seclabel">Qui Est Derrière Magpie</div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Fondateur</div>
+    <div class="note" style="font-size:13.5px;">Jeff dirige la stratégie digitale d'entreprises de médias depuis plus de 12 ans. Il a lancé trois startups à lui et travaillé avec des entreprises du Fortune 100 et des influenceurs mondiaux. Magpie se situe à l'intersection de tout cela : le business des médias, le business des créateurs et le business local.</div>
+  </div>
+
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Comment fonctionne le modèle de partenariat</div>
+    <div class="note" style="font-size:13.5px;">Magpie ouvre un marché à la fois, avec un seul partenaire média par marché. Le partenaire ne paie rien et perçoit 65 pour cent de chaque franc Magpie dans ses marchés, y compris les entreprises qui s'inscrivent directement. La part du partenaire, c'est la promotion sur ses propres supports et son équipe commerciale qui propose Magpie à côté des autres offres qu'elle vend. C'est un partage de revenus, pas un achat, et le partenaire peut le faire grandir marché par marché.</div>
+  </div>
+
+  <div class="card wide"><div class="note" style="font-size:13.5px;">La plateforme fonctionne déjà en francs suisses, donc ESH Médias n'a aucune localisation à financer.</div></div>
+
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Des créateurs nous rejoignent chaque jour</div>
+    <div class="s">Lancement ville par ville, pays par pays <span class="dot">•</span> un partenaire média par marché</div>
+  </section>
+
+  <section class="close">
+    <h2>Cette page a été réalisée pour ESH Médias.<br>La place de la Suisse romande est pour un seul partenaire.</h2>
+    <p>Si le format vous intéresse, le dossier complet est rédigé et prêt à être envoyé. Envoyez simplement un e-mail et il est à vous.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Envoyer un e-mail</a>
+  </section>
+
+  <div class="signoff">Un partenaire média pour chaque marché ou pays</div>
+
+  <div class="foot">Magpie est basé à Virginia Beach et se lance dans des villes et des pays du monde entier.<br>Cette page est privée et non référencée.</div>
+
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
