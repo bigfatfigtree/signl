@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brugmedia × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+/* placeband: recipient logo + place photo (Very Customized standard, 2026-12-14) */
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-photo{ width:100%; height:210px; object-fit:cover; display:block; }
+  .placeband .pb-row{ display:flex; align-items:center; justify-content:center; padding:16px 18px 8px; }
+  .placeband .pb-row.only{ padding:20px 18px; }
+  .placeband .pb-logo{ max-height:44px; max-width:220px; width:auto; height:auto; display:block; }
+  .placeband .pb-logo.on-dark{ background:#101418; border-radius:10px; padding:10px 16px; max-height:64px; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:2px 18px 16px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Brugmedia <span class="x">×</span> Magpie</div>
+    <div class="private">Een privépagina, gemaakt voor <b>Brugmedia</b>.</div>
+    <div class="rule"></div>
+  </header>
+  <section class="placeband">
+    <div class="pb-row only"><img class="pb-logo" src="partner-assets/brugmedia-logo.svg" alt="Brugmedia logo"></div>
+  </section>
+  <section class="headline">
+    <div class="kicker">Kampen en de regio, één partner</div>
+    <h1>Dertien lokale titels, één eigenaar.<br><span class="grad">Dit is de lokale markt die Brugmedia erna kan bezitten.</span></h1>
+    <p class="sub">Brugmedia is een onafhankelijke uitgeverij en een marketingbureau in Kampen, geleid door de eigenaar: 13 lokale titels, waaronder De Brug, De Swollenaer en de Regiobode titels, met een gezamenlijke oplage van ongeveer 250.000, een eigen verspreiding en media adviseurs per titel. Magpie is de lokale creatormarktplaats, en die draait precies op wat Brugmedia al heeft: lokale namen die de regio vertrouwt en een verkoopteam dat elke titel kent.</p>
+  </section>
+  <section class="videocard">
+    <video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video>
+    <div class="videocap"><span class="t">Zie het platform in werking</span><span class="d">3 minutes</span></div>
+  </section>
+  <div class="watchlink">Altijd te zien op <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">De Deal</div>
+  <section class="zerocard">
+    <div class="zero">0 €</div>
+    <div class="zt">Wat Brugmedia betaalt</div>
+    <div class="zs">Geen startkosten. Geen maandelijkse kosten. Geen kosten van welke aard dan ook.<br>Het enige geld dat beweegt, zijn de abonnementen die bedrijven betalen.</div>
+  </section>
+  <section class="flow">
+    <div class="step">Lokale bedrijven betalen abonnementen</div>
+    <div class="arrow">↓</div>
+    <div class="split">
+      <div class="a"><div class="n">65%</div><div class="w">naar Brugmedia</div></div>
+      <div class="b"><div class="n">35%</div><div class="w">naar Magpie</div></div>
+    </div>
+  </section>
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">65%</div>
+      <div class="lbl">van elke euro van Magpie in Kampen en de regio van Brugmedia</div>
+      <div class="note">Inclusief bedrijven die zich rechtstreeks bij Magpie aanmelden. Als het in Kampen en de regio van Brugmedia wordt verdiend, deelt Brugmedia erin mee. Brugmedia bezit de markt samen met ons, exclusief.</div>
+    </div>
+    <div class="card">
+      <div class="big">Jullie deel</div>
+      <div class="lbl">Promotie en een verkoopteam dat de markt kent</div>
+      <div class="note">Promotie in de 13 titels van Brugmedia en op hun nieuwssites, en de media adviseurs bieden Magpie aan naast de andere mediaproducten die zij verkopen.</div>
+    </div>
+  </div>
+  <div class="seclabel">Het Geld in Creators</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:52px;">€6,7 mrd</div>
+    <div class="lbl" style="font-size:15.5px;">Nederlandse reclamemarkt in 2024</div>
+    <div class="note">Volgens VIA en Deloitte groeide de Nederlandse reclamemarkt in 2024 met 9,5 procent naar 6,7 miljard euro, waarvan ruim 4 miljard euro digitaal. Bijna niets ervan is georganiseerd voor een bedrijf met één vestiging in Kampen, Zwolle of de plaatsen daartussen.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="big grad">250.000</div>
+      <div class="lbl">gezamenlijke oplage van de 13 titels</div>
+      <div class="note">Van De Brug in Kampen tot De Swollenaer in Zwolle en de Regiobode titels, huis aan huis verspreid door een eigen organisatie.</div>
+    </div>
+    <div class="card">
+      <div class="big grad">13</div>
+      <div class="lbl">lokale titels onder één eigenaar</div>
+      <div class="note">Elke titel heeft zijn eigen media adviseurs en zijn eigen lokale adverteerders. Dat is precies het netwerk waar Magpie op draait.</div>
+    </div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">En het publiek luistert al naar creators</div>
+    <div class="note" style="font-size:13.5px;">Creators bepalen steeds meer waar consumenten eten, winkelen en uitgaan. Wat lokale bedrijven nooit hebben gehad, is een eenvoudige, lokale ingang, verkocht door een naam die ze al vertrouwen.</div>
+  </div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:34px;">€ 183 / € 321 / € 643</div>
+    <div class="lbl" style="font-size:15.5px;">Wat een bedrijf betaalt, per maand</div>
+    <div class="note">Drie maandelijkse formules waaruit een bedrijf kan kiezen, omgerekend van de oprichtersprijzen van 199, 349 en 699 dollar tegen 0,92 euro per dollar. Die prijs is het abonnement van het bedrijf, nooit een kost voor de partner. Brugmedia betaalt niets en ontvangt 65 procent van elke euro.</div>
+  </div>
+  <section class="model">
+    <div class="mt">Wat dit voor Brugmedia zou kunnen betekenen</div>
+    <div class="rung"><div class="rungtag">Het startpunt</div>
+      <div class="mrow"><span class="mk">Lokale bedrijven op Magpie in Kampen en de regio van Brugmedia</span><span class="mv">100</span></div>
+      <div class="mrow"><span class="mk">Gemiddeld abonnement, per maand</span><span class="mv">€ 250</span></div>
+      <div class="mrow"><span class="mk">Omzet van Magpie in Kampen en de regio van Brugmedia, per jaar</span><span class="mv">€ 300.000</span></div>
+      <div class="mtotal"><div class="n">€ 195.000</div><div class="w">per jaar naar de partner, tegen uw aandeel van 65 procent</div></div></div><div class="rung"><div class="rungtag">De volgende trede</div>
+      <div class="mrow"><span class="mk">Lokale bedrijven op Magpie in Kampen en de regio van Brugmedia</span><span class="mv">300</span></div>
+      <div class="mrow"><span class="mk">Gemiddeld abonnement, per maand</span><span class="mv">€ 250</span></div>
+      <div class="mrow"><span class="mk">Omzet van Magpie in Kampen en de regio van Brugmedia, per jaar</span><span class="mv">€ 900.000</span></div>
+      <div class="mtotal"><div class="n">€ 585.000</div><div class="w">per jaar naar de partner, tegen uw aandeel van 65 procent</div></div></div>
+    <div class="mdisc">Illustratief model, geen belofte. De aannames zijn de regels hierboven: een gemiddeld abonnement van € 250 per maand, tussen de gepubliceerde formules van € 183, € 321 en € 643, en de verdeling 65/35. De werkelijke cijfers hangen af van hoe snel u verkoopt, en ze groeien met elk bedrijf dat erbij komt.</div>
+  </section>
+  <div class="src">Bronnen: VIA en Deloitte, Digital Advertising Spend Study 2024, april 2025 (Nederlandse reclamemarkt van 6,7 miljard euro in 2024, digitale bestedingen van ruim 4 miljard euro). Brugmedia, bedrijfssite 2026: 13 lokale titels, gezamenlijke oplage van ongeveer 250.000, eigen verspreiding, media adviseurs per titel.</div>
+  <div class="seclabel">Waarom Lokale Bedrijven Buiten de Boot Vallen</div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Het creatogeld is georganiseerd voor nationale merken</div>
+    <div class="note" style="font-size:13.5px;">Influencer marketing wordt gedomineerd door nationale merken die met grote creators werken, via bureaus en platformen. Een lokaal bedrijf kan daar niet inkopen. Deals worden geprijsd op aantallen volgers, zonder cijfers voor de eigen stad. Een bedrijf met één vestiging betaalt voor een nationale influencer van wie de volgers overal verspreid zitten, met maar een handvol in de eigen plaats. Het kan de creators die er wonen niet vinden of beoordelen. Het heeft geen personeel en geen tijd om creatormarketing zelf te runnen. En de gebruiksrechten zijn een juridisch kluwen. Het snelst groeiende deel van de marketinguitgaven gaat zo aan lokale bedrijven voorbij.</div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Brugmedia heeft de relatie al</div>
+    <div class="note" style="font-size:13.5px;">Brugmedia kent de lokale bedrijven persoonlijk, titel voor titel, via de media adviseurs die hen al jaren bedienen. Magpie is het product dat zij hun eindelijk kunnen verkopen: een maandelijks abonnement voor elke lokale adverteerder die Brugmedia al bedient, terugkerend, tegen uw aandeel van 65 procent. Zo blijft lokaal marketinggeld in de regio werken in plaats van weg te lekken naar de grote platformen. Dit is helemaal nieuw: voor het eerst hebben lokale bedrijven een ingang die echt voor hen werkt, en in deze regio bestaat die alleen via Brugmedia.</div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Lokale creators, gemeten op hun lokale publiek</div>
+    <div class="note" style="font-size:13.5px;">De creators van Magpie zijn lokaal, en elke creator laat zien welk deel van zijn publiek lokaal is voordat een bedrijf kiest. Ze worden gerangschikt op dat lokale bereik, niet op hun totale aantal volgers, zodat een bedrijf een creator boekt van wie de volgers buren zijn die echt kunnen binnenkomen.</div>
+  </div>
+  <div class="seclabel">Hoe Het Werkt</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">Een bedrijf ziet echte lokale cijfers</div><div class="note">Elke creator laat zien hoeveel van zijn volgers echt in de buurt wonen, voordat het bedrijf iemand kiest. Lokaal bereik eerst, totaal aantal volgers daarna.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Het boekt een creator</div><div class="note">De creator komt langs, beleeft het bedrijf als een klant en post erover voor het lokale publiek dat hem volgt.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Het krijgt rendement dat het echt kan volgen</div><div class="note">Eén eenvoudig rapport: de posts, het bereik en de klanten die daaruit zijn geteld. Beoordeeld op cijfers, niet op beloftes.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;">
+    <div class="big grad" style="font-size:40px;">Gratis</div>
+    <div class="lbl" style="font-size:15.5px;">De eerste campagne van een bedrijf</div>
+    <div class="note">Uw eerste campagne is gratis. Het bedrijf nodigt de creator uit of betaalt de creator. Magpie neemt niets op de eerste campagne.</div>
+  </div>
+  <div class="seclabel">Wie Er Achter Magpie Zit</div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Oprichter</div>
+    <div class="note" style="font-size:13.5px;">Jeff geeft al meer dan 12 jaar leiding aan de digitale strategie van mediabedrijven. Hij heeft drie eigen startups gelanceerd en gewerkt met Fortune 100 bedrijven en wereldwijde influencers. Magpie zit op het kruispunt van dat alles: het mediabedrijf, het creatorbedrijf en het lokale bedrijf.</div>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="big">Extra Medium</div><div class="lbl">Het bedrijf achter Magpie</div><div class="note">Magpie wordt gebouwd en gerund door Extra Medium LLC, het bedrijf van Jeff, gevestigd in Virginia Beach, Virginia.</div></div>
+    <div class="card"><div class="big">Magpie</div><div class="lbl">De lokale creatormarktplaats</div><div class="note">Bedrijven boeken gecontroleerde en goedgekeurde lokale creators, zien het werkelijke lokale publiek van elke creator voordat ze kiezen, krijgen rendement dat ze kunnen volgen en hebben de gebruiksrechten voor hen geregeld.</div></div>
+  </div>
+  <div class="card wide">
+    <div class="lbl" style="font-size:15.5px;">Hoe het partnermodel werkt</div>
+    <div class="note" style="font-size:13.5px;">Magpie opent een markt telkens met één exclusieve mediapartner. De partner betaalt niets en ontvangt 65 procent van elke euro van Magpie in zijn markt, inclusief bedrijven die zich rechtstreeks aanmelden. Het deel van de partner is promotie op zijn eigen kanalen en zijn verkoopteam dat Magpie aanbiedt naast de andere mediaproducten die het verkoopt. Het is een omzetdeling, geen aankoop.</div>
+  </div>
+  <section class="momentum">
+    <div class="t" style="font-size:21px; margin-top:0;">Creators sluiten zich elke dag aan</div>
+    <div class="s">Lancering stad voor stad, land voor land <span class="dot">•</span> één mediapartner per markt</div>
+  </section>
+  <section class="close">
+    <h2>Deze pagina is gemaakt voor Brugmedia.<br>De plaats in Kampen en de regio van Brugmedia is voor één partner alleen.</h2>
+    <p>Als de vorm u aanspreekt, ligt het volledige dossier geschreven klaar om te versturen. Stuur gewoon een e-mail en het is van u.</p>
+    <a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Stuur een e-mail</a>
+  </section>
+  <div class="signoff">Eén mediapartner voor elke markt of elk land</div>
+  <div class="foot">Magpie is gevestigd in Virginia Beach en lanceert in steden en landen over de hele wereld.<br>Deze pagina is privé en niet vermeld.</div>
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
