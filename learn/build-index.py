@@ -249,14 +249,23 @@ def main():
     tail = '</main>' + tail
     cta = re.search(r'  <section class="block">\n    <div class="wrap">\n      <div class="cta-panel">.*?\n  </section>', rest, re.S)
     cta_html = cta.group(0) if cta else ""
-    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S)
-    schema = json.loads(ld.group(1))
+    # Play 2 entity unification added a site-wide @graph script ahead of the
+    # Learn ItemList script; select the script that actually carries an ItemList.
+    ld = None; schema = None
+    for cand in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', head, re.S):
+        try: parsed = json.loads(cand.group(1))
+        except Exception: continue
+        graph = parsed.get("@graph") if isinstance(parsed, dict) else None
+        if graph and any(isinstance(n, dict) and n.get("@type") == "ItemList" for n in graph):
+            ld, schema = cand, parsed; break
+    assert ld is not None, "no ld+json script with an ItemList @graph node found in index head"
     assert json.dumps(schema, separators=(", ", ": "), ensure_ascii=False) == ld.group(1), \
         "ld+json round-trip mismatch — refusing to rewrite schema"
     # unescape: a poisoned name carried over verbatim would keep an entity string
     # like "&ndash;" as literal JSON text forever (2026-11-08 bug).
-    old_names = {item["url"].rsplit("/", 1)[-1]: html.unescape(item["name"]) for item in schema["@graph"][1]["itemListElement"]}
-    schema["@graph"][1] = {
+    il_idx = next(i for i, n in enumerate(schema["@graph"]) if isinstance(n, dict) and n.get("@type") == "ItemList")
+    old_names = {item["url"].rsplit("/", 1)[-1]: html.unescape(item["name"]) for item in schema["@graph"][il_idx]["itemListElement"]}
+    schema["@graph"][il_idx] = {
         "@type": "ItemList", "name": "Magpie Learn Guides", "url": "https://magpielocal.com/learn/",
         "numberOfItems": len(arts),
         "itemListElement": [

@@ -1726,5 +1726,15 @@
   "audience": "businesses",
   "dek": "Fill a quiet night with four to six local creators, one clear deliverable each, the drinks comp named in advance, and a code or link per creator.",
   "topic": "working-with-creators"
+ },
+ "ugc-brief-template.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "The one page brief to send before a creator visit: deliverable, must-mentions, deadline, usage term, pay, and disclosure, so the content comes back right the first time."
+ },
+ "austin-gyms-and-fitness-studios-working-with-local-creators.html": {
+  "audience": "businesses",
+  "topic": "local-marketing",
+  "dek": "Off peak classes are the inventory: Austin creators who actually train there, one clear deliverable, and trial bookings as the measure."
  }
 }
