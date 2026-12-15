@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Select × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-row{ display:flex; align-items:center; justify-content:center; padding:20px 18px 6px; }
+  .placeband .pb-logo-sq{ width:104px; height:104px; border-radius:14px; display:block; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:8px 18px 18px; line-height:1.5; }
+  .deckcard{ margin-top:26px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+             padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .deckcard img{ width:100%; border-radius:13px; display:block; }
+  .deckcard .dc-t{ font-size:17px; font-weight:800; padding:14px 6px 0; }
+  .deckcard .dc-d{ font-size:14px; color:var(--muted); line-height:1.55; padding:6px 6px 2px; }
+  .btnrow{ display:flex; gap:10px; padding:14px 6px 8px; }
+  .btn{ flex:1; text-align:center; padding:14px 10px; border-radius:999px; font-size:15px; font-weight:750; text-decoration:none; }
+  .btn.primary{ background:var(--grad); color:#fff; }
+  .btn.ghost{ border:1.5px solid var(--line); color:var(--ink); background:#fff; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.4; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:14px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .ctaband{ margin-top:26px; text-align:center; }
+  .ctaband .btn{ display:inline-block; padding:15px 34px; }
+  .ctaband .note{ font-size:13px; color:var(--muted); margin-top:12px; line-height:1.55; }
+  .close{ text-align:center; padding:40px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Select <span class="x">×</span> Magpie</div>
+    <div class="private">A private page for <b>Rachel and the Select team</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="placeband">
+    <div class="pb-row"><img class="pb-logo-sq" src="personal-assets/select-logo.png" alt="Select"></div>
+    <div class="pb-cap">Prepared for Select Management Group, Los Angeles.</div>
+  </div>
+
+  <section class="headline">
+    <div class="kicker">For Select and your creators</div>
+    <h1>Your creators, booked by the businesses <span class="grad">around them.</span></h1>
+    <p class="sub">You asked for the full picture, so here it is in one place: the creator deck, the terms in plain words, and the door for managers.</p>
+  </section>
+
+  <div class="deckcard">
+    <img src="personal-assets/deck-cover-select.jpg" alt="Magpie for Creators and Managers, deck cover">
+    <div class="dc-t">Magpie for Creators and Managers</div>
+    <div class="dc-d">Nine pages. The two lanes on every offer, the 97 percent, usage rights in plain words, and the manager side of the platform.</div>
+    <div class="btnrow">
+      <a class="btn primary" href="personal-assets/magpie-creator-deck.pdf">Read the deck</a>
+      <a class="btn ghost" href="personal-assets/magpie-creator-deck.pdf" download>Download PDF</a>
+    </div>
+  </div>
+
+  <div class="seclabel">The terms, in short</div>
+  <div class="grid2">
+    <div class="card"><div class="big grad">97%</div><div class="lbl">of the creator's listed rate stays with the creator, on every paid booking</div></div>
+    <div class="card"><div class="big grad">2 lanes</div><div class="lbl">comped or paid on every offer. The creator chooses, every time</div></div>
+    <div class="card"><div class="big grad">90 days</div><div class="lbl">the standard paid license: repost and run as an ad. Never perpetuity</div></div>
+    <div class="card"><div class="big grad">Free</div><div class="lbl">Magpie is free for creators. Always</div></div>
+  </div>
+
+  <div class="seclabel">For managers</div>
+  <div class="howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">Apply as a manager</div><div class="note">One account for the whole roster. Approval is quick, and the set password email follows.</div></div></div>
+  <div class="howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Create seats, send claim links</div><div class="note">Add your creators inside the dashboard and send each one their own claim link. They set their own password.</div></div></div>
+  <div class="howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Oversee the roster</div><div class="note">Offers and bookings for every creator on the roster, visible in one place. Creators already on Magpie can be linked too, and they confirm from their own account.</div></div></div>
+  <div class="ctaband">
+    <a class="btn primary" href="https://app.magpielocal.com/?join=manager">Apply as a manager</a>
+    <div class="note">Managers can hold a creator profile themselves as well.</div>
+  </div>
+
+  <section class="close">
+    <h2>Built for rosters like yours.</h2>
+    <p>If Erin, or anyone else on the roster, wants a founding profile, it is free and it takes about a minute. Founding status is earned once and never expires. Questions, just reply to Maggie's email and she will answer in writing.</p>
+  </section>
+
+  <div class="signoff">Get booked. Get paid. Get chosen.</div>
+
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+</div>
+
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
