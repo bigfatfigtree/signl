@@ -99,6 +99,14 @@
   .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
   .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
             text-transform:uppercase; color:var(--ink); line-height:2; }
+  /* placeband: recipient logo + place photo (Very Customized standard, 2026-12-14) */
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-photo{ width:100%; height:210px; object-fit:cover; display:block; }
+  .placeband .pb-row{ display:flex; align-items:center; justify-content:center; padding:16px 18px 8px; }
+  .placeband .pb-row.only{ padding:20px 18px; }
+  .placeband .pb-logo{ max-height:44px; max-width:220px; width:auto; height:auto; display:block; }
+  .placeband .pb-logo.on-dark{ background:#101418; border-radius:10px; padding:10px 16px; max-height:64px; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:2px 18px 16px; line-height:1.5; }
 </style>
 </head>
 <body>
@@ -109,6 +117,9 @@
   </div>
   <div data-lang="vi">
 <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">VCCorp <span class="x">×</span> Magpie</div><div class="private">Trang riêng tư, được làm cho <b>VCCorp</b>.</div><div class="rule"></div></header>
+  <section class="placeband">
+    <div class="pb-row only"><img class="pb-logo" src="partner-assets/vccorp-logo.png" alt="VCCorp logo"></div>
+  </section>
 <section class="headline"><div class="kicker">Việt Nam, Một Đối Tác</div><h1>Việt Nam đọc, xem và khám phá qua hệ sinh thái của VCCorp.<br><span class="grad">Đây là thị trường địa phương mà VCCorp có thể sở hữu tiếp theo.</span></h1><p class="sub">VCCorp là một trong những công ty truyền thông số và công nghệ lớn nhất Việt Nam, và Admicro là mạng lưới bán quảng cáo của VCCorp, phục vụ các nhà quảng cáo trên khắp cả nước từ Hà Nội và Thành phố Hồ Chí Minh. Magpie là một sản phẩm dịch vụ và chia sẻ doanh thu cho mạng lưới bán hàng đó: một thị trường nhà sáng tạo địa phương mà đội ngũ bán hàng của Admicro có thể bán cho các doanh nghiệp địa phương. Không có cổ phần, không có quyền sở hữu, và không có bất kỳ hàm ý biên tập nào.</p></section>
 <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Xem nền tảng đang hoạt động</span><span class="d">3 phút</span></div></section>
 <div class="watchlink">Xem bất cứ lúc nào tại <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
@@ -142,6 +153,9 @@
   </div>
   <div data-lang="en" hidden>
 <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">VCCorp <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>VCCorp</b>.</div><div class="rule"></div></header>
+  <section class="placeband">
+    <div class="pb-row only"><img class="pb-logo" src="partner-assets/vccorp-logo.png" alt="VCCorp logo"></div>
+  </section>
 <section class="headline"><div class="kicker">Vietnam, One Partner</div><h1>Vietnam reads, watches and discovers through the VCCorp ecosystem.<br><span class="grad">Here is the local market it can own next.</span></h1><p class="sub">VCCorp is one of Vietnam's largest digital media and technology companies, and Admicro is its advertising sales network, serving advertisers across the country from Hanoi and Ho Chi Minh City. Magpie is a services and revenue share product for that sales network: a local creator marketplace that the Admicro sales team can sell to local businesses. No equity, no ownership, and no editorial implications of any kind.</p></section>
 <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
 <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>

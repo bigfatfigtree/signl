@@ -99,6 +99,14 @@
   .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
   .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
             text-transform:uppercase; color:var(--ink); line-height:2; }
+  /* placeband: recipient logo + place photo (Very Customized standard, 2026-12-14) */
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-photo{ width:100%; height:210px; object-fit:cover; display:block; }
+  .placeband .pb-row{ display:flex; align-items:center; justify-content:center; padding:16px 18px 8px; }
+  .placeband .pb-row.only{ padding:20px 18px; }
+  .placeband .pb-logo{ max-height:44px; max-width:220px; width:auto; height:auto; display:block; }
+  .placeband .pb-logo.on-dark{ background:#101418; border-radius:10px; padding:10px 16px; max-height:64px; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:2px 18px 16px; line-height:1.5; }
 </style>
 </head>
 <body>
@@ -109,6 +117,9 @@
   </div>
   <div data-lang="pl">
   <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Grupa ZPR Media <span class="x">×</span> Magpie</div><div class="private">Prywatna strona, stworzona dla <b>Grupy ZPR Media</b>.</div><div class="rule"></div></header>
+  <section class="placeband">
+    <div class="pb-row only"><img class="pb-logo" src="partner-assets/zpr-logo.png" alt="Grupa ZPR Media logo"></div>
+  </section>
   <section class="headline"><div class="kicker">Polska, Rynek po Rynku</div><h1>Polska słucha Radia ESKA i czyta Super Express.<br><span class="grad">Oto następne źródło przychodów grupy.</span></h1><p class="sub">Grupa ZPR Media to jedna z niezależnych grup medialnych w Polsce: Radio ESKA, Super Express, Murator i sieć lokalnych stacji oraz tytułów. Magpie to lokalny rynek twórców i działa dokładnie na tym, co grupa już ma: zaufanych lokalnych markach i zespołach sprzedaży w każdym mieście.</p></section>
   <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Zobacz platformę na żywo</span><span class="d">3 minuty</span></div></section>
   <div class="watchlink">Do obejrzenia w każdej chwili na <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
@@ -142,6 +153,9 @@
   </div>
   <div data-lang="en" hidden>
   <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Grupa ZPR Media <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>Grupa ZPR Media</b>.</div><div class="rule"></div></header>
+  <section class="placeband">
+    <div class="pb-row only"><img class="pb-logo" src="partner-assets/zpr-logo.png" alt="Grupa ZPR Media logo"></div>
+  </section>
   <section class="headline"><div class="kicker">Poland, Market by Market</div><h1>Poland listens to Radio ESKA and reads Super Express.<br><span class="grad">Here is the group's next revenue line.</span></h1><p class="sub">Grupa ZPR Media is one of Poland's independent media groups: Radio ESKA, Super Express, Murator and a network of local stations and titles. Magpie is the local creator marketplace, and it runs on exactly what the group already has, trusted local brands and sales teams in every town.</p></section>
   <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
   <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
