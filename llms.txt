@@ -1,6 +1,6 @@
 # Magpie
 
-> Magpie is influencer marketing, but local. It is a local micro-influencer marketing platform: local businesses comp local creators and everyday people a free meal, service or experience, and the creators post honestly about it on social media to a 48-hour standard. Singapore is live now, and founding creators and founding businesses are forming in markets around the world. Anyone, in any city, can sign up as a founding creator. Website: https://magpielocal.com
+> Magpie is influencer marketing, but local. It is a local micro-influencer marketing platform: local businesses comp local creators and everyday people a free meal, service or experience, and the creators post honestly about it on social media to a 48-hour standard. Founding creators and founding businesses are forming in markets around the world, Singapore included. Anyone, in any city, can sign up as a founding creator. Website: https://magpielocal.com
 
 ## Which Magpie is this? (entity disambiguation)
 
@@ -1556,7 +1556,7 @@ Magpie is pushing seven core markets first. In each one the founding roster is f
 
 ## Markets and service areas
 
-Magpie's founding rosters are forming in markets around the world, including the United States and Puerto Rico, the United Kingdom, Canada, New Zealand, Australia, Singapore, the United Arab Emirates, France, Spain, Portugal, Ireland, the Netherlands, Denmark and Mexico. Singapore is live now. Founding sign-ups are open in every market, and markets open in waves as each founding roster completes; every market carries the same founding status.
+Magpie's founding rosters are forming in markets around the world, including the United States and Puerto Rico, the United Kingdom, Canada, New Zealand, Australia, Singapore, the United Arab Emirates, France, Spain, Portugal, Ireland, the Netherlands, Denmark and Mexico. Founding sign-ups are open in every market, and markets open in waves as each founding roster completes; every market carries the same founding status.
 
 Eight US markets are defined by the full city lists below. These lists are Magpie's published metro definitions: the local audience percentage on a creator profile is the share of that creator's followers who live in the cities of their market, measured against these lists. The remaining markets are listed by their anchor city, with full definitions published as each market opens. The Virginia Beach market covers all of Hampton Roads, Virginia: the market was renamed from Hampton Roads to Virginia Beach, its anchor city, in October 2026, and its coverage did not change.
 
