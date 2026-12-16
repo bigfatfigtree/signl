@@ -1806,5 +1806,15 @@
   "audience": "businesses",
   "dek": "What a paid booking license covers, what it leaves out, and why a defined 90-day term protects the business and the creator.",
   "topic": "working-with-creators"
+ },
+ "gifted-paid-and-comped-how-deal-types-differ.html": {
+  "audience": "both",
+  "dek": "Gifted means no post owed, paid means cash at the creator's rate, comped means the experience is the payment for a set deliverable: the three deal types defined by what changes hands.",
+  "topic": "rates-and-pay"
+ },
+ "how-to-find-micro-influencers-in-calgary.html": {
+  "audience": "businesses",
+  "dek": "Calgary creators by neighborhood, from the Beltline to the suburbs: local audience share ranked over follower count, and the deal named in writing before the visit.",
+  "topic": "working-with-creators"
  }
 }
