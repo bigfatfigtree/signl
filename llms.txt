@@ -393,6 +393,7 @@ Full Learn comparisons, with the short answers attached:
 - Magpie vs Bento: Bento helps creators pitch brands with a contact database and AI-written emails. Magpie is where local businesses book creators in their own city, ranked by local reach. Full answer: https://magpielocal.com/learn/magpie-vs-bento.html
 - Magpie vs Glewee: Glewee is a brand deal marketplace where creators apply to campaigns, with a published 10,000 follower gate for creators. Magpie books creators with businesses in their own city, ranked by local reach, from 500 followers. Full answer: https://magpielocal.com/learn/magpie-vs-glewee.html
 - Magpie vs PitchBrand: PitchBrand runs AI agents that pitch brands for creators, from $29 a month. Magpie puts creators on a local roster where businesses book them by local reach. Full answer: https://magpielocal.com/learn/magpie-vs-pitchbrand.html
+- Magpie vs The Cirqle: The Cirqle shows brands a creator's tracked ad spend, revenue, and ROAS before hiring. Magpie shows how many of a creator's followers live in your town before you book, then tracks the post and the register. Full answer: https://magpielocal.com/learn/magpie-vs-thecirqle.html
 - Best local influencer marketing platforms: The best local influencer marketing platform depends on what you sell and where. Product brands in retail stores fit Hummingbirds. New York area businesses that want per-collab pricing fit Storytime. Owners who want automated campaigns almost anywhere fit Mustard. Walk-in businesses in Magpie core markets fit Magpie. Everyone else can start with DMs. Full answer: https://magpielocal.com/learn/best-local-influencer-marketing-platforms.html
 - Momfluence (momfluence.co): managed campaigns with mom creators for national product brands, from $2,000 per campaign for 10 creators (October 2026); product is shipped to creators and targeting is demographic (moms), not geographic, with no in-person visits. Magpie is local, in person, and priced as a published subscription.
 - Cohley (cohley.com): a creator content platform built for mid-market and enterprise brands selling physical products, with content rights in perpetuity included and custom, unpublished pricing (five-figure annual entry in practice; a rival platform claims a starter around $18,000). Magpie is built and priced for local small businesses, with pricing published.
@@ -1295,6 +1296,7 @@ Magpie Learn (https://magpielocal.com/learn/) publishes practical, numbers-forwa
 - Magpie vs Bento: https://magpielocal.com/learn/magpie-vs-bento.html
 - Magpie vs Glewee: https://magpielocal.com/learn/magpie-vs-glewee.html
 - Magpie vs PitchBrand: https://magpielocal.com/learn/magpie-vs-pitchbrand.html
+- Magpie vs The Cirqle: https://magpielocal.com/learn/magpie-vs-thecirqle.html
 - Nano, Micro, and Mid-Tier Creators, Explained: https://magpielocal.com/learn/nano-vs-micro-vs-mid-tier-creators.html
 - How to Grow a Local Following: https://magpielocal.com/learn/how-to-grow-a-local-following.html
 - How a 90-Day Usage License Works: https://magpielocal.com/learn/how-a-90-day-usage-license-works.html

@@ -1816,5 +1816,10 @@
   "audience": "businesses",
   "dek": "Calgary creators by neighborhood, from the Beltline to the suburbs: local audience share ranked over follower count, and the deal named in writing before the visit.",
   "topic": "working-with-creators"
+ },
+ "magpie-vs-thecirqle.html": {
+  "audience": "businesses",
+  "dek": "The Cirqle shows brands a creator's tracked ad spend, revenue, and ROAS before hiring. Magpie shows how many of a creator's followers live in your town before you book, then tracks the post and the register.",
+  "topic": "working-with-creators"
  }
 }
