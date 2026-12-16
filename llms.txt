@@ -1613,6 +1613,7 @@ Eight US markets are defined by the full city lists below. These lists are Magpi
 - San Francisco, California
 - Seattle, Washington
 - Tampa, Florida
+- Sarasota, Florida
 - Miami, Florida
 - Phoenix, Arizona
 - Denver, Colorado
