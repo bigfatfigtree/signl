@@ -1821,5 +1821,30 @@
   "audience": "businesses",
   "dek": "The Cirqle shows brands a creator's tracked ad spend, revenue, and ROAS before hiring. Magpie shows how many of a creator's followers live in your town before you book, then tracks the post and the register.",
   "topic": "working-with-creators"
+ },
+ "find-local-influencers-san-francisco.html": {
+  "audience": "businesses",
+  "dek": "Neighborhood tags from the Mission to the Richmond, the campus and regulars play, and what local reach costs in San Francisco.",
+  "cityGuide": true
+ },
+ "find-local-influencers-philadelphia.html": {
+  "audience": "businesses",
+  "dek": "Neighborhood tags from South Philly to Fishtown, the market and campus play, and what local reach costs in Philadelphia.",
+  "cityGuide": true
+ },
+ "find-local-influencers-charlotte.html": {
+  "audience": "businesses",
+  "dek": "Neighborhood tags from South End to NoDa, the campus and regulars play, and what local reach costs in Charlotte.",
+  "cityGuide": true
+ },
+ "magpie-vs-shopify-collabs.html": {
+  "audience": "businesses",
+  "dek": "Shopify Collabs runs affiliate links, gifts and commissions for online sales inside Shopify admin. Magpie books local creators for in-person visits, ranked by local reach, at published founding pricing.",
+  "topic": "working-with-creators"
+ },
+ "magpie-vs-creatoriq.html": {
+  "audience": "businesses",
+  "dek": "CreatorIQ is an enterprise creator platform sold by quote on annual contracts. Magpie is self-serve local booking with published pricing and creators ranked by local reach.",
+  "topic": "working-with-creators"
  }
 }

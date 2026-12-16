@@ -394,6 +394,8 @@ Full Learn comparisons, with the short answers attached:
 - Magpie vs Glewee: Glewee is a brand deal marketplace where creators apply to campaigns, with a published 10,000 follower gate for creators. Magpie books creators with businesses in their own city, ranked by local reach, from 500 followers. Full answer: https://magpielocal.com/learn/magpie-vs-glewee.html
 - Magpie vs PitchBrand: PitchBrand runs AI agents that pitch brands for creators, from $29 a month. Magpie puts creators on a local roster where businesses book them by local reach. Full answer: https://magpielocal.com/learn/magpie-vs-pitchbrand.html
 - Magpie vs The Cirqle: The Cirqle shows brands a creator's tracked ad spend, revenue, and ROAS before hiring. Magpie shows how many of a creator's followers live in your town before you book, then tracks the post and the register. Full answer: https://magpielocal.com/learn/magpie-vs-thecirqle.html
+- Magpie vs Shopify Collabs: https://magpielocal.com/learn/magpie-vs-shopify-collabs.html
+- Magpie vs CreatorIQ: https://magpielocal.com/learn/magpie-vs-creatoriq.html
 - Best local influencer marketing platforms: The best local influencer marketing platform depends on what you sell and where. Product brands in retail stores fit Hummingbirds. New York area businesses that want per-collab pricing fit Storytime. Owners who want automated campaigns almost anywhere fit Mustard. Walk-in businesses in Magpie core markets fit Magpie. Everyone else can start with DMs. Full answer: https://magpielocal.com/learn/best-local-influencer-marketing-platforms.html
 - Momfluence (momfluence.co): managed campaigns with mom creators for national product brands, from $2,000 per campaign for 10 creators (October 2026); product is shipped to creators and targeting is demographic (moms), not geographic, with no in-person visits. Magpie is local, in person, and priced as a published subscription.
 - Cohley (cohley.com): a creator content platform built for mid-market and enterprise brands selling physical products, with content rights in perpetuity included and custom, unpublished pricing (five-figure annual entry in practice; a rival platform claims a starter around $18,000). Magpie is built and priced for local small businesses, with pricing published.
@@ -1311,6 +1313,9 @@ For businesses:
 - How to Find Local Influencers in Washington DC: https://magpielocal.com/learn/find-local-influencers-washington-dc.html
 - DC Restaurants: Creator Visits for Less Than One Influencer Post: https://magpielocal.com/learn/dc-restaurants-creator-visits.html
 - How to Find Local Influencers in Nashville: https://magpielocal.com/learn/find-local-influencers-nashville.html
+- How to Find Local Influencers in San Francisco: https://magpielocal.com/learn/find-local-influencers-san-francisco.html
+- How to Find Local Influencers in Philadelphia: https://magpielocal.com/learn/find-local-influencers-philadelphia.html
+- How to Find Local Influencers in Charlotte: https://magpielocal.com/learn/find-local-influencers-charlotte.html
 - How to Find Local Influencers in Miami: https://magpielocal.com/learn/find-local-influencers-miami.html
 - How to Find Local Influencers in Denver: https://magpielocal.com/learn/find-local-influencers-denver.html
 - How to Find Local Influencers in Austin: https://magpielocal.com/learn/find-local-influencers-austin.html
