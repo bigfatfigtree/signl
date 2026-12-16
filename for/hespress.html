@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hespress × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+  /* placeband: recipient logo + place photo (Very Customized standard, 2026-12-14) */
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-photo{ width:100%; height:210px; object-fit:cover; display:block; }
+  .placeband .pb-row{ display:flex; align-items:center; justify-content:center; padding:16px 18px 8px; }
+  .placeband .pb-row.only{ padding:20px 18px; }
+  .placeband .pb-logo{ max-height:44px; max-width:220px; width:auto; height:auto; display:block; }
+  .placeband .pb-logo.on-dark{ background:#101418; border-radius:10px; padding:10px 16px; max-height:64px; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:2px 18px 16px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button type="button" class="on" data-set="fr" onclick="setLang('fr')">Français</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+<div data-lang="fr">
+<header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Hespress <span class="x">×</span> Magpie</div><div class="private">Une page privée, faite pour <b>Hespress</b>.</div><div class="rule"></div></header>
+<section class="placeband"><div class="pb-row only"><img class="pb-logo" src="partner-assets/hespress-logo.jpg" alt="Hespress logo"></div></section>
+<section class="headline"><div class="kicker">Indépendant, le plus lu, toujours en croissance</div><h1>Le Maroc lit Hespress en premier.<br><span class="grad">Voici ce qui peut suivre pour Hespress.</span></h1><p class="sub">Hespress est le média en ligne le plus lu du Maroc : fondé et détenu par ses fondateurs, basé à Rabat, lu chaque jour dans tout le pays, avec sa propre régie publicitaire, Marocads, qui vend déjà aux entreprises marocaines. Magpie est le marché local des créateurs, et il repose exactement sur ce que Hespress possède déjà, une audience locale de confiance et une équipe que les entreprises locales connaissent déjà.</p></section>
+<section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Voir la plateforme en action</span><span class="d">3 minutes</span></div></section>
+<div class="watchlink">À voir à tout moment sur <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+<div class="seclabel">L'Offre</div>
+<section class="zerocard"><div class="zero">0 MAD</div><div class="zt">Ce que paie Hespress</div><div class="zs">Aucun frais initial. Aucun frais mensuel. Aucun coût, d'aucune sorte.<br>Le seul argent qui circule, ce sont les abonnements payés par les entreprises.</div></section>
+<section class="flow"><div class="step">Les entreprises locales paient des abonnements</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">pour Hespress</div></div><div class="b"><div class="n">35%</div><div class="w">pour Magpie</div></div></div></section>
+<div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">de chaque dirham Magpie au Maroc</div><div class="note">Y compris les entreprises qui s'inscrivent directement. Si un revenu est généré au Maroc, Hespress y participe.</div></div><div class="card"><div class="big">Votre part</div><div class="lbl">Une audience et une équipe commerciale</div><div class="note">Une promotion sur les propres canaux de Hespress, et Marocads qui propose Magpie aux côtés des offres publicitaires qu'elle vend déjà aux entreprises locales.</div></div></div>
+<div class="seclabel">L'Argent des Créateurs</div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">8 Mds MAD</div><div class="lbl" style="font-size:15.5px;">le marché publicitaire marocain en 2025, près de 8 milliards de dirhams</div><div class="note">Un marché publicitaire important et en croissance, et presque aucune part des dépenses liées aux créateurs n'est organisée pour les entreprises locales.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Et le public suit déjà les créateurs</div><div class="note" style="font-size:13.5px;">Les publics marocains suivent des créateurs locaux pour la cuisine, la mode, le sport et la vie de leurs propres villes. La demande est prouvée. Ce que les entreprises locales n'ont jamais eu, c'est une voie d'accès simple et locale, vendue par un nom auquel elles font déjà confiance.</div></div>
+<section class="model"><div class="mt">Ce que cela pourrait représenter pour Hespress</div><div class="rung"><div class="rungtag">Un marché, le point de départ</div><div class="mrow"><span class="mk">Entreprises locales sur Magpie au Maroc</span><span class="mv">100</span></div><div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">3 000 MAD</span></div><div class="mrow"><span class="mk">Revenus Magpie dans ce marché, par an</span><span class="mv">3,6 M MAD</span></div><div class="mtotal"><div class="n">2,34 M MAD</div><div class="w">par an pour Hespress sur un seul marché, avec sa part de 65%</div></div><div class="mshare"><span class="sp">65%</span> de chaque dirham Magpie au Maroc, inscriptions directes comprises</div></div><div class="rung"><div class="rungtag">Un marché, le niveau supérieur</div><div class="mrow"><span class="mk">Entreprises locales sur Magpie au Maroc</span><span class="mv">250</span></div><div class="mrow"><span class="mk">Abonnement moyen, par mois</span><span class="mv">3 000 MAD</span></div><div class="mrow"><span class="mk">Revenus Magpie dans ce marché, par an</span><span class="mv">9 M MAD</span></div><div class="mtotal"><div class="n">5,85 M MAD</div><div class="w">par an pour Hespress sur un seul marché, avec sa part de 65%</div></div><div class="mshare"><span class="sp">65%</span> de chaque dirham Magpie dans chaque marché ouvert, inscriptions directes comprises</div></div><div class="mdisc">Modèle illustratif, et non une promesse. L'abonnement est une moyenne des formules fondatrices de Magpie ; le nombre d'entreprises est une estimation, et les chiffres réels dépendent de la vitesse à laquelle l'équipe de Hespress et Marocads vendra l'offre. Ils augmentent avec chaque entreprise ajoutée.</div></section>
+<div class="src">Sources : Imperium, via Walaw Press (marché publicitaire marocain de près de 8 milliards de MAD en 2025). Site et informations publiques de Hespress, 2026 (média en ligne le plus lu du Maroc, régie publicitaire Marocads).</div>
+<div class="seclabel">Pourquoi les Entreprises Locales Restent à l'Écart</div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">L'argent des créateurs est organisé pour les grandes marques</div><div class="note" style="font-size:13.5px;">Le marché publicitaire marocain approche 8 milliards de dirhams par an. L'argent des créateurs, dans ces dépenses, est organisé pour les marques nationales qui travaillent avec de grands créateurs, par des agences et des plateformes. Une entreprise locale ne peut pas y accéder. Les accords sont tarifés selon le nombre d'abonnés, sans aucun chiffre pour son propre quartier. On demande à une entreprise avec un seul point de vente de payer pour un influenceur dont les abonnés sont dispersés dans tout le pays, avec seulement une poignée près de sa propre porte. Elle ne peut ni trouver ni évaluer les créateurs qui vivent à proximité. Elle n'a ni le personnel ni le temps de gérer elle-même le marketing de créateurs. Et les droits d'utilisation sont un casse-tête juridique. La part des dépenses marketing qui croît le plus vite passe simplement à côté des entreprises locales.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Hespress détient déjà la relation</div><div class="note" style="font-size:13.5px;">Hespress s'adresse déjà exactement à ces entreprises, chaque jour, et Marocads leur vend déjà de la publicité. Magpie est le produit que cette équipe peut enfin leur vendre pour les créateurs : un abonnement mensuel pour chaque annonceur local que Hespress sert déjà, récurrent, avec la part de 65% de Hespress. Cela garde l'argent du marketing local au travail au Maroc, au lieu de le laisser partir vers les plateformes. Les créateurs de Magpie sont locaux, et chacun montre le public qu'il a réellement à proximité avant qu'une entreprise ne choisisse. Ils sont classés selon cette portée locale, et non selon leur nombre total d'abonnés, donc une entreprise réserve quelqu'un dont les abonnés sont des voisins qui peuvent réellement entrer dans sa boutique. C'est la première fois que les entreprises locales disposent d'une voie d'accès qui fonctionne vraiment pour elles, et au Maroc, elle n'existe qu'à travers Hespress.</div></div>
+<div class="seclabel">Comment Ça Marche</div>
+<div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">L'entreprise voit de vrais chiffres locaux</div><div class="note">Chaque créateur montre combien de ses abonnés vivent réellement à proximité, avant que l'entreprise ne choisisse qui que ce soit. La portée locale d'abord, le nombre d'abonnés ensuite.</div></div></div>
+<div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Elle réserve un créateur</div><div class="note">Le créateur visite l'entreprise, la découvre comme un client et publie auprès du public local qui le suit.</div></div></div>
+<div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Elle reçoit un retour qu'elle peut mesurer</div><div class="note">Un rapport simple : les publications, la portée et les clients comptés à partir d'elles. On juge sur des chiffres, pas sur des promesses.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Gratuit</div><div class="lbl" style="font-size:15.5px;">La première campagne de l'entreprise</div><div class="note">L'entreprise invite ou paie toujours le créateur. Magpie ne prend rien sur la première campagne.</div></div>
+<div class="seclabel">Qui Est Derrière Magpie</div>
+<div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Fondateur</div><div class="note" style="font-size:13.5px;">Jeff dirige la stratégie digitale d'entreprises de médias depuis plus de 12 ans. Il a lancé trois startups à lui et a travaillé avec des entreprises du Fortune 100 et des influenceurs mondiaux. Magpie se situe à l'intersection de tout cela : le secteur des médias, le secteur des créateurs et l'entreprise locale.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Comment fonctionne le modèle de partenariat</div><div class="note" style="font-size:13.5px;">Magpie ouvre un marché à la fois, avec un seul partenaire média dans chacun. Le partenaire ne paie rien et reçoit 65% de chaque dirham Magpie dans son marché, y compris les entreprises qui s'inscrivent directement. La part du partenaire, c'est la promotion sur ses propres canaux et son équipe commerciale qui propose Magpie aux côtés des autres offres médias qu'elle vend. C'est un partage de revenus, pas un achat.</div></div>
+<section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Des créateurs nous rejoignent chaque jour</div><div class="s">Un lancement ville par ville, pays par pays <span class="dot">•</span> un partenaire média par marché</div></section>
+<section class="close"><h2>Cette page a été faite pour Hespress.<br>La place du Maroc est réservée à un seul partenaire.</h2><p>Si la forme de l'offre vous intéresse, le dossier complet est rédigé et prêt à être envoyé. Envoyez simplement un email et il est à vous.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Envoyer un email</a></section>
+<div class="signoff">Un partenaire média pour chaque marché ou pays</div>
+<div class="foot">Magpie est basé à Virginia Beach et se lance dans des villes et des pays du monde entier.<br>Cette page est privée et non répertoriée.</div>
+</div>
+<div data-lang="en" hidden>
+<header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">Hespress <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>Hespress</b>.</div><div class="rule"></div></header>
+<section class="placeband"><div class="pb-row only"><img class="pb-logo" src="partner-assets/hespress-logo.jpg" alt="Hespress logo"></div></section>
+<section class="headline"><div class="kicker">Independent, Most Read, Still Growing</div><h1>Morocco reads Hespress first.<br><span class="grad">Here is what is next for it.</span></h1><p class="sub">Hespress is Morocco's most read online news outlet: founder owned, based in Rabat, read every day across the country, with its own advertising company, Marocads, already selling to Moroccan businesses. Magpie is the local creator market, and it runs on exactly what Hespress already has, a trusted local audience and a team that local businesses already buy from.</p></section>
+<section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+<div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+<div class="seclabel">The Deal</div>
+<section class="zerocard"><div class="zero">MAD 0</div><div class="zt">What Hespress pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+<section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to Hespress</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+<div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie dollar in Morocco</div><div class="note">Including businesses that sign up directly. If it is earned in Morocco, Hespress shares in it.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">Audience and a sales team</div><div class="note">Promotion across Hespress' own channels, and Marocads offering Magpie alongside the advertising it already sells to local businesses.</div></div></div>
+<div class="seclabel">The Money in Creators</div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:52px;">MAD 8bn</div><div class="lbl" style="font-size:15.5px;">the Morocco advertising market in 2025, nearly MAD 8 billion</div><div class="note">A large and growing ad market, and almost none of its creator spend is organized for local businesses.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">And the audience is already following creators</div><div class="note" style="font-size:13.5px;">Moroccan audiences follow local creators for food, fashion, sport and everyday life in their own cities. The demand is proven. What local businesses have never had is an easy, local way in, sold by a name they already trust.</div></div>
+<section class="model"><div class="mt">What it could mean for Hespress</div><div class="rung"><div class="rungtag">One market, the starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in Morocco</span><span class="mv">100</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">MAD 3,000</span></div><div class="mrow"><span class="mk">Magpie revenue in that market, per year</span><span class="mv">MAD 3.6m</span></div><div class="mtotal"><div class="n">MAD 2.34m</div><div class="w">a year to Hespress from one market, at your 65% share</div></div><div class="mshare"><span class="sp">65%</span> of every Magpie dollar in Morocco, including direct signups</div></div><div class="rung"><div class="rungtag">One market, the higher end</div><div class="mrow"><span class="mk">Local businesses on Magpie in Morocco</span><span class="mv">250</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">MAD 3,000</span></div><div class="mrow"><span class="mk">Magpie revenue in that market, per year</span><span class="mv">MAD 9m</span></div><div class="mtotal"><div class="n">MAD 5.85m</div><div class="w">a year to Hespress from one market, at your 65% share</div></div><div class="mshare"><span class="sp">65%</span> of every Magpie dollar in every market opened, including direct signups</div></div><div class="mdisc">Illustrative model, not a promise. The subscription is an average across Magpie's founding plans; the business counts are the estimate, and the real figures depend on how fast the Hespress and Marocads team sells it, and they grow with every business added.</div></section>
+<div class="src">Sources: Imperium, via Walaw Press (Morocco advertising market of nearly MAD 8 billion in 2025). Hespress' own site and public company record, 2026 (Morocco's most read online news outlet, advertising company Marocads).</div>
+<div class="seclabel">Why Local Businesses Are Left Out</div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">The creator money is organized for big brands</div><div class="note" style="font-size:13.5px;">The Morocco advertising market is nearly MAD 8 billion a year. Creator money inside that spend is organized for national brands working with big creators, through agencies and platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own neighborhood. A business with one location is asked to pay for an influencer whose followers are scattered across the country, with only a handful near its own door. It cannot find or vet the creators who live nearby. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">Hespress already holds the relationship</div><div class="note" style="font-size:13.5px;">Hespress already reaches exactly those businesses, online, every day, and Marocads already sells them advertising. Magpie is the product that team can finally sell them for creators: a monthly subscription for every local advertiser Hespress already serves, recurring, at Hespress' 65% share. It keeps local marketing money working in Morocco instead of leaking to the platforms. Magpie's creators are local, and each one shows the audience they actually have nearby before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbors who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in Morocco it exists only through Hespress.</div></div>
+<div class="seclabel">How It Works</div>
+<div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+<div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+<div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+<div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign</div><div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div></div>
+<div class="seclabel">Who Is Behind Magpie</div>
+<div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+<div class="card wide"><div class="lbl" style="font-size:15.5px;">How the partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie dollar in its market, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</div></div>
+<section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div></section>
+<section class="close"><h2>This page was made for Hespress.<br>The Morocco seat is one partner only.</h2><p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+<div class="signoff">One media partner for every market or country</div>
+<div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+</div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ADNSUR × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  .langbar{ display:flex; justify-content:center; gap:6px; padding-top:18px; }
+  .langbar button{ font:inherit; font-size:13px; font-weight:700; padding:8px 18px; border-radius:999px;
+                   border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; }
+  .langbar button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  [hidden]{ display:none !important; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .videocard{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+              padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .videocard video{ width:100%; border-radius:13px; display:block; background:#000; }
+  .videocap{ display:flex; justify-content:space-between; align-items:center; padding:12px 6px 4px; }
+  .videocap .t{ font-size:15px; font-weight:700; }
+  .videocap .d{ font-size:13px; color:var(--muted); }
+  .watchlink{ text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .watchlink a{ color:var(--ink); font-weight:650; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .zerocard{ background:#0d1420; color:#fff; border-radius:20px; padding:26px 20px 22px; text-align:center; }
+  .zerocard .zero{ font-size:96px; font-weight:850; line-height:1; letter-spacing:-3px;
+                   background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .zerocard .zt{ font-size:17px; font-weight:700; margin-top:8px; }
+  .zerocard .zs{ font-size:14px; color:#aeb9c4; margin-top:6px; line-height:1.5; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.35; }
+  .card .note{ font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .wide{ margin-top:10px; }
+  .flow{ margin-top:10px; border:1px solid var(--line); border-radius:16px; padding:18px 14px 14px; background:#fbfcfd; }
+  .flow .step{ text-align:center; font-size:14.5px; font-weight:700; }
+  .flow .arrow{ text-align:center; color:#9fb0bd; font-size:16px; line-height:1.5; }
+  .split{ display:grid; grid-template-columns:65fr 35fr; gap:8px; margin-top:6px; }
+  .split .a,.split .b{ border-radius:12px; padding:13px 8px; text-align:center; color:#fff; }
+  .split .a{ background:var(--grad); }
+  .split .b{ background:#22303e; }
+  .split .n{ font-size:30px; font-weight:850; line-height:1; }
+  .split .w{ font-size:12.5px; font-weight:650; margin-top:4px; }
+  .model{ margin-top:10px; background:#0d1420; color:#fff; border-radius:20px; padding:22px 20px 18px; }
+  .model .mt{ font-size:16.5px; font-weight:750; text-align:center; }
+  .model .mrow{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+  .model .mk{ font-size:13.5px; color:#aeb9c4; line-height:1.45; }
+  .model .mv{ font-size:19px; font-weight:850; white-space:nowrap; }
+  .model .mtotal{ text-align:center; margin-top:16px; }
+  .model .mtotal .n{ font-size:52px; font-weight:850; letter-spacing:-1.5px; line-height:1;
+                     background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .model .mtotal .w{ font-size:14px; font-weight:700; margin-top:6px; }
+  .model .mdisc{ font-size:12px; color:#8fa0af; text-align:center; margin-top:12px; line-height:1.55; }
+  .model .rung{ margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.14); }
+  .model .rung:first-of-type{ border-top:none; padding-top:4px; margin-top:10px; }
+  .model .rungtag{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#8fa0af; margin-bottom:2px; }
+  .model .mshare{ text-align:center; margin-top:10px; font-size:13px; color:#aeb9c4; }
+  .model .mshare .sp{ font-size:24px; font-weight:850; letter-spacing:-.5px; vertical-align:-4px; margin-right:5px;
+                      background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .src{ font-size:11px; color:#9aa7b2; line-height:1.65; margin-top:14px; text-align:center; padding:0 6px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:10px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .momentum{ margin-top:38px; background:#0d1420; border-radius:20px; padding:26px 20px; text-align:center; color:#fff; }
+  .momentum .big{ font-size:44px; font-weight:850; letter-spacing:-1px; line-height:1;
+                  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .momentum .t{ font-size:16.5px; font-weight:700; margin-top:8px; }
+  .momentum .s{ font-size:13.5px; color:#aeb9c4; margin-top:6px; line-height:1.55; }
+  .momentum .dot{ color:var(--pink); }
+  .close{ text-align:center; padding:38px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .close .reply{ display:inline-block; margin-top:20px; padding:14px 26px; border-radius:999px;
+                 background:var(--grad); color:#fff; font-size:15.5px; font-weight:750; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+  .signoff{ text-align:center; margin-top:40px; font-size:13px; font-weight:750; letter-spacing:2.5px;
+            text-transform:uppercase; color:var(--ink); line-height:2; }
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-photo{ width:100%; height:210px; object-fit:cover; display:block; }
+  .placeband .pb-row{ display:flex; align-items:center; justify-content:center; padding:16px 18px 8px; }
+  .placeband .pb-row.only{ padding:20px 18px; }
+  .placeband .pb-logo{ max-height:44px; max-width:220px; width:auto; height:auto; display:block; }
+  .placeband .pb-logo.on-dark{ background:#101418; border-radius:10px; padding:10px 16px; max-height:64px; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:2px 18px 16px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langbar">
+    <button type="button" class="on" data-set="es" onclick="setLang('es')">Español</button>
+    <button type="button" data-set="en" onclick="setLang('en')">English</button>
+  </div>
+  <div data-lang="es">
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">ADNSUR <span class="x">×</span> Magpie</div><div class="private">Una página privada, hecha para <b>ADNSUR</b>.</div><div class="rule"></div></header>
+  <section class="placeband">
+    <div class="pb-row only"><img class="pb-logo" src="partner-assets/adnsur-logo.png" alt="ADNSUR logo"></div>
+  </section>
+  <section class="headline"><div class="kicker">Comodoro Rivadavia y la Patagonia, un solo socio</div><h1>Comodoro Rivadavia y la Patagonia leen a ADNSUR.<br><span class="grad">Aquí está el mercado local que puede ser suyo.</span></h1><p class="sub">ADNSUR es el medio digital líder de la Patagonia: el sitio de noticias que la región lee todos los días y SETA TV en streaming, con certificación Journalism Trust Initiative. Su equipo comercial ya trabaja con los negocios de Comodoro Rivadavia y de toda la región. Magpie es el mercado local de creadores, y funciona exactamente sobre eso: marcas locales de confianza y los equipos que venden para ellas.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">Vea la plataforma en vivo</span><span class="d">3 minutos</span></div></section>
+  <div class="watchlink">Véalo cuando quiera en <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">El Acuerdo</div>
+  <section class="zerocard"><div class="zero">$0</div><div class="zt">Lo que paga ADNSUR</div><div class="zs">Sin cuota inicial. Sin cuota mensual. Ningún costo de ningún tipo.<br>El único dinero que se mueve es el de las suscripciones que pagan los negocios.</div></section>
+  <section class="flow"><div class="step">Los negocios locales pagan suscripciones</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">para ADNSUR</div></div><div class="b"><div class="n">35%</div><div class="w">para Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">de cada dólar de Magpie en Comodoro Rivadavia y la Patagonia</div><div class="note">Incluidos los negocios que se registran directamente. Si se genera en el mercado, ADNSUR participa en ello. ADNSUR es dueño del mercado con nosotros en Comodoro Rivadavia y la Patagonia, en exclusiva.</div></div><div class="card"><div class="big">Su parte</div><div class="lbl">Un medio digital líder y un equipo comercial</div><div class="note">Promoción en los canales de ADNSUR y su equipo ofreciendo Magpie junto a los demás productos que vende.</div></div></div>
+  <div class="seclabel">El Dinero de los Creadores</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:34px;">AR$1.696.545 millones</div><div class="lbl" style="font-size:15.5px;">de inversión publicitaria total en medios en Argentina en 2025</div><div class="note">La inversión publicitaria en medios de Argentina llegó a AR$1.696.545 millones en 2025. Casi la mitad ya es digital, y los creadores son donde están las audiencias.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">46,6%</div><div class="lbl">de esa inversión ya es digital</div><div class="note">Lo digital concentró el 46,6% de la inversión en medios de 2025. El dinero se mueve hacia lo digital, y los negocios locales necesitan una vía de entrada.</div></div><div class="card"><div class="big grad">JTI</div><div class="lbl">certificación de confianza periodística</div><div class="note">ADNSUR cuenta con la certificación Journalism Trust Initiative. Esa confianza es exactamente lo que un negocio local busca cuando elige dónde anunciarse.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Y la audiencia ya sigue a los creadores</div><div class="note" style="font-size:13.5px;">En todo el mundo, las marcas mueven cada año más presupuesto hacia los creadores, porque ahí está la atención. La demanda está demostrada. Lo que los negocios locales nunca han tenido es una vía fácil y local de entrada, vendida por un nombre en el que ya confían.</div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:34px;">US$199 / US$349 / US$699</div><div class="lbl" style="font-size:15.5px;">Lo que paga un negocio, por mes</div><div class="note">Tres planes mensuales entre los que un negocio puede elegir. Ese precio es la suscripción del negocio, nunca un costo para el socio. ADNSUR no paga nada y se queda con el 65% de cada dólar.</div></div>
+  <section class="model"><div class="mt">Lo que podría significar para ADNSUR</div><div class="rung"><div class="rungtag">El punto de partida</div><div class="mrow"><span class="mk">Negocios locales en Magpie en el mercado</span><span class="mv">100</span></div><div class="mrow"><span class="mk">Suscripción promedio, por mes</span><span class="mv">US$200</span></div><div class="mrow"><span class="mk">Ingresos de Magpie en el mercado, por año</span><span class="mv">AR$390 millones</span></div><div class="mtotal"><div class="n">AR$254 millones</div><div class="w">al año para ADNSUR, con su participación del 65%</div></div><div class="mshare"><span class="sp">0,05%</span> del gasto digital argentino de 2025</div></div><div class="rung"><div class="rungtag">El nivel siguiente</div><div class="mrow"><span class="mk">Negocios locales en Magpie en el mercado</span><span class="mv">250</span></div><div class="mrow"><span class="mk">Suscripción promedio, por mes</span><span class="mv">US$200</span></div><div class="mrow"><span class="mk">Ingresos de Magpie en el mercado, por año</span><span class="mv">AR$975 millones</span></div><div class="mtotal"><div class="n">AR$634 millones</div><div class="w">al año para ADNSUR, con su participación del 65%</div></div><div class="mshare"><span class="sp">0,12%</span> del mismo gasto digital de 2025</div></div><div class="mdisc">Modelo ilustrativo, no una promesa. Los supuestos son las líneas de arriba: 100 o 250 negocios, una suscripción promedio de US$200 al mes dentro de los planes publicados para negocios de US$199, US$349 y US$699, un tipo de cambio de referencia de unos AR$1.626 por dólar y la división 65/35. Las cifras reales dependen de la rapidez con que venda el equipo de ADNSUR, y crecen con cada negocio que se suma.</div></section>
+  <div class="src">Fuentes: Cámara Argentina de Agencias de Medios, informe anual de inversión publicitaria (inversión total en medios de AR$1.696.545 millones en 2025, con un 46,6% digital). Sitio y registro público de ADNSUR, 2026 (medio digital de Comodoro Rivadavia, Chubut, con SETA TV y certificación Journalism Trust Initiative).</div>
+  <div class="seclabel">Por Qué los Negocios Locales Quedan Fuera</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">El dinero de los creadores está organizado para las marcas nacionales</div><div class="note" style="font-size:13.5px;">El gasto en creadores crece dentro de un mercado publicitario donde lo digital ya concentra el 46,6% del total. Ese dinero está organizado para marcas nacionales que trabajan con grandes creadores, a través de agencias y plataformas. Un negocio local no puede entrar. Los acuerdos se precian por número de seguidores, sin cifras de su propia ciudad. A un negocio con un solo local se le pide pagar por un influencer nacional cuyos seguidores están repartidos por todas partes, con solo un puñado en su propia ciudad. No puede encontrar ni evaluar a los creadores que viven ahí. No tiene personal, ni tiempo, para hacer marketing de creadores por su cuenta. Y los derechos de uso son un enredo legal. La parte del gasto en marketing que más rápido crece simplemente pasa de largo para los negocios locales.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">ADNSUR ya tiene la relación</div><div class="note" style="font-size:13.5px;">ADNSUR ya tiene la confianza y las relaciones comerciales con exactamente esos negocios, en Comodoro Rivadavia y en toda la Patagonia. Magpie es el producto que su equipo comercial por fin puede venderles: una suscripción mensual para cada anunciante local al que ADNSUR ya atiende, recurrente, con la participación del 65% de ADNSUR. Mantiene el dinero del marketing local trabajando en la región, en lugar de fugarse a las plataformas. Los creadores de Magpie son locales, y cada uno muestra la audiencia que realmente tiene cerca antes de que un negocio elija. Se ordenan por ese alcance local, no por su número total de seguidores, así que un negocio contrata a alguien cuyos seguidores son vecinos que sí pueden entrar por la puerta. Es la primera vez que los negocios locales tienen una vía de entrada que de verdad funciona para ellos, y en este mercado existe solo a través de ADNSUR.</div></div>
+  <div class="seclabel">Cómo Funciona</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">El negocio ve cifras locales reales</div><div class="note">Cada creador muestra cuántos de sus seguidores viven realmente cerca, antes de que el negocio elija a alguien. Primero el alcance local, después el número de seguidores.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Contrata a un creador</div><div class="note">El creador visita el negocio, lo vive como un cliente y publica para la audiencia local que lo sigue.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Recibe un retorno que sí puede medir</div><div class="note">Un informe simple: las publicaciones, el alcance y los clientes contados a partir de ellas. Se juzga por cifras, no por promesas.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Gratis</div><div class="lbl" style="font-size:15.5px;">La primera campaña del negocio</div><div class="note">El negocio sigue invitando o pagando al creador. Magpie no se queda con nada en la primera.</div></div>
+  <div class="seclabel">Quién Está Detrás de Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Fundador</div><div class="note" style="font-size:13.5px;">Jeff ha dirigido la estrategia digital de empresas de medios durante más de 12 años. Ha lanzado tres startups propias y ha trabajado con empresas Fortune 100 e influencers globales. Magpie está en la intersección de todo eso: el negocio de los medios, el negocio de los creadores y el negocio local.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">Cómo funciona el modelo de socio</div><div class="note" style="font-size:13.5px;">Magpie abre un mercado a la vez, con un solo socio de medios en cada uno. El socio no paga nada y se queda con el 65% de cada dólar de Magpie en su mercado, incluidos los negocios que se registran directamente. La parte del socio es la promoción en sus propios canales y su equipo de ventas ofreciendo Magpie junto a los demás activos de medios que vende. Es una participación en los ingresos, no una compra.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creadores sumándose cada día</div><div class="s">Lanzando ciudad por ciudad, país por país <span class="dot">•</span> un socio de medios por mercado</div></section>
+  <section class="close"><h2>Esta página fue hecha para ADNSUR.<br>El lugar de Comodoro Rivadavia y la Patagonia es de un solo socio.</h2><p>Si el formato le interesa, el panorama completo está escrito y listo para enviarse. Solo envíe un correo y es suyo.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Enviar un correo</a></section>
+  <div class="signoff">Un socio de medios para cada mercado o país</div>
+  <div class="foot">Magpie tiene su sede en Virginia Beach y está lanzando en ciudades y países de todo el mundo.<br>Esta página es privada y no aparece en listados.</div>
+  </div>
+  <div data-lang="en" hidden>
+  <header><img class="logo" src="/assets/logo.png" alt="Magpie"><div class="cobrand">ADNSUR <span class="x">×</span> Magpie</div><div class="private">A private page, made for <b>ADNSUR</b>.</div><div class="rule"></div></header>
+  <section class="placeband">
+    <div class="pb-row only"><img class="pb-logo" src="partner-assets/adnsur-logo.png" alt="ADNSUR logo"></div>
+  </section>
+  <section class="headline"><div class="kicker">Comodoro Rivadavia and Patagonia, One Partner</div><h1>Comodoro Rivadavia and Patagonia read ADNSUR.<br><span class="grad">Here is the local market it can own next.</span></h1><p class="sub">ADNSUR is Patagonia's digital news leader: the news site the region reads every day and SETA TV streaming, with Journalism Trust Initiative certification. Its sales team already works with businesses in Comodoro Rivadavia and across the region. Magpie is the local creator market, and it runs on exactly that: trusted local brands and the teams who sell for them.</p></section>
+  <section class="videocard"><video controls preload="none" poster="/assets/video/platform-walkthrough-poster.jpg" src="/assets/video/magpie-platform-walkthrough-marketing.mp4"></video><div class="videocap"><span class="t">See the platform alive</span><span class="d">3 minutes</span></div></section>
+  <div class="watchlink">See it any time at <a href="https://magpielocal.com/watch">magpielocal.com/watch</a></div>
+  <div class="seclabel">The Deal</div>
+  <section class="zerocard"><div class="zero">$0</div><div class="zt">What ADNSUR pays</div><div class="zs">No upfront fee. No monthly fee. No cost of any kind.<br>The only money that moves is businesses paying subscriptions.</div></section>
+  <section class="flow"><div class="step">Local businesses pay subscriptions</div><div class="arrow">↓</div><div class="split"><div class="a"><div class="n">65%</div><div class="w">to ADNSUR</div></div><div class="b"><div class="n">35%</div><div class="w">to Magpie</div></div></div></section>
+  <div class="grid2"><div class="card"><div class="big grad">65%</div><div class="lbl">of every Magpie dollar in Comodoro Rivadavia and Patagonia</div><div class="note">Including businesses that sign up directly. If it is earned in the market, ADNSUR shares in it. ADNSUR owns the market with us in Comodoro Rivadavia and Patagonia, exclusively.</div></div><div class="card"><div class="big">Your side</div><div class="lbl">A digital news leader and a sales team</div><div class="note">Promotion across the channels of ADNSUR, and your team offering Magpie alongside the other products it sells.</div></div></div>
+  <div class="seclabel">The Money in Creators</div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:34px;">AR$1,696,545 million</div><div class="lbl" style="font-size:15.5px;">of total media advertising investment in Argentina in 2025</div><div class="note">Media advertising investment in Argentina reached AR$1,696,545 million in 2025. Almost half of it is already digital, and creators are where the audiences are.</div></div>
+  <div class="grid2"><div class="card"><div class="big grad">46.6%</div><div class="lbl">of that investment is already digital</div><div class="note">Digital took 46.6% of media investment in 2025. The money is moving digital, and local businesses need a way in.</div></div><div class="card"><div class="big grad">JTI</div><div class="lbl">certified journalism trust</div><div class="note">ADNSUR holds Journalism Trust Initiative certification. That trust is exactly what a local business looks for when it chooses where to advertise.</div></div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">And the audience is already following creators</div><div class="note" style="font-size:13.5px;">Around the world, brands move more budget to creators every year, because that is where the attention is. The demand is proven. What local businesses have never had is an easy, local way in, sold by a name they already trust.</div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:34px;">US$199 / US$349 / US$699</div><div class="lbl" style="font-size:15.5px;">What a business pays, per month</div><div class="note">Three monthly plans a business can choose from. That pricing is the business's subscription, never a partner cost. ADNSUR pays nothing and takes 65% of every dollar.</div></div>
+  <section class="model"><div class="mt">What it could mean for ADNSUR</div><div class="rung"><div class="rungtag">The starting point</div><div class="mrow"><span class="mk">Local businesses on Magpie in the market</span><span class="mv">100</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">US$200</span></div><div class="mrow"><span class="mk">Magpie revenue in the market, per year</span><span class="mv">AR$390 million</span></div><div class="mtotal"><div class="n">AR$254 million</div><div class="w">a year to ADNSUR, at your 65% share</div></div><div class="mshare"><span class="sp">0.05%</span> of Argentina's digital spend in 2025</div></div><div class="rung"><div class="rungtag">The next rung</div><div class="mrow"><span class="mk">Local businesses on Magpie in the market</span><span class="mv">250</span></div><div class="mrow"><span class="mk">Average subscription, per month</span><span class="mv">US$200</span></div><div class="mrow"><span class="mk">Magpie revenue in the market, per year</span><span class="mv">AR$975 million</span></div><div class="mtotal"><div class="n">AR$634 million</div><div class="w">a year to ADNSUR, at your 65% share</div></div><div class="mshare"><span class="sp">0.12%</span> of the same digital spend in 2025</div></div><div class="mdisc">Illustrative model, not a promise. The assumptions are the lines above: 100 or 250 businesses, a US$200 average monthly subscription inside the published US$199, US$349 and US$699 business plans, a reference exchange rate of about AR$1,626 per US dollar, and the 65/35 split. The real figures depend on how fast the team at ADNSUR sells it, and they grow with every business added.</div></section>
+  <div class="src">Sources: Cámara Argentina de Agencias de Medios, annual advertising investment report (total media investment of AR$1,696,545 million in 2025, with digital at 46.6%). ADNSUR's own site and public record, 2026 (digital news outlet in Comodoro Rivadavia, Chubut, with SETA TV and Journalism Trust Initiative certification).</div>
+  <div class="seclabel">Why Local Businesses Are Left Out</div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">The creator money is organized for national brands</div><div class="note" style="font-size:13.5px;">Creator spend is growing inside an advertising market where digital already takes 46.6% of the total. That money is organized for national brands working with big creators, through agencies and platforms. A local business cannot buy into it. Deals are priced on follower counts, with no numbers for its own city. A business with one location is asked to pay for a national influencer whose followers are scattered everywhere, with only a handful in its own city. It cannot find or vet the creators who live there. It has no staff, and no time, to run creator marketing itself. And usage rights are a legal tangle. The fastest growing slice of marketing spend passes local businesses by.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">ADNSUR already holds the relationship</div><div class="note" style="font-size:13.5px;">ADNSUR already holds the trust and the sales relationships with exactly those businesses, in Comodoro Rivadavia and across Patagonia. Magpie is the product its sales team can finally sell them: a monthly subscription for every local advertiser ADNSUR already serves, recurring, at the 65% share of ADNSUR. It keeps local marketing money working in the region instead of leaking to the platforms. Magpie's creators are local, and each one shows the audience they actually have nearby before a business chooses. They are ranked on that local reach, not their total follower count, so a business books someone whose followers are neighbors who can actually walk in the door. This is the first time local businesses have had a way in that actually works for them, and in this market it exists only through ADNSUR.</div></div>
+  <div class="seclabel">How It Works</div>
+  <div class="card howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">A business sees real local numbers</div><div class="note">Every creator shows how many of their followers actually live nearby, before the business chooses anyone. Local reach first, follower count second.</div></div></div>
+  <div class="card howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">It books a creator</div><div class="note">The creator visits, experiences the business like a customer, and posts about it to the local audience that follows them.</div></div></div>
+  <div class="card howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">It gets ROI it can actually track</div><div class="note">One simple report: the posts, the reach, and the customers counted from it. Judged on numbers, not promises.</div></div></div>
+  <div class="card wide" style="text-align:center; padding:22px 16px 18px;"><div class="big grad" style="font-size:40px;">Free</div><div class="lbl" style="font-size:15.5px;">A business's first campaign</div><div class="note">The business still comps or pays the creator. Magpie takes nothing on the first one.</div></div>
+  <div class="seclabel">Who Is Behind Magpie</div>
+  <div class="card wide"><div class="lbl" style="font-size:16.5px;">Jeff Rimmer, Founder</div><div class="note" style="font-size:13.5px;">Jeff has run digital strategy for media companies for over 12 years. He has launched three startups of his own and worked with Fortune 100 companies and global influencers. Magpie sits at the intersection of all of it: the media business, the creator business, and the local business.</div></div>
+  <div class="card wide"><div class="lbl" style="font-size:15.5px;">How the partner model works</div><div class="note" style="font-size:13.5px;">Magpie opens one market at a time, with one media partner in each. The partner pays nothing and takes 65% of every Magpie dollar in its market, including businesses that sign up directly. The partner's side is promotion on its own channels and its sales team offering Magpie alongside the other media assets they sell. It is a revenue share, not a purchase.</div></div>
+  <section class="momentum"><div class="t" style="font-size:21px; margin-top:0;">Creators are joining every day</div><div class="s">Launching city by city, country by country <span class="dot">•</span> one media partner per market</div></section>
+  <section class="close"><h2>This page was made for ADNSUR.<br>The Comodoro Rivadavia and Patagonia seat is one partner only.</h2><p>If the shape of it interests you, the full picture is written up and ready to send. Just send an email and it is yours.</p><a class="reply" href="mailto:jeff@magpielocal.com" style="text-decoration:none;">Send an email</a></section>
+  <div class="signoff">One media partner for every market or country</div>
+  <div class="foot">Magpie is based in Virginia Beach and launching in cities and countries around the world.<br>This page is private and unlisted.</div>
+  </div>
+</div>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.hidden = el.getAttribute('data-lang') !== l;
+  });
+  document.querySelectorAll('.langbar button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-set') === l);
+  });
+  document.documentElement.lang = l;
+}
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
