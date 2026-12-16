@@ -1,4 +1,39 @@
 {
+ "roster-rate-card-template.html": {
+  "audience": "businesses",
+  "topic": "rates-and-pay",
+  "dek": "One rate card format for every creator on your roster: content rates up front, usage, whitelisting and exclusivity priced as their own lines, with a filled example at local scale."
+ },
+ "usage-rights-pricing-for-managers.html": {
+  "audience": "businesses",
+  "topic": "rates-and-pay",
+  "dek": "The usage pricing model, the reported market ranges by channel, and a worked example at local scale: a $200 Reel with 90 days of paid usage, priced line by line."
+ },
+ "comped-visit-playbook-for-managers.html": {
+  "audience": "businesses",
+  "topic": "comped-visits",
+  "dek": "The pre-visit agreement checklist, fair comp norms by category, copy-ready disclosure wording, and the protocol for when a creator does not post."
+ },
+ "roster-readiness-audit.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "A guided self-audit for managers: six stations, eighteen checks, and a score that shows which creators a business can actually book today."
+ },
+ "what-is-your-roster-worth-locally.html": {
+  "audience": "businesses",
+  "topic": "rates-and-pay",
+  "dek": "A worksheet that values a roster the local way, from local audience, a conservative booking pace, and each creator's own rate, with worked numbers and honest limits."
+ },
+ "release-timing-playbook-for-music.html": {
+  "audience": "businesses",
+  "topic": "local-marketing",
+  "dek": "The Magpie Street Team timing playbook: what local creator posts do in release week, on-sale week, and show week, with a week-by-week timeline."
+ },
+ "creator-scenes-for-music-promotion.html": {
+  "audience": "businesses",
+  "topic": "the-local-scene",
+  "dek": "How local creator scenes differ for music promotion, how the major music cities' scenes work, and the three tests a city has to pass before a release plan books it."
+ },
  "are-comped-meals-taxable.html": {
   "audience": "creators",
   "dek": "Yes. Fair market value is income. The thresholds, and the record habit that keeps it simple.",
