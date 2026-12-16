@@ -1741,5 +1741,35 @@
   "audience": "businesses",
   "topic": "local-marketing",
   "dek": "Off peak classes are the inventory: Austin creators who actually train there, one clear deliverable, and trial bookings as the measure."
+ },
+ "magpie-vs-bento.html": {
+  "audience": "businesses",
+  "dek": "Bento helps creators pitch brands with a contact database and AI-written emails. Magpie is where local businesses book creators in their own city, ranked by local reach.",
+  "topic": "working-with-creators"
+ },
+ "magpie-vs-glewee.html": {
+  "audience": "businesses",
+  "dek": "Glewee is a brand deal marketplace where creators apply to campaigns. Magpie books creators with businesses in their own city, ranked by local reach, from 500 followers.",
+  "topic": "working-with-creators"
+ },
+ "magpie-vs-pitchbrand.html": {
+  "audience": "businesses",
+  "dek": "PitchBrand runs AI agents that pitch brands for creators. Magpie puts creators on a local roster where businesses book them by local reach.",
+  "topic": "working-with-creators"
+ },
+ "nano-vs-micro-vs-mid-tier-creators.html": {
+  "audience": "creators",
+  "dek": "Nano, micro, and mid-tier, translated: what the tiers mean, where Magpie bands sit on the ladder, and why local share beats tier for local bookings.",
+  "topic": "finding-work"
+ },
+ "how-to-grow-a-local-following.html": {
+  "audience": "creators",
+  "dek": "Practical ways to grow an audience in your own city: the places, tags, collabs, and rhythms that build the local share businesses book.",
+  "topic": "finding-work"
+ },
+ "how-a-90-day-usage-license-works.html": {
+  "audience": "businesses",
+  "dek": "What a paid booking license covers, what it leaves out, and why a defined 90-day term protects the business and the creator.",
+  "topic": "working-with-creators"
  }
 }
