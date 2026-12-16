@@ -1584,7 +1584,7 @@ Magpie is pushing seven core markets first. In each one the founding roster is f
 
 ## Markets and service areas
 
-Magpie's founding rosters are forming in markets around the world, including the United States and Puerto Rico, the United Kingdom, Canada, New Zealand, Australia, Singapore, the United Arab Emirates, France, Spain, Portugal, Ireland, the Netherlands, Denmark and Mexico. Founding sign-ups are open in every market, and markets open in waves as each founding roster completes; every market carries the same founding status.
+Magpie's founding rosters are forming in markets around the world, including the United States and Puerto Rico, the United Kingdom, Canada, New Zealand, Australia, Singapore, the Philippines, the United Arab Emirates, France, Spain, Portugal, Ireland, the Netherlands, Denmark and Mexico. Founding sign-ups are open in every market, and markets open in waves as each founding roster completes; every market carries the same founding status.
 
 Eight US markets are defined by the full city lists below. These lists are Magpie's published metro definitions: the local audience percentage on a creator profile is the share of that creator's followers who live in the cities of their market, measured against these lists. The remaining markets are listed by their anchor city, with full definitions published as each market opens. The Virginia Beach market covers all of Hampton Roads, Virginia: the market was renamed from Hampton Roads to Virginia Beach, its anchor city, in October 2026, and its coverage did not change.
 
@@ -1659,6 +1659,12 @@ Eight US markets are defined by the full city lists below. These lists are Magpi
 - Singapore
 
 - Singapore: Magpie's Singapore founding market. Singapore business pricing is in Singapore dollars: Self-Service S$250/month plus GST where it applies (up to 5 creator visits, about S$50 per visit), Growth S$450/month plus GST where it applies (up to 10 visits, about S$45 per visit), Managed S$900/month plus GST where it applies (up to 20 visits), with S$100 off each of the first 3 months, a 3-month minimum and the founding rate held while the plan stays active. Creators join free, start at 500 total followers across platforms, and keep 97% of paid bookings (own rates from a S$65 floor). Market page: https://magpielocal.com/markets/singapore.html
+
+### Philippines
+
+- Manila
+
+- Manila: Magpie's Manila founding market, covering Metro Manila. Manila business pricing is the standard founding book in US dollars: Self-Service $199/month (up to 5 creator visits, about $40 per visit), Growth $349/month (up to 10 visits, about $35 per visit), Managed $699/month (up to 20 visits), with $100 off each of the first 3 months, a 3-month minimum and the founding rate held while the plan stays active. Creators join free, start at 500 total followers across platforms, and keep 97% of paid bookings (own rates from a $50 floor). Market page: https://magpielocal.com/markets/manila.html
 
 ### France
 
