@@ -1846,5 +1846,15 @@
   "audience": "businesses",
   "dek": "CreatorIQ is an enterprise creator platform sold by quote on annual contracts. Magpie is self-serve local booking with published pricing and creators ranked by local reach.",
   "topic": "working-with-creators"
+ },
+ "what-happens-to-your-rate-when-a-platform-changes-its-algorithm.html": {
+  "audience": "creators",
+  "topic": "rates-and-pay",
+  "dek": "Reach swings are not rate cuts: how to read a platform change, steady what you control, and talk to brands about a dip without discounting yourself."
+ },
+ "how-to-find-micro-influencers-in-edmonton.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Edmonton creators by neighborhood, from Whyte Avenue to the river valley: local audience share ranked over follower count, and the deal named in writing before the visit."
  }
 }
