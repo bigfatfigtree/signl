@@ -280,11 +280,20 @@
   <section class="av-form-sec" id="request">
     <div class="wrap">
       <h2>Run your free audit</h2>
-      <p class="av-lede">Six fields, one of them optional. That is all we need to run it. The audit is free. It builds in a few minutes and we email it to you the moment it is ready.</p>
+      <p class="av-lede">Seven fields, one of them optional. That is all we need to run it. The audit is free. It builds in a few minutes and we email it to you the moment it is ready.</p>
       <div class="form-wrap">
         <form name="business-audit" data-netlify="true" netlify-honeypot="bot-field" data-signl-form="business_audit">
           <p style="display:none"><label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field"></label></p>
           <div class="form-grid">
+            <div class="full">
+              <label for="b-lane">Which best describes you?</label>
+              <select id="b-lane" name="lane" required>
+                <option value="creator">Creator</option>
+                <option value="business" selected>Business</option>
+                <option value="manager">Manager or agent</option>
+                <option value="music">Music</option>
+              </select>
+            </div>
             <div>
               <label for="b-business">Business name</label>
               <input id="b-business" name="business" type="text" autocomplete="organization" required>
@@ -442,7 +451,7 @@
       .catch(function () { /* transient network error: keep polling */ });
   }
   form.addEventListener("submit", function () {
-    var payload = { business: field("business"), category: field("category"), city: field("city"), name: field("name"), email: field("email"), website: field("website"), hp: "" };
+    var payload = { business: field("business"), category: field("category"), city: field("city"), name: field("name"), email: field("email"), website: field("website"), lane: field("lane"), hp: "" };
     startedAt = Date.now();
     fetch(API + "/intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (r) { return r.json(); })
