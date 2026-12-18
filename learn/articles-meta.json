@@ -1871,5 +1871,30 @@
     "audience": "businesses",
     "dek": "Modash is a creator discovery platform indexing 350M+ public profiles for brand and ecommerce teams. Magpie is self-serve local booking with creators ranked by local reach.",
     "topic": "working-with-creators"
+  },
+  "find-local-influencers-birmingham.html": {
+    "audience": "businesses",
+    "dek": "Neighborhood tags from Digbeth to Moseley, the regulars play, and what local reach costs in Birmingham.",
+    "cityGuide": true
+  },
+  "find-local-influencers-leeds.html": {
+    "audience": "businesses",
+    "dek": "Neighborhood tags from Headingley to Roundhay, the Kirkgate Market play, and what local reach costs in Leeds.",
+    "cityGuide": true
+  },
+  "magpie-vs-upfluence.html": {
+    "audience": "businesses",
+    "topic": "working-with-creators",
+    "dek": "Upfluence is an e-commerce creator platform with a 15M+ profile database and quote-only annual pricing. Magpie is local booking with creators ranked by local reach."
+  },
+  "how-much-does-influencer-marketing-cost-for-a-small-restaurant.html": {
+    "audience": "businesses",
+    "topic": "rates-and-pay",
+    "dek": "The small-restaurant view: a comp at food cost, a paid booking at the creator's own rate from $50, and a published founding plan."
+  },
+  "influencer-marketing-platform-pricing-models.html": {
+    "audience": "businesses",
+    "topic": "working-with-creators",
+    "dek": "The five ways platforms charge, what each really costs as a program grows, and the questions to ask before signing."
   }
 }
