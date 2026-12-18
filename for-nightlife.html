@@ -265,6 +265,26 @@
 
 <footer class="site-foot">
   <div class="wrap">
+    <style>
+.shop-band{display:grid;gap:24px;align-items:center;background:linear-gradient(125deg,#141A16,#0B0D0C 72%);border:1px solid #263028;border-radius:28px;padding:24px;margin-top:54px;box-shadow:0 30px 60px -30px rgba(0,0,0,.65)}
+.shop-band-img{display:block;border-radius:20px;overflow:hidden;line-height:0}
+.shop-band-img img{display:block;width:100%;height:230px;object-fit:cover;object-position:50% 38%}
+@media(min-width:900px){.shop-band{grid-template-columns:1.08fr 1fr;gap:42px;padding:32px}.shop-band-img img{height:296px}}
+.shop-band-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#8FD3AC;margin:0 0 14px;font-family:'Manrope',sans-serif}
+.shop-band h2{color:#fff;font-size:clamp(1.55rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.015em;line-height:1.12;margin:0 0 14px;font-family:'Manrope',sans-serif}
+.shop-band .sb-line{color:#A9B8AC;font-size:1rem;line-height:1.65;margin:0 0 26px;max-width:46ch;font-weight:500}
+.shop-band .btn{background:var(--mint);color:var(--ink);box-shadow:0 12px 26px -12px rgba(169,232,201,.5)}
+.site-foot .foot-grid{padding-top:48px}
+    </style>
+    <div class="shop-band">
+      <a class="shop-band-img" href="shop/" aria-label="Visit the Magpie shop"><img src="assets/shop-hero-group.jpg" alt="Magpie creators wearing the Word of Mouth drop, backs and fronts" loading="lazy"></a>
+      <div class="shop-band-txt">
+        <p class="shop-band-eyebrow">Magpie Merch</p>
+        <h2>Word of Mouth \u2014 the Magpie shop</h2>
+        <p class="sb-line">Our creators wear it first. Now and then we gift pieces to creators in the cities we open, a few at a time.</p>
+        <a class="btn" href="shop/">Visit the shop <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
     <div class="foot-grid">
       <div>
         <a href="index.html"><img class="logo-img" src="assets/logo.png" alt="Magpie"></a>
