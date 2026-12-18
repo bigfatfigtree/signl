@@ -1,0 +1,67 @@
+{
+ "_meta": {
+  "note": "Live Stripe Payment Links for the Magpie shop, keyed by product slug, then by size (all Drop 001 products are single-color). Generated 2026-12-17 from the Stripe batch state in ~/workspace/merch-drop-3/. Every link carries Printful fulfillment metadata; the plink-by-plink mapping also lives in ~/workspace/xmedium-site/merch-printful-map.json."
+ },
+ "heard-around-town-tee": {
+  "2XL": "https://buy.stripe.com/28E28sdYFfQP2an8ET9R629",
+  "3XL": "https://buy.stripe.com/7sY9AU07P7kj9CP2gv9R62a",
+  "L": "https://buy.stripe.com/14AaEYcUB343g1dcV99R627",
+  "M": "https://buy.stripe.com/5kQ9AU8El7kj3erdZd9R626",
+  "S": "https://buy.stripe.com/3cIbJ23k1fQP16jbR59R625",
+  "XL": "https://buy.stripe.com/9B68wQg6N4877uH08n9R628"
+ },
+ "magpie-logo-tee": {
+  "2XL": "https://buy.stripe.com/7sYaEYg6N6gf7uH3kz9R62t",
+  "3XL": "https://buy.stripe.com/7sYfZi1bTgUT5mzg7l9R62u",
+  "L": "https://buy.stripe.com/dRmeVe07PdIH16j1cr9R62r",
+  "M": "https://buy.stripe.com/4gMcN6f2J9sreX95sH9R62q",
+  "S": "https://buy.stripe.com/8x2aEY1bTgUTcP16wL9R62p",
+  "XL": "https://buy.stripe.com/6oU00k1bT0VV2an6wL9R62s",
+  "XS": "https://buy.stripe.com/28E14og6N5cbaGT7AP9R62o"
+ },
+ "spread-the-word-long-sleeve": {
+  "2XL": "https://buy.stripe.com/cNi00k6wd6gf4iv9IX9R62m",
+  "L": "https://buy.stripe.com/8x214odYFawv5mz1cr9R62k",
+  "M": "https://buy.stripe.com/9B65kE1bTdIH4ivbR59R62j",
+  "S": "https://buy.stripe.com/4gM28s9Ip6gf02f5sH9R62i",
+  "XL": "https://buy.stripe.com/dRmfZidYF6gf8yLbR59R62l",
+  "XS": "https://buy.stripe.com/3cIbJ23k13434ivf3h9R62h"
+ },
+ "talk-local-trucker": {
+  "One size": "https://buy.stripe.com/dRmeVebQx7kj3erbR59R62n"
+ },
+ "word-gets-around-crewneck": {
+  "2XL": "https://buy.stripe.com/cNi9AU07PdIH4iv4oD9R62f",
+  "3XL": "https://buy.stripe.com/fZu5kEf2J0VV7uH8ET9R62g",
+  "L": "https://buy.stripe.com/8x2cN65s97kj7uH9IX9R62d",
+  "M": "https://buy.stripe.com/dRmcN69IpbAzeX9aN19R62c",
+  "S": "https://buy.stripe.com/00w8wQg6NfQP9CPdZd9R62b",
+  "XL": "https://buy.stripe.com/3cIdRa9Ip0VVeX92gv9R62e"
+ },
+ "word-gets-around-tee": {
+  "2XL": "https://buy.stripe.com/5kQ14o8El0VV5mz4oD9R62H",
+  "3XL": "https://buy.stripe.com/00w5kE4o5eML8yL1cr9R62I",
+  "L": "https://buy.stripe.com/bJe00k1bT487bKX5sH9R62F",
+  "M": "https://buy.stripe.com/dRm4gA4o59srbKX4oD9R62E",
+  "S": "https://buy.stripe.com/dRmeVef2J6gf4iv9IX9R62D",
+  "XL": "https://buy.stripe.com/00w9AU1bTeML3er1cr9R62G",
+  "XS": "https://buy.stripe.com/7sY14o6wdfQPcP15sH9R62C"
+ },
+ "word-of-mouth-hoodie": {
+  "2XL": "https://buy.stripe.com/28EeVe2fX6gf8yLbR59R623",
+  "3XL": "https://buy.stripe.com/eVq8wQ8El5cb3erf3h9R624",
+  "L": "https://buy.stripe.com/cNiaEYg6NgUT7uH1cr9R621",
+  "M": "https://buy.stripe.com/00w7sM8ElgUT02f1cr9R620",
+  "S": "https://buy.stripe.com/3cI8wQdYF9sr4iv3kz9R61Z",
+  "XL": "https://buy.stripe.com/4gM00kbQx5cb2an3kz9R622"
+ },
+ "word-of-mouth-tee": {
+  "2XL": "https://buy.stripe.com/5kQ3cw2fXgUT8yL2gv9R62A",
+  "3XL": "https://buy.stripe.com/bJe6oI1bT1ZZ3er08n9R62B",
+  "L": "https://buy.stripe.com/28E9AUcUB8on4iv3kz9R62y",
+  "M": "https://buy.stripe.com/4gMeVe5s95cb02faN19R62x",
+  "S": "https://buy.stripe.com/cNi3cw6wd7kj6qD7AP9R62w",
+  "XL": "https://buy.stripe.com/00w4gA6wd0VV16jg7l9R62z",
+  "XS": "https://buy.stripe.com/aFabJ21bT6gfcP17AP9R62v"
+ }
+}
