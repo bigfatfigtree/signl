@@ -6,6 +6,20 @@ order: Drop 001 (Word of Mouth), 8 real products with Jeff's final art,
 real Stripe Payment Links for every size, noindex removed. Still not
 linked from the main site nav; the shop lives at /shop/.
 
+**Redesigned 2026-12-17 (Jeff: the first design was "too AI looking"):**
+white premium layout matched to the main site's system (Manrope, warm
+ink, soft shadows, brand gradient as accent only). The marquee scroller
+and the dark cinematic dressing are gone. Hero is people wearing the
+pieces. Imagery rule, enforced by the order of `images[]` in
+products.json: for any product with a back print, the BACK leads the
+grid card and the product carousel; every carousel includes Printful
+model/lifestyle shots of people wearing the piece (generated from the
+real print files via the Printful mockup generator, store 19069310 —
+see ~/workspace/merch-drop-3/tools/mockups_model.py). Copy rewritten
+as a real shirt company would write it; brand language stays in Jeff's
+three terms (talk local, word of mouth, heard around town) and the
+creator-gifting line stays verbatim in the hero.
+
 Back end is the shared machinery, same as Extra Medium's merch store:
 Printful store 19069310 fulfills, Stripe Payment Links take the money.
 This folder is only the shop experience.

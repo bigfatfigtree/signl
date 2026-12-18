@@ -1,8 +1,10 @@
-/* Magpie Merch — storefront renderer.
+/* Magpie Shop — storefront renderer.
    Both shop pages are rendered from products.json; checkout URLs come
    from merch-links.json (same pattern as Extra Medium's merch store).
-   Adding a product = one object in products.json + one entry in
-   merch-links.json + images in img/. No HTML changes. */
+   Image order in products.json is the display order everywhere: for
+   products with a back print, the back is images[0] and leads the grid
+   card and the product carousel. Adding a product = one object in
+   products.json + one entry in merch-links.json + images in img/. */
 (function () {
   "use strict";
   var money = function (n) { return "$" + n; };
@@ -23,13 +25,11 @@
     return product.colors.length > 1 ? color + " / " + size : size;
   };
 
-  function cardHTML(p, i) {
+  function cardHTML(p) {
     var meta = [p.garment, p.colors.map(function (c) { return c.name; }).join(" / "),
       p.sizes[0] + "\u2013" + p.sizes[p.sizes.length - 1]].join(" \u00B7 ");
     return '<a class="pcard" href="product.html?p=' + encodeURIComponent(p.slug) + '">' +
-      '<div class="imgw"><img src="' + esc(p.images[0].src) + '" alt="' + esc(p.images[0].alt) + '" loading="lazy">' +
-      (p.badge ? '<span class="badge"><i>\u25CF</i> ' + esc(p.badge) + "</span>" : "") +
-      '<span class="num" aria-hidden="true">0' + (i + 1) + "</span></div>" +
+      '<div class="imgw"><img src="' + esc(p.images[0].src) + '" alt="' + esc(p.images[0].alt) + '" loading="lazy"></div>' +
       '<div class="pcard-b"><h3>' + esc(p.name) + "</h3>" +
       '<p class="tag">' + esc(p.tagline) + "</p>" +
       '<p class="meta">' + esc(meta) + "</p>" +
@@ -49,11 +49,6 @@
   function initShop(catalog) {
     var grid = document.getElementById("pgrid");
     if (grid) renderGrid(grid, catalog.products, null);
-    var heroImg = document.querySelector("[data-hero-img]");
-    if (heroImg && catalog.products.length) {
-      heroImg.src = catalog.products[0].images[0].src;
-      heroImg.alt = catalog.products[0].images[0].alt;
-    }
   }
 
   function initProduct(catalog, links) {
@@ -62,10 +57,10 @@
     var p = null;
     catalog.products.forEach(function (x) { if (x.slug === slug) p = x; });
     if (!p) {
-      root.innerHTML = '<p class="pdesc" style="color:var(--mut)">That piece is not in this drop. <a href="index.html" style="text-decoration:underline">Back to the shop \u2192</a></p>';
+      root.innerHTML = '<p class="pdesc" style="color:var(--ink2)">That piece is not in this drop. <a href="index.html" style="text-decoration:underline">Back to the shop \u2192</a></p>';
       return;
     }
-    document.title = p.name + " \u2014 Magpie Merch";
+    document.title = p.name + " \u2014 Magpie Shop";
 
     var state = { color: p.colors[0].name, size: null };
     var linkFor = function () {
@@ -78,12 +73,16 @@
     }).join("");
 
     root.innerHTML =
-      '<div class="pgal"><img class="pmain" id="pmain" src="' + esc(p.images[0].src) + '" alt="' + esc(p.images[0].alt) + '">' +
+      '<div class="pgal"><div class="pstage"><img class="pmain" id="pmain" src="' + esc(p.images[0].src) + '" alt="' + esc(p.images[0].alt) + '">' +
+      (p.images.length > 1 ? '<button type="button" class="parrow prev" id="pPrev" aria-label="Previous photo">\u2039</button>' +
+        '<button type="button" class="parrow next" id="pNext" aria-label="Next photo">\u203A</button>' +
+        '<span class="pcount" id="pCount">1 / ' + p.images.length + "</span>" : "") +
+      "</div>" +
       (p.images.length > 1 ? '<div class="pthumbs">' + thumbs + "</div>" : "") + "</div>" +
       '<div class="pbuy">' +
-      '<p class="kick">Drop ' + esc(catalog.drop.id) + " \u2014 " + esc(catalog.drop.name) +
-      (p.badge ? ' <span class="dot">\u00B7</span> ' + esc(p.badge) : "") + "</p>" +
+      '<p class="eyebrow">Drop ' + esc(catalog.drop.id) + " \u2014 " + esc(catalog.drop.name) + "</p>" +
       "<h1>" + esc(p.name) + "</h1>" +
+      '<p class="ptag">' + esc(p.tagline) + "</p>" +
       '<p class="pprice">' + money(p.price) + "</p>" +
       '<p class="pdesc">' + esc(p.description) + "</p>" +
       '<div class="buybox">' +
@@ -151,15 +150,26 @@
       });
       refreshBuy();
     });
+
+    /* Carousel: images[0] (the back, when there is one) shows first;
+       thumbs and arrows step through in products.json order. */
     var main = document.getElementById("pmain");
+    var count = document.getElementById("pCount");
+    var idx = 0;
+    function show(i) {
+      idx = (i + p.images.length) % p.images.length;
+      main.src = p.images[idx].src;
+      main.alt = p.images[idx].alt;
+      if (count) count.textContent = (idx + 1) + " / " + p.images.length;
+      root.querySelectorAll("[data-thumb]").forEach(function (x) {
+        x.classList.toggle("on", Number(x.getAttribute("data-thumb")) === idx);
+      });
+    }
     root.addEventListener("click", function (e) {
       var t = e.target.closest("[data-thumb]");
-      if (!t || !main) return;
-      var im = p.images[Number(t.getAttribute("data-thumb"))];
-      main.src = im.src; main.alt = im.alt;
-      root.querySelectorAll("[data-thumb]").forEach(function (x) {
-        x.classList.toggle("on", x === t);
-      });
+      if (t) { show(Number(t.getAttribute("data-thumb"))); return; }
+      if (e.target.closest("#pPrev")) show(idx - 1);
+      if (e.target.closest("#pNext")) show(idx + 1);
     });
     refreshBuy();
 
@@ -168,7 +178,7 @@
   }
 
   getJSON("products.json").then(function (catalog) {
-    if (document.getElementById("pgrid") || document.querySelector("[data-hero-img]")) initShop(catalog);
+    if (document.getElementById("pgrid")) initShop(catalog);
     if (document.getElementById("pdetail")) {
       getJSON("merch-links.json").then(function (links) { initProduct(catalog, links); });
     }
