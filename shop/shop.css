@@ -59,8 +59,10 @@
 .drop-label{font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg2)}
 
 /* ---------- hero ---------- */
-.hero{padding:64px 0 8px;background:var(--bg)}
-.hero-copy{max-width:760px}
+.hero{padding:44px 0 8px;background:var(--bg)}
+.hero-photo{margin:0;border-radius:var(--r-md);overflow:hidden;background:var(--panel)}
+.hero-photo img{width:100%;height:auto;display:block}
+.hero-copy{max-width:760px;margin-top:48px}
 .hero h1{font-weight:800;font-size:clamp(3rem,7vw,5.6rem);line-height:.98;letter-spacing:-.028em;margin-top:18px}
 .hero .lede{margin-top:22px;font-size:1.16rem;line-height:1.6;color:var(--ink2);max-width:600px}
 .hero-gift{margin-top:16px;font-size:1rem;line-height:1.55;color:var(--ink);font-weight:600;max-width:600px}
@@ -68,11 +70,7 @@
 .hero-facts{display:flex;gap:26px}
 .hero-facts span{font-size:.86rem;color:var(--ink3);font-weight:600}
 .hero-facts b{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--ink);margin-right:5px}
-.hero-gallery{display:grid;grid-template-columns:1.9fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;margin-top:48px}
-.hero-gallery figure{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--panel);margin:0}
-.hero-gallery img{width:100%;height:100%;object-fit:cover}
-.hero-gallery .hg-main{grid-row:1 / span 2;min-height:520px}
-.hero-gallery figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 14px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+
 
 /* ---------- intro ---------- */
 .intro{padding:84px 0 8px}
@@ -169,18 +167,13 @@
   .pdetail{grid-template-columns:1fr;gap:36px}
   .how-grid{grid-template-columns:1fr}
   .intro-grid{grid-template-columns:1fr}
-  .hero-gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}
-  .hero-gallery .hg-main{grid-column:1 / span 2;grid-row:auto;min-height:0;aspect-ratio:4/3}
-  .hero-gallery .hg-side{aspect-ratio:1/1}
-  .hero-gallery .hg-side:last-child{display:none}
 }
 @media (max-width:640px){
   .mshop .wrap{padding:0 20px}
   .mshop-head .wrap{padding:0 20px;gap:18px}
   .mshop-head nav{display:none}
-  .hero{padding:44px 0 4px}
-  .hero-gallery{gap:10px;margin-top:34px}
-  .hero-gallery figcaption{font-size:.62rem;padding:6px 10px;left:10px;bottom:10px}
+  .hero{padding:26px 0 4px}
+  .hero-copy{margin-top:34px}
   .intro,.drop,.how{padding-top:56px}
   .how{padding-bottom:56px}
   .pgrid,.pgrid-more{grid-template-columns:1fr}
