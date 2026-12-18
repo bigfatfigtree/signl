@@ -1,0 +1,326 @@
+{
+ "_meta": {
+  "note": "Magpie merch catalog, Drop 001 (Word of Mouth), LIVE 2026-12-17. The shop pages render entirely from this file; checkout links live in merch-links.json. All products are real Printful sync products (store 19069310) with Stripe Payment Links per size."
+ },
+ "drop": {
+  "id": "001",
+  "name": "Word of Mouth",
+  "status": "live"
+ },
+ "products": [
+  {
+   "colors": [
+    {
+     "hex": "#26262a",
+     "name": "Vintage Black"
+    }
+   ],
+   "description": "A heavyweight hoodie in garment-washed black. The gradient magpie sits small at the chest; the back carries the whole idea, a magpie in full flight across type a block wide: WORD OF MOUTH, with magpielocal.com underneath. Built for the people who are known on their own streets first.",
+   "garment": "Oversized washed hoodie",
+   "images": [
+    {
+     "alt": "Vintage black oversized hoodie, front: a small gradient magpie logo at the chest",
+     "src": "img/hoodie-front.png"
+    },
+    {
+     "alt": "Vintage black oversized hoodie, back: a magpie in full flight across the words WORD OF MOUTH in tall cream type, magpielocal.com underneath",
+     "src": "img/hoodie-back.png"
+    }
+   ],
+   "name": "Word of Mouth Hoodie",
+   "price": 85,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "slug": "word-of-mouth-hoodie",
+   "specs": [
+    "Heavyweight fleece hoodie, garment-washed vintage black",
+    "Small gradient chest print, full back print",
+    "Printed to order, one at a time, never pulled from a stockpile",
+    "Sizes S to 3XL"
+   ],
+   "status": "live",
+   "tagline": "Small mark up front. The whole argument on the back."
+  },
+  {
+   "colors": [
+    {
+     "hex": "#ece1c8",
+     "name": "Ivory"
+    }
+   ],
+   "description": "A garment-dyed ivory tee with the gradient magpie at the chest. The back is an engraved scene: a magpie on a street sign above the rooftops, a gradient sun rising behind it, HEARD AROUND TOWN arched over the top. The neighborhood is the audience.",
+   "garment": "Garment-dyed tee",
+   "images": [
+    {
+     "alt": "Ivory garment-dyed tee, front: the gradient magpie logo at the center of the chest",
+     "src": "img/heard-front.png"
+    },
+    {
+     "alt": "Ivory tee, back: an engraved magpie perched on a street sign above city rooftops, a blue to green gradient sun behind it, HEARD AROUND TOWN arched over the top and magpielocal.com below",
+     "src": "img/heard-back.png"
+    }
+   ],
+   "name": "Heard Around Town Tee",
+   "price": 35,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "slug": "heard-around-town-tee",
+   "specs": [
+    "Garment-dyed heavyweight tee, ivory",
+    "Gradient chest print, full illustrated back print",
+    "Printed to order, one at a time, never pulled from a stockpile",
+    "Sizes S to 3XL"
+   ],
+   "status": "live",
+   "tagline": "Heard around town."
+  },
+  {
+   "colors": [
+    {
+     "hex": "#252c3f",
+     "name": "Navy"
+    }
+   ],
+   "description": "An oversized navy crewneck. The gradient magpie sits small at the chest, CITY BY CITY runs down the left sleeve, and the back stays simple: THE WORD GETS AROUND arched over the cream bird, magpielocal.com underneath.",
+   "garment": "Oversized crewneck sweatshirt",
+   "images": [
+    {
+     "alt": "Navy oversized crewneck sweatshirt, front: a small gradient magpie logo at the chest",
+     "src": "img/crew-front.png"
+    },
+    {
+     "alt": "Navy crewneck, back: THE WORD GETS AROUND arched in cream over a cream magpie, magpielocal.com underneath",
+     "src": "img/crew-back.png"
+    },
+    {
+     "alt": "Navy crewneck from the side: CITY BY CITY printed down the left sleeve in cream",
+     "src": "img/crew-sleeve.png"
+    }
+   ],
+   "name": "The Word Gets Around Crewneck",
+   "price": 65,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "slug": "word-gets-around-crewneck",
+   "specs": [
+    "Oversized fleece crewneck, navy",
+    "Small gradient chest print, full back print, left sleeve print",
+    "Printed to order, one at a time, never pulled from a stockpile",
+    "Sizes S to 3XL"
+   ],
+   "status": "live",
+   "tagline": "The word gets around."
+  },
+  {
+   "colors": [
+    {
+     "hex": "#1b1b1d",
+     "name": "Black"
+    }
+   ],
+   "description": "A black long sleeve with the gradient magpie at the chest and a sleeve on each side of the argument: CITY BY CITY down one arm, HEARD AROUND TOWN down the other. The back has three magpies in flight around SPREAD THE WORD.",
+   "garment": "Long sleeve tee",
+   "images": [
+    {
+     "alt": "Black long sleeve tee, front: the gradient magpie logo at the center of the chest, printed sleeves just visible at the edges",
+     "src": "img/ls-front.png"
+    },
+    {
+     "alt": "Black long sleeve tee, back: three magpies in flight around the words SPREAD THE WORD in tall cream type, magpielocal.com underneath",
+     "src": "img/ls-back.png"
+    },
+    {
+     "alt": "Side view of the black long sleeve: HEARD AROUND TOWN printed down the sleeve in white",
+     "src": "img/ls-sleeve-heard.png"
+    },
+    {
+     "alt": "Side view of the black long sleeve: CITY BY CITY printed down the sleeve in white",
+     "src": "img/ls-sleeve-city.png"
+    }
+   ],
+   "name": "Spread the Word Long Sleeve",
+   "price": 45,
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "slug": "spread-the-word-long-sleeve",
+   "specs": [
+    "Classic long sleeve tee, black",
+    "Gradient chest print, full back print, both sleeves printed",
+    "Printed to order, one at a time, never pulled from a stockpile",
+    "Sizes XS to 2XL"
+   ],
+   "status": "live",
+   "tagline": "Spread the word."
+  },
+  {
+   "colors": [
+    {
+     "hex": "#2456c8",
+     "name": "Royal / White / Royal"
+    }
+   ],
+   "description": "A foam-front trucker: white panel, royal mesh, royal brim. TALK LOCAL in big royal bubble type across the front, the gradient bird worked into the middle, the magpie wordmark underneath. One instruction, worn loud.",
+   "garment": "Foam trucker hat",
+   "images": [
+    {
+     "alt": "Foam trucker hat with a white front panel, royal mesh and a royal brim: TALK LOCAL in bold royal bubble type with the gradient magpie between the words and the magpie wordmark underneath",
+     "src": "img/hat-front.png"
+    }
+   ],
+   "name": "Talk Local Trucker",
+   "price": 30,
+   "sizes": [
+    "One size"
+   ],
+   "slug": "talk-local-trucker",
+   "specs": [
+    "Foam front panel, mesh back, snapback closure",
+    "Front print",
+    "Printed to order, one at a time, never pulled from a stockpile",
+    "One size"
+   ],
+   "status": "live",
+   "tagline": "Talk local."
+  },
+  {
+   "colors": [
+    {
+     "hex": "#1b1b1d",
+     "name": "Black"
+    }
+   ],
+   "description": "The simplest piece in the drop: a black tee with the white magpie pulled straight from the app icon, no box around it, set in the center of the chest. Nothing else on it.",
+   "garment": "Classic tee",
+   "images": [
+    {
+     "alt": "Black tee, front: the white magpie bird from the Magpie app icon, no box around it, set in the center of the chest",
+     "src": "img/logo-tee-front.png"
+    }
+   ],
+   "name": "Magpie Logo Tee",
+   "price": 35,
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "slug": "magpie-logo-tee",
+   "specs": [
+    "Classic midweight tee, black",
+    "Single chest print, the white icon bird",
+    "Printed to order, one at a time, never pulled from a stockpile",
+    "Sizes XS to 3XL"
+   ],
+   "status": "live",
+   "tagline": "Just the bird."
+  },
+  {
+   "colors": [
+    {
+     "hex": "#1b1b1d",
+     "name": "Black"
+    }
+   ],
+   "description": "The Word of Mouth print on a black tee, in the full XS to 3XL range. Small gradient magpie at the chest; the back carries the flying magpie across type a block wide, same as the hoodie.",
+   "garment": "Classic tee",
+   "images": [
+    {
+     "alt": "Black tee, front: a small gradient magpie logo at the chest",
+     "src": "img/wom-tee-front.png"
+    },
+    {
+     "alt": "Black tee, back: a magpie in full flight across the words WORD OF MOUTH in tall cream type, magpielocal.com underneath",
+     "src": "img/wom-tee-back.png"
+    }
+   ],
+   "name": "Word of Mouth Tee",
+   "price": 35,
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "slug": "word-of-mouth-tee",
+   "specs": [
+    "Classic midweight tee, black",
+    "Small gradient chest print, full back print",
+    "Printed to order, one at a time, never pulled from a stockpile",
+    "Sizes XS to 3XL"
+   ],
+   "status": "live",
+   "tagline": "The hoodie print, on a tee."
+  },
+  {
+   "colors": [
+    {
+     "hex": "#252c3f",
+     "name": "Navy"
+    }
+   ],
+   "description": "The crewneck design on a navy tee, in the full XS to 3XL range. Small gradient magpie at the chest; THE WORD GETS AROUND arched over the cream bird on the back.",
+   "garment": "Classic tee",
+   "images": [
+    {
+     "alt": "Navy tee, front: a small gradient magpie logo at the chest",
+     "src": "img/wga-tee-front.png"
+    },
+    {
+     "alt": "Navy tee, back: THE WORD GETS AROUND arched in cream over a cream magpie, magpielocal.com underneath",
+     "src": "img/wga-tee-back.png"
+    }
+   ],
+   "name": "The Word Gets Around Tee",
+   "price": 35,
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "slug": "word-gets-around-tee",
+   "specs": [
+    "Classic midweight tee, navy",
+    "Small gradient chest print, full back print",
+    "Printed to order, one at a time, never pulled from a stockpile",
+    "Sizes XS to 3XL"
+   ],
+   "status": "live",
+   "tagline": "The word gets around."
+  }
+ ]
+}
