@@ -54,15 +54,15 @@ window.SIG_CONFIG = {
 
   /* ---------------- the locked answer set -------------------------------- */
   var ANSWERS = {
-    costBusiness: "Three founding plans. Self-Service is $199 a month with 5 creator visits. Growth is $349 with 10. Managed is $699 with 20. Founding businesses get $100 off the first month ($99, $249, $599), with a 3-month minimum, and they keep the founding rate while the plan stays active. Paid bookings and licensing are available on every plan.",
+    costBusiness: "Three founding plans. Self-Service is $199 a month with 5 creator bookings. Growth is $349 with 10. Scale is $599 with 20. Founding businesses get $100 off the first month ($99, $249, $599), with a 3-month minimum, and they keep the founding rate while the plan stays active. Paid bookings and licensing are available on every plan.",
     costCreator: "Creators pay nothing to join, and comped visits are always free. The only creator cost anywhere is 3% on a paid booking, so you keep 97% of your rate. That is the whole list.",
-    costBoth: "For businesses: founding plans run $199 to $699 a month, with $100 off the first month and a 3-month minimum. For creators: free to join, and the only cost is 3% on a paid booking. Pick a door and I will walk you through your side in full.",
+    costBoth: "For businesses: founding plans run $199 to $599 a month, with $100 off the first month and a 3-month minimum. For creators: free to join, and the only cost is 3% on a paid booking. Pick a door and I will walk you through your side in full.",
     localReach: "Local reach is the share of a creator's audience that actually lives in the market. A creator with 6,240 followers and 58% local reach puts roughly 3,600 neighbors in front of a business. A national account with a million followers might have 200 people in the same city. Magpie ranks on the local number.",
     deliverable: "A comped visit is 1 post or reel, plus 1 story that shares the post. the Standard Visit, honest and disclosed. A post inside the week counts as delivered.",
     ugc: "Yes, in effect, and the local part is the point. Generic UGC is content from anyone, anywhere, often people who have never visited. On Magpie, local creators your customers already follow post to their own audiences, right here in your city. Any post can be licensed for your own channels and ads: a paid booking includes one standard license, 90 days of repost and ad use, and a comped post can be licensed at the creator's listed fee, with the creator approving each use and keeping 97%. Until it is licensed, a comped post is native share only.",
     rights: "Rights follow the visit, never the plan. A comped visit is native share only: the business can reshare the post natively with credit, with no ad use. A paid booking includes one standard license: 90 days of repost and paid ad use, agreed inside the booking terms. To license a comped post, the business pays the creator's listed licensing fee, the creator approves each use, and the creator keeps 97%. Nothing is ever perpetual.",
     guarantee: "That is covered by the Visit Guarantee. If a week passes with no post, the visit does not count against the plan and it is replaced. The visit itself is made good, never a cash refund.",
-    rollover: "Unused visits roll into the next month, then expire. One month of carry, maximum.",
+    rollover: "Unused bookings roll into the next month, then expire. One month of carry, maximum.",
     cities: "Magpie is rolling out across founding markets worldwide, and founding enrollment is open now. Nashville is the priority market. The Cities page carries the full list.",
     tiers: "You can join from 500 followers. Tiers are set by your stacked audience: Neighbors from 500 to 2,000, Locals from 2,000 to 15,000, and Headliners above 15,000. Businesses rank you on local reach, so a small audience that lives in one city beats a big audience scattered everywhere.",
     momentum: "Momentum is Magpie's on-time score for creators. Deliver your posts and you earn Momentum. It builds badges and priority in business invites, so the creators who deliver on time get booked more.",
@@ -110,7 +110,7 @@ window.SIG_CONFIG = {
       },
       {
         say: [
-          "The creator visits with a code, so the visit is verified in store. Then comes the post: 1 post or reel, plus 1 story that shares the post.",
+          "The creator bookings with a code, so the visit is verified in store. Then comes the post: 1 post or reel, plus 1 story that shares the post.",
           "The Standard Visit: honest and disclosed, live at least 30 days. The visit is tracked to the post, and results land on your dashboard at day 7, 14, and 30."
         ],
         card: "track",
@@ -255,9 +255,9 @@ window.SIG_CONFIG = {
     },
     plans: function () {
       var rows = [
-        { n: "Self-Service", p: "$199", v: "5 creator visits / mo", b: "First month $99", feat: false },
-        { n: "Growth", p: "$349", v: "10 creator visits / mo", b: "First month $249", feat: true },
-        { n: "Managed", p: "$699", v: "20 creator visits / mo", b: "First month $599", feat: false }
+        { n: "Self-Service", p: "$199", v: "5 creator bookings / mo", b: "First month $99", feat: false },
+        { n: "Growth", p: "$349", v: "10 creator bookings / mo", b: "First month $249", feat: true },
+        { n: "Scale", p: "$599", v: "20 creator bookings / mo", b: "First month $499", feat: false }
       ];
       var html = '<div class="sigx-card"><div class="sigx-card-k">Founding plans</div>';
       rows.forEach(function (r) {
@@ -266,7 +266,7 @@ window.SIG_CONFIG = {
           '<div class="sigx-plan-right"><span class="sigx-plan-price">' + r.p + '<small>/mo</small></span>' +
           '<span class="sigx-plan-badge">' + r.b + '</span></div></div>';
       });
-      html += '<p class="sigx-card-note">$100 founding credit on month one · 3-month minimum · Unused visits roll into the next month, then expire.</p></div>';
+      html += '<p class="sigx-card-note">$100 founding credit on month one · 3-month minimum · Unused bookings roll into the next month, then expire.</p></div>';
       return html;
     },
     steps: function () {
@@ -553,7 +553,7 @@ window.SIG_CONFIG = {
         .then(function () { renderCtas(CTA_CRE); });
     } else if (route.kind === "businessSignup") {
       state.door = "business";
-      sayAsync("Founding enrollment for businesses is open, and applying takes minutes. Founding plans run $199 to $699 a month with $100 off the first month, and you keep the founding rate while the plan stays active. The button takes you straight to the application.")
+      sayAsync("Founding enrollment for businesses is open, and applying takes minutes. Founding plans run $199 to $599 a month with $100 off the first month, and you keep the founding rate while the plan stays active. The button takes you straight to the application.")
         .then(function () {
           renderCtas(CTA_BIZ.concat([{ label: "See full pricing", href: CFG.links.pricing }]));
           renderChips([

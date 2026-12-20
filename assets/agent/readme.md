@@ -70,7 +70,7 @@ Business door (5 steps, each with an embedded app-pattern card):
 1. A creator profile → sample creator card (Jordan Ellis, labeled Preview)
 2. The two-tap invite → offer dock card (post + story, tracked code)
 3. Visit tracked to the post → tracking card (Visit Guarantee)
-4. Founding plans card ($199/$349/$699, first-month $99/$249/$599)
+4. Founding plans card ($199/$349/$599, first-month $99/$249/$499)
    → CTAs: businesses.html#apply, pricing.html
 
 Creator door (5 steps):
@@ -90,8 +90,8 @@ Momentum, who runs it. All drawn from the ANSWERS set in sig-agent.js only.
 ## Answer-set canon source
 
 Locked product facts, Jeff 2026-10-26 pricing + rights lock, matching the
-homepage FAQ and pricing page: founding rates $199/$349/$699 with the $100
-first-month founding credit, 3-month minimum, unused visits roll into the
+homepage FAQ and pricing page: founding rates $199/$349/$599 with the $100
+first-month founding credit, 3-month minimum, unused bookings roll into the
 next month then expire; comped visits are native share only; paid bookings
 include one standard 90-day license (repost + paid ad); licensing a comped
 post is at the creator's listed fee, creator keeps 97%; comp visit = 1 post
