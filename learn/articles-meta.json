@@ -320,6 +320,11 @@
   "dek": "The facts, must-mentions, and logistics to share, and the script and verdict to leave out.",
   "topic": "working-with-creators"
  },
+ "how-to-book-a-local-influencer.html": {
+  "audience": "businesses",
+  "dek": "The full booking workflow in seven steps: one goal, a local reach shortlist, a short brief, written terms, a hosted visit, proof, and a rebooking.",
+  "topic": "working-with-creators"
+ },
  "how-to-find-food-creators-in-miami.html": {
   "audience": "businesses",
   "dek": "Wynwood to Little Havana: finding Miami food creators whose audiences, Spanish-speaking included, can actually visit.",
@@ -1875,6 +1880,16 @@
  "find-local-influencers-birmingham.html": {
   "audience": "businesses",
   "dek": "Neighborhood tags from Digbeth to Moseley, the regulars play, and what local reach costs in Birmingham.",
+  "cityGuide": true
+ },
+ "find-local-influencers-belfast.html": {
+  "audience": "businesses",
+  "dek": "Cathedral Quarter to Ballyhackamore, plus all of Northern Ireland: finding Belfast creators by neighborhood, not skyline.",
+  "cityGuide": true
+ },
+ "find-local-influencers-brighton.html": {
+  "audience": "businesses",
+  "dek": "The Lanes to Hove: finding Brighton creators whose audience actually lives in the city, not just visiting the seafront.",
   "cityGuide": true
  },
  "find-local-influencers-leeds.html": {
