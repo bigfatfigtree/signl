@@ -652,7 +652,7 @@
 .shopx .diff.paper2 p{color:var(--ink-2);}
 .shopx .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;align-items:stretch;}
 .shopx .plan{
-  background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 28px;
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:38px 32px;
   display:flex;flex-direction:column;
 }
 .shopx .plan.hot{border:1.5px solid var(--ink);box-shadow:var(--shadow-sm);position:relative;}
@@ -663,10 +663,10 @@
 }
 .shopx .plan h3{font-size:19px;font-weight:800;}
 .shopx .plan .who{font-size:14px;color:var(--ink-2);font-weight:600;margin-top:4px;line-height:1.45;min-height:40px;}
-.shopx .plan .amt{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:16px;}
+.shopx .plan .amt{font-size:50px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:18px;}
 .shopx .plan .amt small{font-size:17px;font-weight:700;color:var(--ink-2);letter-spacing:0;}
-.shopx .plan .firstmo{font-size:14px;font-weight:800;color:var(--signal-deep);margin-top:7px;}
-.shopx .plan ul{list-style:none;margin:20px 0 24px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;}
+.shopx .plan .firstmo{font-size:14px;font-weight:700;color:var(--ink-2);margin-top:9px;}
+.shopx .plan ul{list-style:none;margin:24px 0 26px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:11px;}
 .shopx .plan li{display:flex;gap:9px;font-size:14.5px;font-weight:600;color:var(--ink-2);align-items:flex-start;line-height:1.45;}
 .shopx .plan li svg{color:var(--signal);flex:none;margin-top:3px;}
 .shopx .plan li b{color:var(--ink);}
