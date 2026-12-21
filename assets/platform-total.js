@@ -7,7 +7,16 @@
    platform totals (GET /api/public/totals on the app, Jeff's
    per-platform counting method); the number printed in the HTML is
    the fallback if that fetch fails, and the final state no-JS and
-   reduced-motion readers see as-is. Fires once per page load. */
+   reduced-motion readers see as-is. Fires once per page load.
+   2026-12-20 fix (Jeff): the count-up now waits for the target to
+   SETTLE before it starts. The old code animated toward whatever
+   target it had at the moment — the printed fallback — and then, if
+   the live total arrived late (or only on a retry), snapped straight
+   to the live number. On a slow connection that read as: climb fast
+   to the fallback, sit there through the retry backoff, then jump.
+   Now the animation runs exactly once, toward the settled target:
+   the live total when it lands, the printed fallback only when
+   every fetch attempt is spent. */
 (function () {
   var grid = document.getElementById('lfGrid');
   var countEl = document.getElementById('lfCount');
@@ -45,19 +54,27 @@
     countEl.textContent = fmt(target);
   }
 
-  /* Live target: the app's platform totals. If the fetch lands
-     after the animation already finished, the printed number updates
-     to the live one; the dots stay lit.
-     2026-12-06 fix: the fetch RETRIES with backoff instead of
-     firing once. The old single attempt (15s abort, no retry) left
-     the printed fallback standing forever whenever the totals
-     request was slow or dropped — the desktop homepage showed the
-     stale Dec-3 fallback (31,289,780) while the live total was
-     39.5M+, reproduced by the daily health check and by delaying
-     the totals response past the abort in a local render. A
-     failure (or a nonsense answer) now schedules another attempt;
-     only when every attempt is spent does the fallback stand. */
-  var finished = false;
+  /* Target settling: the count-up (and the reduced-motion final
+     state) wait until the target is settled — the live total has
+     landed, or every retry is spent and the printed fallback stands.
+     Once settled, the target never changes again, so the number can
+     only ever move in the one count-up. */
+  var settled = false;
+  var settleCbs = [];
+  function onSettled(cb) { if (settled) cb(); else settleCbs.push(cb); }
+  function settle() {
+    if (settled) return;
+    settled = true;
+    var cbs = settleCbs; settleCbs = [];
+    for (var i = 0; i < cbs.length; i++) cbs[i]();
+  }
+
+  /* Live target: the app's platform totals. The fetch RETRIES with
+     backoff instead of firing once (2026-12-06 fix: the old single
+     attempt left the printed fallback standing forever whenever the
+     totals request was slow or dropped). A failure (or a nonsense
+     answer) schedules another attempt; only when every attempt is
+     spent does the target settle on the fallback. */
   var gotLive = false;
   function fetchTotals(attempt) {
     if (gotLive) return;
@@ -73,40 +90,53 @@
         if (n && isFinite(n) && n > 0) {
           gotLive = true;
           target = n;
-          if (finished) countEl.textContent = fmt(target);
+          settle();
         } else { throw new Error('bad'); }
       })
       .catch(function () {
         if (timer) clearTimeout(timer);
         var delays = [2500, 6000, 12000, 25000];
         if (attempt < delays.length) setTimeout(function () { fetchTotals(attempt + 1); }, delays[attempt]);
+        else settle();
       });
   }
-  try { fetchTotals(0); } catch (e) { /* fallback stands */ }
+  try { fetchTotals(0); } catch (e) { settle(); }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) { finished = true; setFinal(); return; }
+  if (reduce || !('IntersectionObserver' in window)) {
+    onSettled(function () { setFinal(); });
+    return;
+  }
 
+  /* One count-up, started only when BOTH the band is in view and
+     the target has settled — whichever happens second. */
   var started = false;
+  var inView = false;
+  function maybeStart() {
+    if (started || !inView || !settled) return;
+    started = true;
+    var t0 = null;
+    countEl.textContent = '0';
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / DUR, 1);
+      var ez = 1 - Math.pow(1 - p, 3);
+      var lit = Math.round(N * ez);
+      for (var j = 0; j < lit; j++) dots[order[j]].classList.add('lit');
+      countEl.textContent = fmt(target * ez);
+      if (p < 1) requestAnimationFrame(frame);
+      else setFinal();
+    }
+    requestAnimationFrame(frame);
+  }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (!e.isIntersecting || started) return;
-      started = true;
+      if (!e.isIntersecting) return;
+      inView = true;
       io.disconnect();
-      var t0 = null;
-      countEl.textContent = '0';
-      function frame(ts) {
-        if (!t0) t0 = ts;
-        var p = Math.min((ts - t0) / DUR, 1);
-        var ez = 1 - Math.pow(1 - p, 3);
-        var lit = Math.round(N * ez);
-        for (var j = 0; j < lit; j++) dots[order[j]].classList.add('lit');
-        countEl.textContent = fmt(target * ez);
-        if (p < 1) requestAnimationFrame(frame);
-        else { finished = true; setFinal(); }
-      }
-      requestAnimationFrame(frame);
+      maybeStart();
     });
   }, { threshold: 0.6 });
   io.observe(grid.parentNode && grid.closest ? (grid.closest('.lfband') || grid) : grid);
+  onSettled(maybeStart);
 })();
