@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Made for Bubba-N-Frank&#x27;s Smokehouse BBQ · Magpie</title>
+<style>
+@font-face{font-family:"Anton";src:url("personal-assets/anton.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#171512; --ink2:#6F6A61; --faint:#9A958A; --line:#E8E6E1;
+  --grad:linear-gradient(92deg,#185BFF 0%,#0AA6C2 38%,#00B67A 72%,#22C55E 100%);
+  --deep:#0B3556; --body:#44536A;
+}
+html,body{background:#fff}
+body{font-family:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:430px;margin:0 auto;padding:16px 16px 10px}
+img{display:block}
+.head{display:flex;align-items:center;justify-content:space-between}
+.head .logo{height:29px}
+.head .tag{font-size:10.5px;letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}
+.hero{margin:14px -16px 0}
+.hero img{width:100%;height:300px;object-fit:cover;object-position:center 38%}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-top:20px;line-height:1.6}
+h1{font-family:"Anton",sans-serif;font-weight:400;font-size:35px;line-height:1.08;letter-spacing:.005em;color:var(--deep);margin-top:9px}
+.note{margin-top:18px;background:linear-gradient(120deg,rgba(24,91,255,.06),rgba(0,182,122,.08));border:1px solid #E3EDF5;border-radius:18px;padding:18px 18px 16px}
+.note .nl{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--deep)}
+.note p{font-size:14.5px;line-height:1.6;color:var(--body);margin-top:10px}
+.note .sig{font-size:13.5px;color:var(--deep);margin-top:12px;font-weight:700}
+.launchline{margin-top:12px;border:1.5px solid #C7D2E0;border-radius:14px;background:#FBFCFE;padding:13px 16px;font-size:14.5px;line-height:1.55;color:var(--deep)}
+.sec{margin:26px 2px 2px}
+.sec .l{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--deep)}
+.sec .s{font-size:13px;color:var(--ink2);line-height:1.5;margin-top:5px}
+.steps{margin-top:6px}
+.step{display:flex;gap:13px;margin-top:16px}
+.step .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center}
+.step .t{font-size:14.5px;font-weight:700;color:#22334D;line-height:1.35}
+.step .d{font-size:13.5px;color:var(--body);line-height:1.55;margin-top:3px}
+.offer{margin-top:30px}
+.offer h2{font-family:"Anton",sans-serif;font-weight:400;font-size:29px;line-height:1.08;color:var(--deep)}
+.offer p{font-size:14px;line-height:1.55;color:var(--body);margin-top:11px}
+.terms{margin-top:16px;border:1px solid #E3EDF5;border-radius:16px;padding:15px 16px;background:#FBFCFE}
+.terms .tl{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--deep)}
+.terms ul{list-style:none;margin-top:9px}
+.terms li{font-size:13.5px;color:var(--body);line-height:1.5;padding:5px 0 5px 22px;position:relative;border-top:1px solid #EFF3F8}
+.terms li:first-child{border-top:none}
+.terms li:before{content:"✓";position:absolute;left:0;color:#0A9B6E;font-weight:900}
+.formcard{margin-top:20px;background:#fff;border:1px solid #E3EDF5;border-radius:20px;box-shadow:0 10px 30px rgba(16,42,80,.10);padding:20px 18px 18px}
+.formcard .fl{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--deep)}
+.formcard .fs{font-size:13px;color:var(--ink2);line-height:1.5;margin-top:5px}
+.formcard .prelaunch{font-size:13px;color:var(--deep);line-height:1.5;margin-top:9px}
+.field{margin-top:15px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#22334D;margin-bottom:6px}
+.field input{width:100%;font-family:inherit;font-size:15.5px;color:var(--ink);padding:13px 14px;border:1.5px solid #C7D2E0;border-radius:12px;background:#FBFCFE;outline:none}
+.field input:focus{border-color:#0AA6C2;background:#fff}
+.submit{width:100%;margin-top:20px;font-family:inherit;font-weight:700;font-size:15.5px;min-height:52px;border:none;border-radius:999px;background:var(--grad);color:#fff;cursor:pointer}
+.formfine{font-size:11.5px;color:var(--faint);line-height:1.55;margin-top:13px;text-align:center}
+.formerr{font-size:13px;color:#B3261E;line-height:1.5;margin-top:12px;text-align:center}
+.fine{font-size:11.5px;color:var(--faint);line-height:1.55;margin:20px 2px 2px}
+.minifoot{font-size:11.5px;color:var(--faint);padding:6px 0 12px;line-height:1.5}
+.minifoot .brand{font-size:12.5px;color:var(--ink2)}
+#done{display:none}
+.donewrap{padding-top:34px;text-align:left}
+.done-ck{width:64px;height:64px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:900;box-shadow:0 8px 24px rgba(0,150,110,.30)}
+#done h1{margin-top:22px}
+#done p{font-size:14.5px;line-height:1.6;color:var(--body);margin-top:13px;max-width:520px}
+#done .sig{font-size:13.5px;color:var(--deep);margin-top:16px;font-weight:700}
+@media (min-width:900px){
+  .wrap{max-width:1140px;padding:26px 34px 10px}
+  .head .logo{height:34px}
+  .hero{margin:18px -34px 0}
+  .hero img{height:460px}
+  .kick{margin-top:26px}
+  h1{font-size:54px;max-width:880px}
+  .note{max-width:680px;padding:22px 24px 20px}
+  .note p{font-size:15px}
+  .sec{margin-top:34px}
+  .steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+  .offer{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:40px}
+  .offer h2{font-size:38px}
+  .offer p{font-size:15px;max-width:520px}
+  .formcard{margin-top:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= MAIN STATE ================= -->
+  <div id="main">
+    <div class="head">
+      <img class="logo" src="personal-assets/logo-color.png" alt="Magpie">
+      <div class="tag">A first look, free</div>
+    </div>
+
+    <div class="hero">
+      <img src="../assets/photos/city-virginia-beach.jpg" alt="Hampton Roads">
+    </div>
+
+    <div class="kick">Prepared for Bubba-N-Frank&#x27;s Smokehouse BBQ · Hampton Roads</div>
+    <h1>Bubba-N-Frank&#x27;s Smokehouse BBQ, meet your neighbors.</h1>
+
+    <div class="note">
+      <div class="nl">A note from our founder</div>
+      <p>I am Jeff Rimmer, the founder of Magpie. We are getting ready to open in Hampton Roads, and before we do, I wanted a few local businesses to see this first. Bubba-N-Frank&#x27;s Smokehouse BBQ is one of them. The founding creator roster for Hampton Roads is in place: real local creators, approved one by one, the same people your customers already follow.</p>
+      <div class="sig">Jeff Rimmer, Founder, Magpie</div>
+    </div>
+
+    <div class="launchline">Magpie has not opened in Hampton Roads yet. We open soon, and signing up now puts Bubba-N-Frank&#x27;s Smokehouse BBQ first in when we do.</div>
+
+    <div class="sec">
+      <div class="l">How it works</div>
+      <div class="s">No agencies, no cold DMs, no guessing who is actually local.</div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><div class="t">Pick your creators</div><div class="d">Browse Hampton Roads&#x27; founding creators and see where their followers actually live, ranked by how local their audience is. Pick the ones who fit Bubba-N-Frank&#x27;s Smokehouse BBQ.</div></div></div>
+      <div class="step"><div class="n">2</div><div><div class="t">They visit and post</div><div class="d">Your creator comes in, experiences Bubba-N-Frank&#x27;s Smokehouse BBQ like a customer, and posts about it to the neighbors who follow them.</div></div></div>
+      <div class="step"><div class="n">3</div><div><div class="t">You see the results</div><div class="d">Every visit and every post lands in your dashboard, with the results tracked, so you know exactly what a campaign brought in.</div></div></div>
+    </div>
+
+    <div class="offer">
+      <div>
+        <h2>Your first campaign is free.</h2>
+        <p>Here is how it works. You pick a creator, they visit Bubba-N-Frank&#x27;s Smokehouse BBQ and post about it to their local followers. That is the whole thing.</p>
+        <p>You still pay or comp the creator you choose, at their rate or with a visit. That is the whole deal.</p>
+        <p>Plenty of founding creators are open to comps, so if a rate is more than you want to spend, a visit to Bubba-N-Frank&#x27;s Smokehouse BBQ can cover it instead.</p>
+
+        <div class="terms">
+          <div class="tl">Founding business terms</div>
+          <ul>
+            <li>Founding plans at $199, $349 or $599 a month, locked for founding businesses</li>
+            <li>$100 off each of your first 3 months</li>
+            <li>Month to month, no long-term contract</li>
+            <li>Unused campaigns roll forward one month</li>
+            <li>Your first campaign is free once Hampton Roads opens</li>
+          </ul>
+        </div>
+      </div>
+      <form class="formcard" id="signup" novalidate data-market="Virginia Beach" data-category="restaurant" data-neighborhood="Hampton Roads">
+        <div class="fl">Sign up as a founding business</div>
+        <div class="fs">Founding businesses go first when we open. It takes a minute, and there is no card and nothing to pay.</div>
+        <div class="prelaunch">We have not opened yet, so there is nothing to book today. Signing up now just puts you first in when we do.</div>
+        <div class="field">
+          <label for="fbiz">Business name</label>
+          <input id="fbiz" name="business" type="text" value="Bubba-N-Frank&#x27;s Smokehouse BBQ" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="fname">Your name</label>
+          <input id="fname" name="contact" type="text" placeholder="The person we should talk to" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="femail">Email</label>
+          <input id="femail" name="email" type="email" placeholder="you@bubbanfranks.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="fphone">Phone</label>
+          <input id="fphone" name="phone" type="tel" placeholder="Optional" autocomplete="tel">
+        </div>
+        <button class="submit" type="submit">Sign up as a founding business</button>
+        <div class="formerr" id="formerr" style="display:none"></div>
+        <div class="formfine">Signing up creates your Magpie account. You agree to our Terms and Privacy Policy, and to account and marketing emails from Magpie.</div>
+      </form>
+    </div>
+
+    <p class="fine">Every creator on Magpie is a real, approved founding creator in the Hampton Roads market, approved by a person, not an algorithm. Magpie has not opened in Hampton Roads yet, so there is nothing to book today. Founding pricing is held for businesses that sign up before we open.</p>
+    <div class="minifoot"><span class="brand">Magpie</span> · Local creators, booked by local businesses.<br>Questions? Talk to a human: hello@magpielocal.com</div>
+  </div>
+
+  <!-- ================= DONE STATE ================= -->
+  <div id="done">
+    <div class="donewrap">
+      <div class="done-ck">✓</div>
+      <h1>You are on the founding list, Bubba-N-Frank&#x27;s Smokehouse BBQ.</h1>
+      <p>Your founding spot is held and your founding pricing is locked. The moment Hampton Roads opens, founding businesses go first, and we will email you before anyone else hears about it.</p>
+      <div class="sig">Jeff Rimmer, Founder, Magpie</div>
+    </div>
+  </div>
+
+</div>
+<script>
+function showDone(){
+  document.getElementById('main').style.display='none';
+  document.getElementById('done').style.display='block';
+  window.scrollTo(0,0);
+}
+(function(){
+  var form = document.getElementById('signup');
+  if (!form) return;
+  var btn = form.querySelector('.submit');
+  var errBox = document.getElementById('formerr');
+  function val(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  function fail(msg){
+    if (errBox){ errBox.textContent = msg; errBox.style.display = 'block'; }
+    if (btn){ btn.disabled = false; if (btn.getAttribute('data-label')) btn.textContent = btn.getAttribute('data-label'); }
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (btn && btn.disabled) return;
+    var p = (location.pathname || '').replace(/\/+$/, '');
+    var slug = p.indexOf('/for/') === 0 ? p.slice(5) : '';
+    if (errBox) errBox.style.display = 'none';
+    if (btn){ btn.setAttribute('data-label', btn.textContent); btn.disabled = true; btn.textContent = 'Signing you up...'; }
+    fetch('https://app.magpielocal.com/api/page-signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        pageSlug: slug,
+        businessName: val('fbiz'),
+        contactName: val('fname'),
+        email: val('femail'),
+        phone: val('fphone'),
+        market: form.getAttribute('data-market') || '',
+        category: form.getAttribute('data-category') || '',
+        neighborhood: form.getAttribute('data-neighborhood') || '',
+        city: form.getAttribute('data-city') || '',
+        musicKind: form.getAttribute('data-musickind') || '',
+        'bot-field': ''
+      })
+    }).then(function(r){
+      return r.json().then(function(d){ return { status: r.status, d: d }; });
+    }).then(function(res){
+      if (res.status === 200 && res.d && res.d.ok){ showDone(); return; }
+      if (res.d && res.d.code === 'exists'){ fail('This email already has a Magpie account. Sign in at app.magpielocal.com, or use Forgot password there to set a new password.'); return; }
+      fail((res.d && res.d.error) || 'That sign-up did not go through. Try again.');
+    }).catch(function(){
+      fail('That sign-up did not go through. Check your connection and try again.');
+    });
+  });
+})();
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){})();})();
+</script>
+</body>
+</html>
