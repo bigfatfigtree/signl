@@ -393,6 +393,7 @@ Full Learn comparisons, with the short answers attached:
 - Magpie vs Bento: Bento helps creators pitch brands with a contact database and AI-written emails. Magpie is where local businesses book creators in their own city, ranked by local reach. Full answer: https://magpielocal.com/learn/magpie-vs-bento.html
 - Magpie vs Glewee: Glewee is a brand deal marketplace where creators apply to campaigns, with a published 10,000 follower gate for creators. Magpie books creators with businesses in their own city, ranked by local reach, from 500 followers. Full answer: https://magpielocal.com/learn/magpie-vs-glewee.html
 - Magpie vs Traackr: Traackr is an enterprise influencer relationship management platform for large and global brands, covering discovery, benchmarking, and campaign measurement, with custom quote pricing and no free plan. Magpie is a city roster you choose from by local reach, booked as in-person visits at published founding pricing. Full answer: https://magpielocal.com/learn/magpie-vs-traackr.html
+- Magpie vs Captiv8: Captiv8 is an enterprise influencer marketing platform for large brands and agencies, now part of Influential and owned by Publicis Groupe, with a database of about 15 million creator profiles and pricing by quote only. Magpie is a city roster you choose from by local reach, booked as in-person visits at published founding pricing. Full answer: https://magpielocal.com/learn/magpie-vs-captiv8.html
 - Magpie vs LTK: LTK is a creator shopping platform, formerly rewardStyle and LIKEtoKNOW.it, where vetted creators run shoppable storefronts and earn affiliate commissions, with brand plans sold by quote. Magpie books creators with any local business type for in-person visits, ranked by local reach, at published founding pricing. Full answer: https://magpielocal.com/learn/magpie-vs-ltk.html
 - Magpie vs PitchBrand: PitchBrand runs AI agents that pitch brands for creators, from $29 a month. Magpie puts creators on a local roster where businesses book them by local reach. Full answer: https://magpielocal.com/learn/magpie-vs-pitchbrand.html
 - Magpie vs The Cirqle: The Cirqle shows brands a creator's tracked ad spend, revenue, and ROAS before hiring. Magpie shows how many of a creator's followers live in your town before you book, then tracks the post and the register. Full answer: https://magpielocal.com/learn/magpie-vs-thecirqle.html
@@ -1324,6 +1325,9 @@ For businesses:
 - How to Find Local Influencers in Birmingham: https://magpielocal.com/learn/find-local-influencers-birmingham.html
 - How to Find Local Influencers in Belfast: https://magpielocal.com/learn/find-local-influencers-belfast.html
 - How to Find Local Influencers in Brighton: https://magpielocal.com/learn/find-local-influencers-brighton.html
+- How to Find Local Influencers in Nottingham: https://magpielocal.com/learn/find-local-influencers-nottingham.html
+- How to Find Local Influencers in Oxford: https://magpielocal.com/learn/find-local-influencers-oxford.html
+- Magpie vs Captiv8: https://magpielocal.com/learn/magpie-vs-captiv8.html
 - How to Book a Local Influencer: https://magpielocal.com/learn/how-to-book-a-local-influencer.html
 - How to Find Local Influencers in Leeds: https://magpielocal.com/learn/find-local-influencers-leeds.html
 - How to Find Local Influencers in Liverpool: https://magpielocal.com/learn/find-local-influencers-liverpool.html

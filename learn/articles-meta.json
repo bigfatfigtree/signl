@@ -1941,5 +1941,20 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "LTK is a creator shopping platform built on storefronts and affiliate commissions. Magpie is local booking with creators ranked by local reach."
+ },
+ "find-local-influencers-nottingham.html": {
+  "audience": "businesses",
+  "dek": "The Lace Market to West Bridgford: finding Nottingham creators whose audience actually lives in the city, not just passing through the centre.",
+  "cityGuide": true
+ },
+ "find-local-influencers-oxford.html": {
+  "audience": "businesses",
+  "dek": "Jericho to Cowley Road: finding Oxford creators whose audience actually lives in the city, not just visiting for the day.",
+  "cityGuide": true
+ },
+ "magpie-vs-captiv8.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Captiv8 is an enterprise influencer marketing platform for large brands and agencies, with pricing by quote only. Magpie is local booking with creators ranked by local reach."
  }
 }
