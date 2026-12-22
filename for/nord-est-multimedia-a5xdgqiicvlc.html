@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nord Est Multimedia × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-word{ text-align:center; padding:24px 18px 2px; font-size:27px; font-weight:850; letter-spacing:3.5px; }
+  .placeband .pb-sub{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2.4px; text-transform:uppercase; color:var(--muted); padding-top:5px; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:10px 18px 18px; line-height:1.5; }
+  .herocard{ margin-top:26px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+             padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .herocard img{ width:100%; border-radius:13px; display:block; }
+  .herocard .hc-cap{ font-size:13px; color:var(--muted); line-height:1.55; padding:10px 6px 2px; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.4; }
+  .note{ margin-top:14px; font-size:14.5px; color:var(--muted); line-height:1.6; text-align:center; padding:0 4px; }
+  .mkt{ margin-top:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 16px; }
+  .mkt .mt{ font-size:16.5px; font-weight:800; letter-spacing:-.2px; }
+  .mkt .md{ font-size:13.5px; color:var(--muted); line-height:1.55; margin-top:3px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:14px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note2{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .widecard{ margin-top:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 17px; }
+  .widecard .wt{ font-size:17px; font-weight:800; line-height:1.3; }
+  .widecard .wd{ font-size:14px; color:var(--muted); line-height:1.6; margin-top:6px; }
+  .close{ text-align:center; padding:40px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+</style>
+</head>
+<body><body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Nord Est Multimedia <span class="x">x</span> Magpie</div>
+    <div class="private">A private page for the <b>Nord Est Multimedia</b> team.</div>
+    <div class="rule"></div>
+  </header>
+  <div class="placeband">
+    <div class="pb-word">NORD EST MULTIMEDIA</div>
+    <div class="pb-sub">Newspapers and Television - Northeast Italy</div>
+    <div class="pb-cap">Prepared for Nord Est Multimedia.</div>
+  </div>
+  <section class="headline">
+    <div class="kicker">Made for Nord Est Multimedia, Italy</div>
+    <h1>Italy already trusts your papers and your stations. Now it can <span class="grad">book its creators</span> through you too.</h1>
+    <p class="sub">Five newspapers and Telefriuli reach the northeast every day, and your own direct sales force sells that cluster as one buy. Magpie adds the one product advertisers keep asking about and nobody in Italy sells this way yet: local creators, bookable through the sales team they already buy from.</p>
+  </section>
+  <div class="seclabel">Why now</div>
+  <div class="widecard">
+    <div class="wt">Creator marketing is where the money is going. Local was left out of it.</div>
+    <div class="wd">Influencer marketing is a $32.55 billion global industry in 2025 (Influencer Marketing Hub, Benchmark Report 2025). U.S. creator ad spend hit $37.1 billion in 2025, up 26% in a year (IAB). Polaris Market Research puts Italy's influencer marketing market at $540.75 million in 2025, up from $459.64 million in 2024. Almost all of that money flows to national and global brands through big agencies. Local businesses, the ones who advertise with groups like yours, had no door in. Magpie is that door, built new for local: local creators, local businesses, in-person visits, and a live ROI receipt on every booking. Nord Est Multimedia would be the company that brings it to Italy, exclusively.</div>
+  </div>
+  <div class="seclabel">What Nord Est Multimedia brings</div>
+  <div class="grid2">
+    <div class="card"><div class="big grad">5</div><div class="lbl">newspapers: Il Piccolo, Messaggero Veneto, Mattino di Padova, Tribuna di Treviso and La Nuova di Venezia e Mestre</div></div>
+    <div class="card"><div class="big grad">1</div><div class="lbl">TV station, Telefriuli, plus the digital and social properties of every title</div></div>
+    <div class="card"><div class="big grad">1</div><div class="lbl">direct sales force, built in house by buying the local Manzoni branch, already selling the whole cluster to local businesses</div></div>
+    <div class="card"><div class="big grad">6</div><div class="lbl">home cities as the launch base: Venice, Padua, Treviso, Trieste, Udine and Belluno</div></div>
+  </div>
+  <p class="note">That combination, five dailies, a TV station and a direct sales force in a single group, is what no other Italian candidate can match. It is also the honest shape of this offer: your home region in the northeast is the launch base, and your promotion and sales machine is what carries Magpie across Italy.</p>
+  <div class="herocard">
+    <img src="/assets/photos/creator-recording-disclosure.jpg" alt="A local creator recording content">
+    <div class="hc-cap">Local creators in Italy are already posting to local audiences every day. Magpie is how a business books them, and how your team sells it.</div>
+  </div>
+  <section class="headline">
+    <div class="kicker">The idea</div>
+    <h1 style="font-size:29px;">Local businesses book local creators, <span class="grad">ranked by how local their audience really is.</span></h1>
+    <p class="sub">Magpie is a platform where businesses book creators who actually live in the market, come in, experience the place, and post about it to their own local followers. A restaurant group, a dealer, or a dental practice picks creators by the share of their audience that lives right here, not by a follower count from somewhere else.</p>
+  </section>
+  <div class="seclabel">Your home ground</div>
+  <div class="mkt"><div class="mt">Venice and Mestre</div><div class="md">Home of La Nuova di Venezia e Mestre. One of the most visited cities in the world, with hotels, restaurants and attractions that have a year round reason to be seen.</div></div>
+  <div class="mkt"><div class="mt">Padua</div><div class="md">Home of Mattino di Padova. A university and business city with a deep base of local advertisers and a busy historic centre.</div></div>
+  <div class="mkt"><div class="mt">Trieste</div><div class="md">Home of Il Piccolo. A port city with coffee culture, retail and cross border trade, and a loyal local readership.</div></div>
+  <div class="mkt"><div class="mt">Treviso, Udine and Belluno</div><div class="md">Home of Tribuna di Treviso, Messaggero Veneto and Telefriuli. Family businesses, food and wine country, and the Dolomites on the doorstep.</div></div>
+  <div class="seclabel">How it runs with your team</div>
+  <div class="howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">Your sales force sells it, and your pages and air sell it too</div><div class="note2">Your direct sales force adds Magpie to the buys it already makes. No new department, no new hires, no fee to carry it. And promotion across your newspapers, Telefriuli and digital sends other businesses to sign up directly. Both channels pay you the same 65%.</div></div></div>
+  <div class="howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Businesses book local creators</div><div class="note2">An advertiser picks local creators by local reach, books a visit or a paid post at the creator's own rate, and the creator comes in, experiences the business, and posts honestly, clearly disclosed as a partnership.</div></div></div>
+  <div class="howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Everyone sees what came back</div><div class="note2">Every booking produces a live ROI receipt: what ran, who it reached nearby, and what it returned. It stays live and keeps updating, so renewals sell themselves.</div></div></div>
+  <p class="note">Magpie runs everything behind it: the platform, the creator roster, payments, and the receipts. Your team's job is the part they already do best, selling local businesses.</p>
+  <div class="seclabel">The partnership</div>
+  <div class="widecard">
+    <div class="wt">65/35 in your favor. No fee. Nothing to buy.</div>
+    <div class="wd">Nord Est Multimedia keeps 65% of everything Magpie bills in Italy, including businesses that sign up directly from your promotion. Magpie keeps 35% and runs the platform. There is no license fee, no minimum, and no cost to carry it: your side of the deal is promotion and your sales team selling, which is the business you are already in. The subscriptions are paid by local businesses for their own creator marketing. That is their charge, never yours. One exclusive partner per country, granted at signing, and in Italy that partner would be Nord Est Multimedia.</div>
+  </div>
+  <div class="widecard">
+    <div class="wt">The prize, sized with the math showing.</div>
+    <div class="wd">Year one runs on two channels, and both pay you 65%. The first is your sales force selling Magpie into accounts it already has: 15 to 35 paying businesses is a fair planning range for that channel. The second is your own promotion. Promoted across five newspapers, Telefriuli and digital, Magpie will also draw businesses that simply sign up. The deck models that second channel at 1% to 3% of a 6,500 prospect planning pool in the home footprint, roughly 65 to 195 more businesses. That pool is a planning assumption, printed here, not a published count. Combined, year one models at about 80 to 230 paying businesses, roughly $240,000 to $966,000 in Magpie billings, of which about $156,000 to $628,000 is Nord Est Multimedia's 65%. At maturity, around year three, that base grows to 200 to 500 paying businesses, at $600,000 to $2.1 million a year in billings, and Nord Est Multimedia's share is roughly $390,000 to $1.37 million a year, from a product that costs nothing to carry. Countrywide expansion beyond the home region is upside on top of that model. The full math, with every assumption printed, is in the deck.</div>
+  </div>
+  <section class="close">
+    <h2>Start with Italy.</h2>
+    <p>This page is the short version, made for Nord Est Multimedia. Want the full picture, with the market numbers and the first 90 days laid out? Just reply to Jeff's email and he will send the deck over in writing. No call needed to get started.</p>
+  </section>
+  <div class="foot">Magpie - Local creators, booked by local businesses.<br>Questions? Talk to a human: hello@magpielocal.com<br>This page was made for Nord Est Multimedia and is private and unlisted.</div>
+</div>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
