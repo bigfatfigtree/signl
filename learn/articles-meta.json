@@ -1956,5 +1956,55 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "Captiv8 is an enterprise influencer marketing platform for large brands and agencies, with pricing by quote only. Magpie is local booking with creators ranked by local reach."
+ },
+ "how-brands-choose-between-five-similar-creators.html": {
+  "audience": "both",
+  "dek": "When five creators look equal on content, the booking goes to the reliable one: local fit, clear terms, an easy yes, and a delivery record a brand can trust.",
+  "topic": "finding-work"
+ },
+ "how-to-find-micro-influencers-in-chicago.html": {
+  "audience": "businesses",
+  "dek": "Logan Square to Pilsen: finding Chicago micro creators by neighborhood, ranked by local audience share over follower count.",
+  "topic": "working-with-creators"
+ },
+ "how-to-find-micro-influencers-in-dallas-fort-worth.html": {
+  "audience": "businesses",
+  "dek": "Two downtowns, one metro: finding Dallas-Fort Worth micro creators by neighborhood on both sides of the Trinity, ranked by local reach.",
+  "topic": "working-with-creators"
+ },
+ "how-to-find-micro-influencers-in-houston.html": {
+  "audience": "businesses",
+  "dek": "Houston is a stack of neighborhood markets, from Montrose to Asiatown to Katy: find micro creators pocket by pocket, ranked by local audience share over follower count.",
+  "topic": "local-marketing"
+ },
+ "how-to-find-micro-influencers-in-montreal.html": {
+  "audience": "businesses",
+  "dek": "Montreal creators by neighborhood and in two languages, from the Plateau to Mile End: local audience share ranked over follower count, and the deal named in writing before the visit.",
+  "topic": "working-with-creators"
+ },
+ "short-form-video-hooks-that-work-for-local-places.html": {
+  "audience": "both",
+  "dek": "Show the door, the dish, or the before and after first: the first two seconds, in the order a neighbor decides.",
+  "topic": "local-marketing"
+ },
+ "ugc-portfolio-examples.html": {
+  "audience": "creators",
+  "dek": "Three pieces do the convincing: one product demo, one honest review, one local spot, each labeled with the deliverable and what the business did with it.",
+  "topic": "finding-work"
+ },
+ "vancouver-gyms-and-fitness-studios-working-with-local-creators.html": {
+  "audience": "businesses",
+  "dek": "Off-peak classes are the inventory: Vancouver gyms and studios fill them with creators who already train there, ranked by local reach, and count trials as the scoreboard.",
+  "topic": "local-marketing"
+ },
+ "why-local-businesses-renew-some-creators-and-ghost-others.html": {
+  "audience": "businesses",
+  "dek": "Renewal is decided by the handoff, not the post: communication, timing, and the recap are what bring a business back.",
+  "topic": "working-with-creators"
+ },
+ "your-rate-card-audit-five-numbers-to-update-every-quarter.html": {
+  "audience": "creators",
+  "dek": "Local reach, delivery record, categories, usage pricing, and availability: the quarterly check that keeps a rate card honest.",
+  "topic": "rates-and-pay"
  }
 }
