@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Holston Valley Broadcasting × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-word{ text-align:center; padding:24px 18px 2px; font-size:27px; font-weight:850; letter-spacing:3.5px; }
+  .placeband .pb-sub{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2.4px; text-transform:uppercase; color:var(--muted); padding-top:5px; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:10px 18px 18px; line-height:1.5; }
+  .herocard{ margin-top:26px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+             padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .herocard img{ width:100%; border-radius:13px; display:block; }
+  .herocard .hc-cap{ font-size:13px; color:var(--muted); line-height:1.55; padding:10px 6px 2px; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.4; }
+  .note{ margin-top:14px; font-size:14.5px; color:var(--muted); line-height:1.6; text-align:center; padding:0 4px; }
+  .mkt{ margin-top:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 16px; }
+  .mkt .mt{ font-size:16.5px; font-weight:800; letter-spacing:-.2px; }
+  .mkt .md{ font-size:13.5px; color:var(--muted); line-height:1.55; margin-top:3px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:14px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note2{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .widecard{ margin-top:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 17px; }
+  .widecard .wt{ font-size:17px; font-weight:800; line-height:1.3; }
+  .widecard .wd{ font-size:14px; color:var(--muted); line-height:1.6; margin-top:6px; }
+  .close{ text-align:center; padding:40px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Holston Valley <span class="x">×</span> Magpie</div>
+    <div class="private">A private page for the <b>Holston Valley Broadcasting</b> team.</div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="placeband">
+    <div class="pb-word">HOLSTON VALLEY</div>
+    <div class="pb-sub">Broadcasting · Kingsport, Tennessee</div>
+    <div class="pb-cap">Prepared for Holston Valley Broadcasting.</div>
+  </div>
+
+  <section class="headline">
+    <div class="kicker">Made for Holston Valley, Tri-Cities</div>
+    <h1>The Tri-Cities already trusts your stations. Now it can <span class="grad">book its creators</span> through you too.</h1>
+    <p class="sub">Your cluster reaches this market every day on six radio stations and two TV stations. Magpie adds the one product your advertisers keep asking about and nobody local sells yet: local creators, bookable through the sales team they already buy from.</p>
+  </section>
+
+  <div class="seclabel">Why now</div>
+  <div class="widecard">
+    <div class="wt">Creator marketing is where the money is going. Local was left out of it.</div>
+    <div class="wd">Influencer marketing is a $32.55 billion global industry in 2025, up from $24 billion in 2024 (Influencer Marketing Hub, Benchmark Report 2025). U.S. creator ad spend hit $37.1 billion in 2025, up 26% in a year (IAB). Goldman Sachs expects the wider creator economy to approach $480 billion by 2027. Almost all of that money flows to national brands through big agencies. Local businesses, the ones who advertise on stations like yours, had no door in. Magpie is that door, built new for local: local creators, local businesses, in-person visits, and a live ROI receipt on every booking. Holston Valley would be the company that brings it to the Tri-Cities, exclusively.</div>
+  </div>
+
+  <div class="seclabel">The market you already cover</div>
+  <div class="grid2">
+    <div class="card"><div class="big grad">605,081</div><div class="lbl">people in the Tri-Cities metro area (Johnson City, Kingsport, Bristol and the counties around them)</div></div>
+    <div class="card"><div class="big grad">331,520</div><div class="lbl">TV households in your DMA, ranked #101 of 210 in the country</div></div>
+    <div class="card"><div class="big grad">6,458</div><div class="lbl">employer businesses in just the two core counties. That is the advertiser base this sells to</div></div>
+    <div class="card"><div class="big grad">8</div><div class="lbl">stations in your cluster: 6 radio and 2 TV, sold by one in-house sales team</div></div>
+  </div>
+  <p class="note">The anchors are the kind advertisers build a year around: Bristol Motor Speedway's two NASCAR weekends, Food City across the whole region, and a festival calendar from Rhythm &amp; Roots to Fun Fest and Trail Days.</p>
+
+  <div class="herocard">
+    <img src="/assets/photos/creator-recording-disclosure.jpg" alt="A local creator recording content">
+    <div class="hc-cap">Local creators in the Tri-Cities are already posting to local audiences every day. Magpie is how a business books them, and how your team sells it.</div>
+  </div>
+
+  <section class="headline">
+    <div class="kicker">The idea</div>
+    <h1 style="font-size:29px;">Local businesses book local creators, <span class="grad">ranked by how local their audience really is.</span></h1>
+    <p class="sub">Magpie is a platform where businesses book creators who actually live in the market, come in, experience the place, and post about it to their own local followers. A dealership, a dental practice, or a restaurant group picks creators by the share of their audience that lives right here, not by a follower count from somewhere else. Your advertisers already understand reach. This is reach they can point at on a map.</p>
+  </section>
+
+  <div class="seclabel">Where your advertisers already are</div>
+  <div class="mkt"><div class="mt">Johnson City</div><div class="md">The largest core city at 74,943 people, and the youngest, with ETSU's roughly 14,000 students keeping a young audience here year-round. The Mall at Johnson City and a busy downtown dining scene anchor the retail side.</div></div>
+  <div class="mkt"><div class="mt">Kingsport</div><div class="md">Your home base, 57,530 people. Fort Henry Mall, the Stone Drive dealer corridor, and a downtown that fills up every July for Fun Fest.</div></div>
+  <div class="mkt"><div class="mt">Bristol</div><div class="md">One city split by the state line down State Street, about 44,500 people across both sides. Bristol Motor Speedway seats 146,000, The Pinnacle brings regional shoppers in, and Rhythm &amp; Roots fills the streets every September.</div></div>
+  <div class="mkt"><div class="mt">The wider Tri-Cities</div><div class="md">Greeneville, Elizabethton, Jonesborough, Erwin, and Abingdon, Virginia, home of Food City's headquarters. One metro, one buy, the same footprint your stations already sell.</div></div>
+
+  <div class="seclabel">How it runs with your team</div>
+  <div class="howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">Your team sells it, and your air sells it too</div><div class="note2">Your account executives add Magpie to the buys they already make. No new department, no new hires, no fee to carry it. And the cluster's own promotion of Magpie, on air and online, sends other businesses to sign up directly. Both channels pay you the same 65%.</div></div></div>
+  <div class="howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">Businesses book local creators</div><div class="note2">An advertiser picks Tri-Cities creators by local reach, books a visit or a paid post at the creator's own rate, and the creator comes in, experiences the business, and posts honestly, clearly disclosed as a partnership.</div></div></div>
+  <div class="howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">Everyone sees what came back</div><div class="note2">Every booking produces a live ROI receipt: what ran, who it reached nearby, and what it returned. It stays live and keeps updating, so renewals sell themselves.</div></div></div>
+  <p class="note">Magpie runs everything behind it: the platform, the creator roster, payments, and the receipts. Your team's job is the part they already do best, selling local businesses.</p>
+
+  <div class="seclabel">Creators, signing now</div>
+  <div class="widecard">
+    <div class="wt">The founding Tri-Cities roster is already taking shape.</div>
+    <div class="wd">Eight verified local creators have been found and are being invited as founding creators right now, across Johnson City, Kingsport, and the Bristol and Abingdon side of the market, from a few thousand followers to more than 300,000. Between them they hold roughly 555,000 followers, most of them right here in the region. The roster is small today and honest about it: it builds the way every Magpie market builds, founding creators first, then wave after wave as businesses start booking.</div>
+  </div>
+
+  <div class="seclabel">The partnership</div>
+  <div class="widecard">
+    <div class="wt">65/35 in your favor. No fee. Nothing to buy.</div>
+    <div class="wd">Holston Valley keeps 65% of everything Magpie bills in the Tri-Cities, including businesses that sign up directly. Magpie keeps 35% and runs the platform. There is no license fee, no minimum, and no cost to carry it: your side of the deal is promotion and your sales team selling, which is the business you are already in. The subscriptions are paid by local businesses, $199 to $599 a month for their own creator marketing. That is their charge, never yours. One exclusive partner per market, and in the Tri-Cities that partner would be you.</div>
+  </div>
+  <div class="widecard">
+    <div class="wt">The prize, sized with the math showing.</div>
+    <div class="wd">Businesses in this market spend roughly $320 million a year on local advertising. That is BIA Advisory Services' 2025 national local ad total spread across Nielsen TV households, then adjusted down for Tri-Cities household incomes, which run about 72% of the national figure. Magpie does not need much of it. Year one runs on two channels, and both pay you 65%. The first is your sales team selling Magpie into the accounts they already have: 15 to 35 paying businesses is a fair planning range for that channel alone. The second is your own air. Promoted across six radio stations, two TV stations and your digital channels, Magpie will also draw businesses that simply sign up. If 1% to 3% of the 6,458 employer businesses in just the two core counties sign up on their own in year one, that is roughly 65 to 195 more. Combined, year one models at about 80 to 230 paying businesses, roughly $240,000 to $966,000 in Magpie billings, of which about $156,000 to $628,000 is Holston Valley's 65%. The direct-signup percentages are a planning assumption, printed here, not a promise, and the full metro holds several thousand more businesses than the two counties counted. At maturity, around year three, that combined base grows to 200 to 500 paying businesses, 3% to 8% of the employer businesses in just the two core counties, at $600,000 to $2.1 million a year in Magpie billings. Holston Valley's 65% share of that is roughly $390,000 to $1.37 million a year, from a product that costs nothing to carry, and it is still well under 1% of the market's ad wallet. The full math, with every assumption printed, is in the deck.</div>
+  </div>
+
+  <section class="close">
+    <h2>Start with the Tri-Cities.</h2>
+    <p>This page is the short version, made for Holston Valley Broadcasting. Want the full picture, with the market numbers and the first 90 days laid out? Just reply to Jeff's email and he will send the deck over in writing. No call needed to get started.</p>
+  </section>
+
+  <div class="foot">Magpie · Local creators, booked by local businesses.<br>Questions? Talk to a human: hello@magpielocal.com<br>This page was made for Holston Valley Broadcasting and is private and unlisted.</div>
+</div>
+
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
