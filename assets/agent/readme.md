@@ -91,7 +91,7 @@ Momentum, who runs it. All drawn from the ANSWERS set in sig-agent.js only.
 
 Locked product facts, Jeff 2026-10-26 pricing + rights lock, matching the
 homepage FAQ and pricing page: founding rates $199/$349/$599 with the $100
-first-month founding credit, 3-month minimum, unused bookings roll into the
+first-month founding credit, month to month, unused bookings roll into the
 next month then expire; comped visits are native share only; paid bookings
 include one standard 90-day license (repost + paid ad); licensing a comped
 post is at the creator's listed fee, creator keeps 97%; comp visit = 1 post

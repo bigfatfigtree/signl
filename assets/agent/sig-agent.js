@@ -54,9 +54,9 @@ window.SIG_CONFIG = {
 
   /* ---------------- the locked answer set -------------------------------- */
   var ANSWERS = {
-    costBusiness: "Three founding plans. Self-Service is $199 a month with 5 creator bookings. Growth is $349 with 10. Scale is $599 with 20. Founding businesses get $100 off the first month ($99, $249, $599), and they keep the founding rate while the plan stays active. Paid bookings and licensing are available on every plan.",
+    costBusiness: "Three founding plans. Self-Service is $199 a month with 5 creator bookings. Growth is $349 with 10. Scale is $599 with 20. Founding businesses get $100 off each of the first 3 months ($99, $249, $599), and they keep the founding rate while the plan stays active. Paid bookings and licensing are available on every plan.",
     costCreator: "Creators pay nothing to join, and comped visits are always free. The only creator cost anywhere is 3% on a paid booking, so you keep 97% of your rate. That is the whole list.",
-    costBoth: "For businesses: founding plans run $199 to $599 a month, with $100 off the first month. For creators: free to join, and the only cost is 3% on a paid booking. Pick a door and I will walk you through your side in full.",
+    costBoth: "For businesses: founding plans run $199 to $599 a month, with $100 off each of the first 3 months. For creators: free to join, and the only cost is 3% on a paid booking. Pick a door and I will walk you through your side in full.",
     localReach: "Local reach is the share of a creator's audience that actually lives in the market. A creator with 6,240 followers and 58% local reach puts roughly 3,600 neighbors in front of a business. A national account with a million followers might have 200 people in the same city. Magpie ranks on the local number.",
     deliverable: "A comped visit is 1 post or reel, plus 1 story that shares the post. the Standard Visit, honest and disclosed. A post inside the week counts as delivered.",
     ugc: "Yes, in effect, and the local part is the point. Generic UGC is content from anyone, anywhere, often people who have never visited. On Magpie, local creators your customers already follow post to their own audiences, right here in your city. Any post can be licensed for your own channels and ads: a paid booking includes one standard license, 90 days of repost and ad use, and a comped post can be licensed at the creator's listed fee, with the creator approving each use and keeping 97%. Until it is licensed, a comped post is native share only.",
@@ -553,7 +553,7 @@ window.SIG_CONFIG = {
         .then(function () { renderCtas(CTA_CRE); });
     } else if (route.kind === "businessSignup") {
       state.door = "business";
-      sayAsync("Founding enrollment for businesses is open, and applying takes minutes. Founding plans run $199 to $599 a month with $100 off the first month, and you keep the founding rate while the plan stays active. The button takes you straight to the application.")
+      sayAsync("Founding enrollment for businesses is open, and applying takes minutes. Founding plans run $199 to $599 a month with $100 off each of the first 3 months, and you keep the founding rate while the plan stays active. The button takes you straight to the application.")
         .then(function () {
           renderCtas(CTA_BIZ.concat([{ label: "See full pricing", href: CFG.links.pricing }]));
           renderChips([
