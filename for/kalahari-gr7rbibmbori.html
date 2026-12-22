@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kalahari Resorts × Magpie</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --ink:#101418; --muted:#5b6672; --line:#e7ebef; --card:#ffffff;
+    --grad:linear-gradient(92deg,#0a7cff 0%,#00b8a9 55%,#22c55e 100%);
+    --pink:#ec008c;
+  }
+  body{ font-family:"Inter","Helvetica Neue",Arial,sans-serif; background:#ffffff; color:var(--ink);
+        -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:430px; margin:0 auto; padding:0 18px 56px; }
+  header{ padding:26px 0 6px; text-align:center; }
+  header img.logo{ width:172px; height:auto; }
+  .cobrand{ font-size:30px; font-weight:800; letter-spacing:-.5px; margin-top:14px; }
+  .cobrand .x{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; padding:0 2px; }
+  .private{ margin-top:10px; font-size:13px; color:var(--muted); }
+  .private b{ color:var(--ink); font-weight:600; }
+  .rule{ height:4px; border-radius:4px; background:var(--grad); width:74px; margin:20px auto 0; }
+  .headline{ text-align:center; padding:30px 2px 4px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+           background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1{ font-size:37px; line-height:1.08; font-weight:850; letter-spacing:-1px; margin-top:12px; }
+  h1 .grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub{ margin-top:14px; font-size:16px; line-height:1.5; color:var(--muted); }
+  .placeband{ margin-top:22px; border:1px solid #e7ebef; border-radius:20px; overflow:hidden; background:#ffffff; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .placeband .pb-word{ text-align:center; padding:24px 18px 2px; font-size:27px; font-weight:850; letter-spacing:3.5px; }
+  .placeband .pb-sub{ text-align:center; font-size:11.5px; font-weight:700; letter-spacing:2.4px; text-transform:uppercase; color:var(--muted); padding-top:5px; }
+  .placeband .pb-cap{ text-align:center; font-size:12.5px; color:#5b6672; padding:10px 18px 18px; line-height:1.5; }
+  .herocard{ margin-top:26px; background:var(--card); border:1px solid var(--line); border-radius:20px;
+             padding:10px; box-shadow:0 10px 30px rgba(16,24,32,.07); }
+  .herocard img{ width:100%; border-radius:13px; display:block; }
+  .herocard .hc-cap{ font-size:13px; color:var(--muted); line-height:1.55; padding:10px 6px 2px; }
+  .seclabel{ margin:38px 0 12px; font-size:12px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 15px; }
+  .card .big{ font-size:27px; font-weight:850; letter-spacing:-.5px; }
+  .card .big.grad{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .lbl{ font-size:13.5px; font-weight:650; margin-top:3px; line-height:1.4; }
+  .note{ margin-top:14px; font-size:14.5px; color:var(--muted); line-height:1.6; text-align:center; padding:0 4px; }
+  .mkt{ margin-top:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 16px; }
+  .mkt .mt{ font-size:16.5px; font-weight:800; letter-spacing:-.2px; }
+  .mkt .md{ font-size:13.5px; color:var(--muted); line-height:1.55; margin-top:3px; }
+  .stepnum{ flex:none; width:30px; height:30px; border-radius:50%; background:var(--grad); color:#fff;
+            font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .howcard{ display:flex; gap:12px; align-items:flex-start; margin-top:14px; }
+  .howcard .txt .lbl{ font-size:15.5px; font-weight:750; line-height:1.3; }
+  .howcard .txt .note2{ font-size:13.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .widecard{ margin-top:10px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 17px; }
+  .widecard .wt{ font-size:17px; font-weight:800; line-height:1.3; }
+  .widecard .wd{ font-size:14px; color:var(--muted); line-height:1.6; margin-top:6px; }
+  .close{ text-align:center; padding:40px 6px 0; }
+  .close h2{ font-size:25px; font-weight:850; letter-spacing:-.5px; line-height:1.2; }
+  .close p{ font-size:15px; color:var(--muted); line-height:1.6; margin-top:12px; }
+  .foot{ text-align:center; font-size:12px; color:#9aa7b2; margin-top:34px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="logo" src="/assets/logo.png" alt="Magpie">
+    <div class="cobrand">Kalahari <span class="x">×</span> Magpie</div>
+    <div class="private">A private page for <b>Adam Fisk</b> and the <b>Kalahari Resorts</b> marketing team.</div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="placeband">
+    <div class="pb-word">KALAHARI</div>
+    <div class="pb-sub">Resorts &amp; Conventions · Spotsylvania, Virginia</div>
+    <div class="pb-cap">Prepared for Adam Fisk, Vice President of Marketing, Kalahari Resorts &amp; Conventions.</div>
+  </div>
+
+  <section class="headline">
+    <div class="kicker">Made for Kalahari, Spotsylvania</div>
+    <h1>The opening was the story. The <span class="grad">local habit</span> is the business.</h1>
+    <p class="sub">Kalahari Spotsylvania opened on November 12, 2026, just off I-95 between Washington DC and Richmond. A resort that size has to become a local habit fast, not just a grand opening story. That is the gap Magpie was built to fill.</p>
+  </section>
+
+  <div class="seclabel">What you opened</div>
+  <div class="grid2">
+    <div class="card"><div class="big grad">175,000</div><div class="lbl">square feet of indoor waterpark, the largest in Virginia</div></div>
+    <div class="card"><div class="big grad">907</div><div class="lbl">guest rooms and suites</div></div>
+    <div class="card"><div class="big grad">150,000</div><div class="lbl">square feet of convention and meeting space</div></div>
+    <div class="card"><div class="big grad">12+</div><div class="lbl">restaurants, bars, and places to eat and drink</div></div>
+  </div>
+  <p class="note">Plus the 90,000 square foot Tom Foolerys Adventure Park. All of it within an easy drive of four metro areas full of families deciding where the next weekend goes.</p>
+
+  <div class="herocard">
+    <img src="/assets/photos/city-washington-dc.jpg" alt="Washington DC">
+    <div class="hc-cap">Washington DC, one of four drive-to markets in Magpie's roster around Spotsylvania.</div>
+  </div>
+
+  <section class="headline">
+    <div class="kicker">The idea</div>
+    <h1 style="font-size:29px;">Local creators, inside the resort, <span class="grad">posting to the people who can drive to it.</span></h1>
+    <p class="sub">Magpie is a platform where businesses book local creators who actually come in, experience the place, and post about it to their own local audience. For Kalahari, that means creators in the waterpark, at the restaurant tables, on the Tom Foolerys floor, in the rooms, and covering convention and event nights, posting to the families who live within driving distance.</p>
+  </section>
+
+  <div class="seclabel">Where your guests already live</div>
+  <div class="mkt"><div class="mt">Richmond</div><div class="md">The closest metro, about an hour down I-95. Day trips, birthday weekends, and school break escapes, in every direction from the capital.</div></div>
+  <div class="mkt"><div class="mt">Washington DC</div><div class="md">Day trip and weekend range. Families looking for the big waterpark weekend that does not need a flight or a full vacation budget.</div></div>
+  <div class="mkt"><div class="mt">Hampton Roads</div><div class="md">Virginia Beach, Norfolk, Chesapeake, and one of the largest military communities in the country. A weekend away that still feels close to home.</div></div>
+  <div class="mkt"><div class="mt">Baltimore</div><div class="md">Weekend range down I-95. A Magpie market we serve and are actively building, on the same roster as the other three.</div></div>
+
+  <div class="seclabel">How a Kalahari campaign runs</div>
+  <div class="howcard"><div class="stepnum">1</div><div class="txt"><div class="lbl">You pick the creators</div><div class="note2">Browse creators by local reach, and see each creator's local audience before you choose. You pick people whose followers actually live within driving distance of Spotsylvania.</div></div></div>
+  <div class="howcard"><div class="stepnum">2</div><div class="txt"><div class="lbl">They come in and experience it</div><div class="note2">Waterpark days, dinners, overnight stays, adventure park time, event nights. Creators visit like guests, then post honestly about it, clearly disclosed as a partnership.</div></div></div>
+  <div class="howcard"><div class="stepnum">3</div><div class="txt"><div class="lbl">You see exactly what came back</div><div class="note2">Every booking produces a live ROI receipt: what ran, who it reached nearby, and what it returned. It stays live and keeps updating, so the return on a campaign is never a matter of opinion.</div></div></div>
+  <p class="note">Creators are hosted or paid per booking, on terms Kalahari chooses: comped stays and experiences, paid rates, or a mix of both.</p>
+
+  <div class="seclabel">Beyond Virginia</div>
+  <div class="widecard">
+    <div class="wt">Round Rock is already covered. The model travels from there.</div>
+    <div class="wd">Your Round Rock resort already sits inside our Austin roster, so Texas can run the same way Virginia does. And because the roster is built city by city, the same model travels: we are building toward Wisconsin Dells, Sandusky, and the Pocono Mountains the same way, market by market. When you are ready to add a resort, the playbook is already written.</div>
+  </div>
+
+  <section class="close">
+    <h2>Start with Virginia.</h2>
+    <p>This page is the short version, made for Kalahari. Want the next level of detail, shaped for Spotsylvania specifically? Just reply to Jeff's email and he will send it over in writing. No call needed to get started.</p>
+  </section>
+
+  <div class="foot">Magpie · Local creators, booked by local businesses.<br>Questions? Talk to a human: hello@magpielocal.com<br>This page was made for Kalahari Resorts and is private and unlisted.</div>
+</div>
+
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
