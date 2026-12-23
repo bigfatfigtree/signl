@@ -2121,5 +2121,25 @@
   "audience": "creators",
   "topic": "rates-and-pay",
   "dek": "Tax dates for the United Kingdom, Canada, Australia, and South Africa, each from that country's own tax office."
+ },
+ "find-local-influencers-calgary.html": {
+  "audience": "businesses",
+  "dek": "Beltline to Bridgeland: finding Calgary creators whose audience actually lives in the city, from Kensington to 17th Ave.",
+  "cityGuide": true
+ },
+ "find-local-influencers-edmonton.html": {
+  "audience": "businesses",
+  "dek": "Whyte Ave to West Edmonton: finding Edmonton creators whose audience actually lives in the city, not just passing through for a festival.",
+  "cityGuide": true
+ },
+ "find-local-influencers-winnipeg.html": {
+  "audience": "businesses",
+  "dek": "Exchange District to St. Boniface: finding Winnipeg creators whose audience actually lives in the city, from Osborne Village to Corydon Village.",
+  "cityGuide": true
+ },
+ "magpie-vs-twirl.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Twirl is a London-based UGC production platform: creators film product content remotely and deliver video files from $325 per video. Magpie is local booking with creators ranked by local reach."
  }
 }
