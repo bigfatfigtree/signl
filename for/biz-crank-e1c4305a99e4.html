@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Made for CRANK · Magpie</title>
+<style>
+@font-face{font-family:"Anton";src:url("personal-assets/anton.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#171512; --ink2:#6F6A61; --faint:#9A958A;
+  --grad:linear-gradient(92deg,#185BFF 0%,#0AA6C2 38%,#00B67A 72%,#22C55E 100%);
+  --grad-soft:linear-gradient(120deg,rgba(24,91,255,.06),rgba(0,182,122,.08));
+  --navy:#0A2540; --body:#44536A; --line2:#E3EDF5;
+  --card:#F4F5F7; --r:20px;
+  --sh-md:0 2px 4px rgba(16,42,80,.04),0 20px 40px -16px rgba(16,42,80,.16);
+}
+html,body{background:#fff}
+body{font-family:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:430px;margin:0 auto;padding:16px 16px 10px}
+img{display:block}
+.head{display:flex;align-items:center;justify-content:space-between}
+.head .logo{height:29px}
+.head .tag{font-size:10.5px;letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}
+.hero{margin:14px -16px 0}
+.hero img{width:100%;height:300px;object-fit:cover;object-position:center 38%}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-top:20px;line-height:1.6}
+h1{font-family:"Anton",sans-serif;font-weight:400;font-size:35px;line-height:1.08;letter-spacing:.005em;color:var(--navy);margin-top:9px}
+.lead-sub{font-size:15.5px;line-height:1.6;color:var(--body);margin-top:12px}
+.lbl{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--navy);font-weight:700}
+.card{background:var(--card);border-radius:var(--r);padding:20px;margin-top:26px}
+.card p{font-size:15px;line-height:1.6;color:var(--body);margin-top:9px}
+.card p b{color:var(--navy)}
+/* ---- how it works: three steps ---- */
+.steps{margin-top:8px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #E3E6EA}
+.step:first-child{border-top:0;padding-top:6px}
+.step:last-child{padding-bottom:2px}
+.step-n{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:1px}
+.step p{font-size:14.5px;line-height:1.5;color:var(--ink);font-weight:600;margin-top:1px}
+/* ---- why local: big numbers ---- */
+.bignum-row{padding:14px 0 2px}
+.bignum-row + .bignum-row{border-top:1px solid #E3E6EA;margin-top:12px}
+.bignum{font-family:"Anton",sans-serif;font-size:46px;line-height:1;color:var(--navy)}
+.bignum.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.bignum-lbl{font-size:12.5px;line-height:1.5;color:var(--ink2);margin-top:6px}
+.bars-punch{font-size:15px;font-weight:700;color:var(--navy);margin-top:18px;line-height:1.5}
+.bars-note{font-size:11px;color:var(--faint);line-height:1.55;margin-top:10px}
+/* ---- why magpie: three rows ---- */
+.wm-row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid #E3E6EA}
+.wm-row:first-of-type{margin-top:8px;border-top:0;padding-top:6px}
+.wm-row:last-of-type{padding-bottom:2px}
+.wm-mark{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.wm-mark svg{width:12px;height:12px;display:block}
+.wm-txt{font-size:14.5px;line-height:1.5;color:var(--ink);font-weight:600}
+/* ---- offer ---- */
+.offer{margin-top:30px}
+.offer h2{font-family:"Anton",sans-serif;font-weight:400;font-size:29px;line-height:1.08;color:var(--navy)}
+.offer p{font-size:14.5px;line-height:1.6;color:var(--body);margin-top:11px}
+.offer p b{color:var(--navy)}
+.cta-btn{display:inline-block;margin-top:16px;font-weight:700;font-size:15px;color:#fff;text-decoration:none;background:var(--grad);border-radius:999px;padding:13px 26px}
+/* ---- founder note (staged page styles) ---- */
+.note{margin-top:26px;background:var(--grad-soft);border:1px solid #E3EDF5;border-radius:18px;padding:18px 18px 16px}
+.note .nl{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--navy)}
+.note p{font-size:14.5px;line-height:1.6;color:var(--body);margin-top:10px}
+.note .sig{font-size:13.5px;color:var(--navy);margin-top:12px;font-weight:700}
+/* ---- form (staged page styles, unchanged) ---- */
+.formcard{margin-top:20px;background:#fff;border:1px solid #E3EDF5;border-radius:20px;box-shadow:0 10px 30px rgba(16,42,80,.10);padding:20px 18px 18px}
+.formcard .fl{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--navy)}
+.formcard .fs{font-size:13px;color:var(--ink2);line-height:1.5;margin-top:5px}
+.formcard .prelaunch{font-size:13px;color:var(--navy);line-height:1.5;margin-top:9px}
+.field{margin-top:15px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#22334D;margin-bottom:6px}
+.field input{width:100%;font-family:inherit;font-size:15.5px;color:var(--ink);padding:13px 14px;border:1.5px solid #C7D2E0;border-radius:12px;background:#FBFCFE;outline:none}
+.field input:focus{border-color:#0AA6C2;background:#fff}
+.submit{width:100%;margin-top:20px;font-family:inherit;font-weight:700;font-size:15.5px;min-height:52px;border:none;border-radius:999px;background:var(--grad);color:#fff;cursor:pointer}
+.formfine{font-size:11.5px;color:var(--faint);line-height:1.55;margin-top:13px;text-align:center}
+.formerr{font-size:13px;color:#B3261E;line-height:1.5;margin-top:12px;text-align:center}
+.minifoot{font-size:11.5px;color:var(--faint);padding:6px 0 12px;line-height:1.5;margin-top:22px}
+.minifoot .brand{font-size:12.5px;color:var(--ink2)}
+#done{display:none}
+.donewrap{padding-top:34px;text-align:left}
+.done-ck{width:64px;height:64px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:900;box-shadow:0 8px 24px rgba(0,150,110,.30)}
+#done h1{margin-top:22px}
+#done p{font-size:14.5px;line-height:1.6;color:var(--body);margin-top:13px;max-width:520px}
+#done .sig{font-size:13.5px;color:var(--navy);margin-top:16px;font-weight:700}
+@media (min-width:900px){
+  .wrap{max-width:760px;padding:26px 34px 10px}
+  .head .logo{height:34px}
+  .hero{margin:18px -34px 0}
+  .hero img{height:420px}
+  .kick{margin-top:26px}
+  h1{font-size:50px}
+  .offer h2{font-size:36px}
+  .note{max-width:680px;padding:22px 24px 20px}
+  .note p{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= MAIN STATE ================= -->
+  <div id="main">
+    <div class="head">
+      <img class="logo" src="personal-assets/logo-color.png" alt="Magpie">
+      <div class="tag">A first look, free</div>
+    </div>
+
+    <div class="hero">
+      <img src="personal-assets/hero-crank.jpg" alt="Inside CRANK in Alserkal Avenue">
+    </div>
+
+    <!-- 1 · HERO -->
+    <div class="kick">Prepared for CRANK · Alserkal Avenue</div>
+    <h1>People in Dubai already follow someone whose taste they trust.</h1>
+    <p class="lead-sub">Magpie is where local businesses book those people to visit and post.</p>
+
+    <!-- 2 · HOW IT WORKS -->
+    <div class="card">
+      <div class="lbl">How it works</div>
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><p>You pick a Dubai creator from your page in Magpie.</p></div>
+        <div class="step"><span class="step-n">2</span><p>They come in, experience CRANK like a customer, and post about it.</p></div>
+        <div class="step"><span class="step-n">3</span><p>Their followers see it, and they are right here in Dubai.</p></div>
+      </div>
+    </div>
+
+    <!-- 3 · WHY LOCAL -->
+    <div class="card">
+      <div class="lbl">Why local</div>
+      <div class="bignum-row">
+        <div class="bignum">≈300</div>
+        <div class="bignum-lbl">followers near your business, out of a big creator's 200,000 spread across the world</div>
+      </div>
+      <div class="bignum-row">
+        <div class="bignum grad">1,400+</div>
+        <div class="bignum-lbl">followers right here in Dubai, out of a local creator's 2,000</div>
+      </div>
+      <p class="bars-punch">Your customers are in Dubai. Their followers are too.</p>
+      <p class="bars-note">Illustrative example: a national creator whose 200,000 followers spread across the whole country, against a Magpie local creator with 70% of a 2,000-follower audience in one city. On Magpie, every creator profile shows the real local share before you choose.</p>
+    </div>
+
+    <!-- 4 · WHY MAGPIE -->
+    <div class="card">
+      <div class="lbl">Why Magpie</div>
+      <div class="wm-row"><span class="wm-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5"/></svg></span><div class="wm-txt">Followers shown by city, before you book</div></div>
+      <div class="wm-row"><span class="wm-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5"/></svg></span><div class="wm-txt">You pick: comp the visit or pay their rate</div></div>
+      <div class="wm-row"><span class="wm-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.2 5L20 6.5"/></svg></span><div class="wm-txt">Posted within 48 hours</div></div>
+    </div>
+
+    <!-- 5 · OFFER + FORM -->
+    <div class="offer">
+      <h2>Your first campaign is free.</h2>
+      <p><b>No card, nothing to pay today.</b> Signing up holds your founding spot in Dubai.</p>
+      <p>We could drop by and chat if that helps.</p>
+      <a class="cta-btn" href="#signup">Claim your free campaign</a>
+    </div>
+
+<form class="formcard" id="signup" novalidate data-market="Dubai" data-category="gym" data-neighborhood="Alserkal Avenue">
+        <div class="fl">Sign up as a founding business</div>
+        <div class="fs">Founding businesses go first when we open. It takes a minute, and there is no card and nothing to pay.</div>
+        <div class="prelaunch">We have not opened yet, so there is nothing to book today. Signing up now just puts you first in when we do.</div>
+        <div class="field">
+          <label for="fbiz">Business name</label>
+          <input id="fbiz" name="business" type="text" value="CRANK" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="fname">Your name</label>
+          <input id="fname" name="contact" type="text" placeholder="The person we should talk to" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="femail">Email</label>
+          <input id="femail" name="email" type="email" placeholder="you@yahoo.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="fphone">Phone</label>
+          <input id="fphone" name="phone" type="tel" placeholder="Optional" autocomplete="tel">
+        </div>
+        <button class="submit" type="submit">Sign up as a founding business</button>
+        <div class="formerr" id="formerr" style="display:none"></div>
+        <div class="formfine">Signing up creates your Magpie account. You agree to our Terms and Privacy Policy, and to account and marketing emails from Magpie.</div>
+      </form>
+
+    <!-- 5b · FOUNDER NOTE -->
+    <div class="note">
+      <div class="nl">A note from our founder</div>
+      <p>I am Jeff Rimmer, the founder of Magpie. We are getting ready to open in Dubai, and before we do, I wanted a few local businesses to see this first. CRANK is one of them. The founding creator roster for Dubai is in place: real creators who live here, approved one by one, the same people your customers already follow.</p>
+      <div class="sig">Jeff Rimmer, Founder, Magpie</div>
+    </div>
+    <div class="minifoot"><span class="brand">Magpie</span> · Built for the business with a door, not the brand with a media buyer.<br>Questions? Talk to a human: hello@magpielocal.com</div>
+  </div>
+
+  <!-- ================= DONE STATE ================= -->
+<div id="done">
+    <div class="donewrap">
+      <div class="done-ck">✓</div>
+      <h1>You are on the founding list, CRANK.</h1>
+      <p>Your founding spot is held and your founding pricing is locked. The moment Dubai opens, founding businesses go first, and we will email you before anyone else hears about it.</p>
+      <div class="sig">Jeff Rimmer, Founder, Magpie</div>
+    </div>
+  </div>
+
+</div>
+<script>
+function showDone(){
+  document.getElementById('main').style.display='none';
+  document.getElementById('done').style.display='block';
+  window.scrollTo(0,0);
+}
+(function(){
+  var form = document.getElementById('signup');
+  if (!form) return;
+  var btn = form.querySelector('.submit');
+  var errBox = document.getElementById('formerr');
+  function val(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  function fail(msg){
+    if (errBox){ errBox.textContent = msg; errBox.style.display = 'block'; }
+    if (btn){ btn.disabled = false; if (btn.getAttribute('data-label')) btn.textContent = btn.getAttribute('data-label'); }
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (btn && btn.disabled) return;
+    var p = (location.pathname || '').replace(/\/+$/, '');
+    var slug = p.indexOf('/for/') === 0 ? p.slice(5) : '';
+    if (errBox) errBox.style.display = 'none';
+    if (btn){ btn.setAttribute('data-label', btn.textContent); btn.disabled = true; btn.textContent = 'Signing you up...'; }
+    fetch('https://app.magpielocal.com/api/page-signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        pageSlug: slug,
+        businessName: val('fbiz'),
+        contactName: val('fname'),
+        email: val('femail'),
+        phone: val('fphone'),
+        market: form.getAttribute('data-market') || '',
+        category: form.getAttribute('data-category') || '',
+        neighborhood: form.getAttribute('data-neighborhood') || '',
+        city: form.getAttribute('data-city') || '',
+        musicKind: form.getAttribute('data-musickind') || '',
+        'bot-field': ''
+      })
+    }).then(function(r){
+      return r.json().then(function(d){ return { status: r.status, d: d }; });
+    }).then(function(res){
+      if (res.status === 200 && res.d && res.d.ok){ showDone(); return; }
+      if (res.d && res.d.code === 'exists'){ fail('This email already has a Magpie account. Sign in at app.magpielocal.com, or use Forgot password there to set a new password.'); return; }
+      fail((res.d && res.d.error) || 'That sign-up did not go through. Try again.');
+    }).catch(function(){
+      fail('That sign-up did not go through. Check your connection and try again.');
+    });
+  });
+})();
+</script>
+<script>
+(function(){try{var p=(location.pathname||"").replace(/\/+$/,"");var s=p.indexOf("/for/")===0?p.slice(5):(p==="/watch"?"watch":"");if(!s)return;var T=/[?&]pvtest=1/.test(location.search||"");var u="https://app.magpielocal.com/api/page-view";var sid="";try{sid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"";}catch(e){}if(!sid)sid="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);var acc=0,vs=document.visibilityState==="visible"?Date.now():null;function vsec(){return Math.round((acc+(vs?Date.now()-vs:0))/1000);}function send(kind,bc){try{var d=JSON.stringify({slug:s,kind:kind,sid:sid,sec:vsec(),referrer:document.referrer||"",t:T?1:0});if(bc&&navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}else if(window.fetch){fetch(u,{method:"POST",body:d,headers:{"Content-Type":"text/plain"},keepalive:true}).catch(function(){});}else if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([d],{type:"text/plain"}));}}catch(e){}}send("view");setTimeout(function(){send("engaged");},5000);setInterval(function(){if(document.visibilityState==="visible")send("heartbeat");},15000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(vs){acc+=Date.now()-vs;vs=null;}send("final",true);}else if(!vs){vs=Date.now();}});window.addEventListener("pagehide",function(){send("final",true);});}catch(e){}})();
+</script>
+</body>
+</html>
