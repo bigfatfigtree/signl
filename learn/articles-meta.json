@@ -2141,5 +2141,25 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "Twirl is a London-based UGC production platform: creators film product content remotely and deliver video files from $325 per video. Magpie is local booking with creators ranked by local reach."
+ },
+ "how-to-price-a-bundle-post-story-and-usage.html": {
+  "audience": "creators",
+  "dek": "Price the post, the story, and the usage as separate lines first, then present one package total: a bundle should never become a silent discount on your rate.",
+  "topic": "rates-and-pay"
+ },
+ "how-to-find-micro-influencers-in-phoenix.html": {
+  "audience": "businesses",
+  "dek": "Phoenix follows corners of the Valley, from Arcadia to Tempe to Chandler: find micro creators by neighborhood and category, ranked by local audience share over follower count.",
+  "topic": "working-with-creators"
+ },
+ "january-creator-marketing-the-slow-month-playbook.html": {
+  "audience": "businesses",
+  "dek": "January is decision season: aim creator visits at new year habits, gift card holders, and drifting regulars, spread across the quiet days you need filled.",
+  "topic": "local-marketing"
+ },
+ "how-to-find-micro-influencers-in-boston.html": {
+  "audience": "businesses",
+  "dek": "Boston follows neighborhoods, from the North End to Dorchester: find micro creators by neighborhood and category, ranked by local audience share over follower count.",
+  "topic": "working-with-creators"
  }
 }
