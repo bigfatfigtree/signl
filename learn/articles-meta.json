@@ -2211,5 +2211,20 @@
   "audience": "businesses",
   "dek": "Pike Place to White Center: finding Seattle micro creators neighborhood by neighborhood, ranked by local audience share.",
   "topic": "working-with-creators"
+ },
+ "magpie-vs-archive.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Archive is an AI creator marketing platform built around social listening: it captures Stories, tagged posts and untagged mentions, and runs paid creator programs with its Archie agent, with pricing quoted through a demo. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-later.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Later Influence is Later's influencer marketing platform, formerly Mavrck: AI creator discovery, an incentive advisor built on what creators are paid, and campaign reporting, plus a full-service team, with pricing quoted through a strategy call. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-tagger.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Tagger is the enterprise influencer marketing and social intelligence platform founded in 2015, acquired by Sprout Social in 2023 and now sold as Sprout Social Influencer Marketing, with pricing quoted through a demo. Magpie is local booking with creators ranked by local reach."
  }
 }
