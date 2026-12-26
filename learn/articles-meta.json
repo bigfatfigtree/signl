@@ -2191,5 +2191,25 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "Meltwater is a global media monitoring and social listening suite; its influencer marketing comes through Klear in its higher packages at custom pricing. Magpie is local booking with creators ranked by local reach."
+ },
+ "what-a-creators-save-rate-tells-a-brand.html": {
+  "audience": "both",
+  "dek": "Saves are intent: how to calculate a creator's save rate, read it by category, and show it in a pitch, in place of the view counts brands have learned to distrust.",
+  "topic": "local-marketing"
+ },
+ "how-to-find-micro-influencers-in-denver.html": {
+  "audience": "businesses",
+  "dek": "RiNo to Cherry Creek: finding Denver creators by neighborhood, ranked by local audience share over follower count.",
+  "topic": "working-with-creators"
+ },
+ "posting-in-two-languages-how-bilingual-creators-package-and-price-it.html": {
+  "audience": "creators",
+  "dek": "Two language audiences are two assets: show the split, price the second version as its own line, and write each version for its audience.",
+  "topic": "rates-and-pay"
+ },
+ "how-to-find-micro-influencers-in-seattle.html": {
+  "audience": "businesses",
+  "dek": "Pike Place to White Center: finding Seattle micro creators neighborhood by neighborhood, ranked by local audience share.",
+  "topic": "working-with-creators"
  }
 }
