@@ -2241,5 +2241,20 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "Aspire, formerly AspireIQ, is a creator marketing platform for ecommerce brands: discovery, Shopify gifting and seeding, affiliate links, approvals, payments and sales reporting, with pricing quoted after a demo. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-grin.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Grin is a creator marketing platform for ecommerce brands: Gia AI discovery, a 700K+ creator marketplace, gifting, paid, affiliate and UGC campaigns, escrow payouts and Shopify integration, at published plans from $200 a month billed annually plus a wallet deposit fee. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-paid.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "#paid is creator infrastructure for enterprise consumer brands: an opted-in, authenticated creator network with handraise pitches, brief-to-payout workflow, whitelisting and campaign measurement, with no pricing published on its site. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-cohley.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Cohley is a creator content platform for consumer brands: UGC, influencer and professional briefs, product seeding and reviews, perpetual rights on every asset and AI brief checking, at a published $650 a month Content Suite or $35 per completed seeding unit. Magpie is local booking with creators ranked by local reach."
  }
 }
