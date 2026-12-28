@@ -2236,5 +2236,30 @@
   "audience": "businesses",
   "dek": "North Park to Chula Vista: finding San Diego creators by neighborhood, ranked by local audience share over follower count.",
   "topic": "local-marketing"
+ },
+ "how-local-businesses-split-a-creator-budget-across-a-quarter.html": {
+  "audience": "businesses",
+  "dek": "Anchor dates first, steady visits between them, and a reserve for the creator who outperforms: the quarterly split in plain numbers.",
+  "topic": "local-marketing"
+ },
+ "how-to-find-micro-influencers-in-portland.html": {
+  "audience": "businesses",
+  "dek": "East side to the suburbs: finding Portland creators by neighborhood, ranked by local audience share over follower count.",
+  "topic": "local-marketing"
+ },
+ "magpie-vs-aspire.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Aspire, formerly AspireIQ, is a creator marketing platform for ecommerce brands: discovery, Shopify gifting and seeding, affiliate links, approvals, payments and sales reporting, with pricing quoted after a demo. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-joinbrands.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "JoinBrands is a self-serve creator marketplace for UGC, influencer posts and TikTok Shop affiliates, with a free pay-as-you-go plan at a 15 percent platform fee and paid plans from $99 a month. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-obviously.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Obviously is a full-service influencer marketing agency founded in 2014 in New York, acquired by WPP in 2023 and now within VML: it plans and runs campaigns for brands, with pricing in custom quote-only proposals and no self-serve plans. Magpie is local booking with creators ranked by local reach."
  }
 }
