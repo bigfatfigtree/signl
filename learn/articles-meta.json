@@ -2261,5 +2261,15 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "Obviously is a full-service influencer marketing agency founded in 2014 in New York, acquired by WPP in 2023 and now within VML: it plans and runs campaigns for brands, with pricing in custom quote-only proposals and no self-serve plans. Magpie is local booking with creators ranked by local reach."
+ },
+ "ugc-for-restaurants.html": {
+  "audience": "businesses",
+  "dek": "Menus and specials are the reusable content: what to ask a creator to shoot so one visit becomes a month of the restaurant's own posts.",
+  "topic": "working-with-creators"
+ },
+ "how-to-find-micro-influencers-in-las-vegas.html": {
+  "audience": "businesses",
+  "dek": "Beyond the Strip: finding Las Vegas creators whose audiences are residents, from Summerlin to Henderson.",
+  "topic": "local-marketing"
  }
 }
