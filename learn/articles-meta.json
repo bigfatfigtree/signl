@@ -2286,5 +2286,20 @@
   "audience": "businesses",
   "dek": "Beyond the Strip: finding Las Vegas creators whose audiences are residents, from Summerlin to Henderson.",
   "topic": "local-marketing"
+ },
+ "magpie-vs-trend.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Trend is a UGC platform and content creator network for brands: a curated network of 3,700+ vetted creators, 18,500+ videos and 21,000+ photos created, projects you can post and hire from the same day, and no pricing published on trend.io today. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-social-snowball.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Social Snowball is an influencer, affiliate and referral platform for DTC brands: customers turned into affiliates automatically, attribution, seeding, one-click payouts and Safelinks against code leaks, at tiers its own site publishes from $19 a month plus 10 percent of affiliate revenue. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-aurelia-talent.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Aurelia Talent is a creator workspace and marketplace: 28,000+ creators at any follower count, a free storefront and media kit, direct bookings and open campaigns with contracts and payment in one place, free for brands at 5 percent on top of bookings while creators keep 90 percent. Magpie is local booking with creators ranked by local reach."
  }
 }
