@@ -2256,5 +2256,35 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "Cohley is a creator content platform for consumer brands: UGC, influencer and professional briefs, product seeding and reviews, perpetual rights on every asset and AI brief checking, at a published $650 a month Content Suite or $35 per completed seeding unit. Magpie is local booking with creators ranked by local reach."
+ },
+ "the-first-renewal-conversation-what-to-say-when-a-trial-booking-ends.html": {
+  "audience": "creators",
+  "dek": "The trial post is live and the numbers are in: the short recap, the standing offer, and the timing that turns a trial into a rhythm.",
+  "topic": "finding-work"
+ },
+ "how-to-find-micro-influencers-in-san-diego.html": {
+  "audience": "businesses",
+  "dek": "North Park to Chula Vista: finding San Diego creators by neighborhood, ranked by local audience share over follower count.",
+  "topic": "local-marketing"
+ },
+ "how-local-businesses-split-a-creator-budget-across-a-quarter.html": {
+  "audience": "businesses",
+  "dek": "Anchor dates first, steady visits between them, and a reserve for the creator who outperforms: the quarterly split in plain numbers.",
+  "topic": "local-marketing"
+ },
+ "how-to-find-micro-influencers-in-portland.html": {
+  "audience": "businesses",
+  "dek": "East side to the suburbs: finding Portland creators by neighborhood, ranked by local audience share over follower count.",
+  "topic": "local-marketing"
+ },
+ "ugc-for-restaurants.html": {
+  "audience": "businesses",
+  "dek": "Menus and specials are the reusable content: what to ask a creator to shoot so one visit becomes a month of the restaurant's own posts.",
+  "topic": "working-with-creators"
+ },
+ "how-to-find-micro-influencers-in-las-vegas.html": {
+  "audience": "businesses",
+  "dek": "Beyond the Strip: finding Las Vegas creators whose audiences are residents, from Summerlin to Henderson.",
+  "topic": "local-marketing"
  }
 }
