@@ -2316,5 +2316,20 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "Useme handles payments and formalities for freelance work: it formalizes the deal, issues the invoice and transfers payment, free to join with a 4.99 percent per-invoice fee or a 99 dollar a month subscription. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-gigapay.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Gigapay is a Merchant of Record for creator and influencer payments: it buys the creative service from the creator and resells it to the client for one vendor and one consolidated invoice, at Pro 279 euros a month plus 4.9 percent per payout. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-jem.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Jem is a creator marketplace for UGC and sponsored posts: brands search 30 million or more creators and book remotely, free with a 10 percent booking fee or a Full Plan at 69 dollars a month with a 5 percent fee. Magpie is local booking with creators ranked by local reach."
+ },
+ "magpie-vs-sup.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Sup is a done for you influencer marketing service from London: its team and AI agents find, vet, book, contract and pay creators, with no monthly fee and posts from 99 dollars a creator. Magpie is a self serve local platform with creators ranked by local reach."
  }
 }
