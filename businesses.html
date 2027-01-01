@@ -13,6 +13,12 @@
 <link rel="stylesheet" href="shop.css?v=19">
 <link rel="stylesheet" href="counted.css?v=1">
 <style>
+/* Finish pass (2026-12-31): the header CTA now carries the full
+   "Apply for a founding spot" label to match the hero button; at
+   phone widths it no longer fits beside the logo and menu button,
+   so below 480px the header CTA steps aside — the hero button with
+   the same label sits directly under the header. */
+@media(max-width:480px){.site-head .head-cta{display:none}}
 /* Creator-card photo fixes (Jeff, 2026-11-20, same fix as the homepage):
    scrolling phone-style cards show photos at natural aspect instead of
    the 118px banner crop that sliced faces, and shelf tile photos anchor
@@ -41,12 +47,12 @@
 .lk-cards{display:flex;flex-direction:column;gap:24px}
 .lk-card{background:#fff;border-radius:26px;box-shadow:0 12px 36px rgba(6,33,55,.18);overflow:hidden;padding-bottom:16px;font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif}
 .lk-photo{position:relative;height:300px}
-.lk-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(180deg,rgba(6,33,55,0),rgba(6,33,55,.52));pointer-events:none}
+.lk-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(180deg,rgba(6,33,55,0) 0%,rgba(6,33,55,.22) 55%,rgba(6,33,55,.52) 100%);pointer-events:none}
 .lk-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .lk-photo.priya img{object-position:50% 22%}
 .lk-badge{position:absolute;top:14px;left:14px;width:58px;height:58px;background:linear-gradient(165deg,#0E4066,#062137);border:2px solid rgba(53,212,101,.55);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.30);z-index:2}
 .lk-badge b{font-size:19px;line-height:1;background:linear-gradient(90deg,#0A9BDB,#00C2A8 55%,#35D465);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lk-badge span{font-size:7.5px;letter-spacing:.16em;color:#A9C6DE;font-weight:700;margin-top:2px}
+.lk-badge span{font-size:11px;letter-spacing:.1em;color:#A9C6DE;font-weight:700;margin-top:2px}
 .lk-badge .lk-star{color:#f5a623;font-size:15px;line-height:1;letter-spacing:0;margin:0}
 .lk-badge .lk-rate{color:#1c1e21;font-size:16px;font-weight:600;letter-spacing:0;margin:0}
 .lk-mark{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(6,33,55,.55);display:flex;align-items:center;justify-content:center;z-index:2}
@@ -122,7 +128,6 @@ section.usp-sec + section.usp-sec{border-top:1px solid var(--line2,#EAF2EA)}
     <a href="index.html" aria-label="Magpie home"><img class="logo-img" src="assets/logo.png" alt="Magpie"></a>
     <nav class="main-nav">
       <a href="creators.html">For Creators</a>
-      <a href="business-audit.html">Business Audit</a>
       <a href="businesses.html" aria-current="page">For Businesses</a>
       <a href="why-local.html">Why Local</a>
       <a href="cities.html">Markets</a>
@@ -134,7 +139,7 @@ section.usp-sec + section.usp-sec{border-top:1px solid var(--line2,#EAF2EA)}
     </nav>
     <div class="head-actions">
       <a class="head-audit" href="ai-visibility-audit.html">Audit Your Brand</a>
-      <a class="btn btn-small head-cta" href="#apply">Apply Now</a>
+      <a class="btn btn-small head-cta" href="#apply">Apply for a founding spot</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
         <svg class="nt-b" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="nt-x" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -144,7 +149,6 @@ section.usp-sec + section.usp-sec{border-top:1px solid var(--line2,#EAF2EA)}
   <div class="mobile-nav" id="mobileNav">
     <nav class="wrap" aria-label="Mobile">
       <a class="mn-link" href="creators.html">Creators</a>
-      <a class="mn-link" href="business-audit.html">Business Audit</a>
       <a class="mn-link" href="businesses.html">Businesses</a>
       <a class="mn-link" href="why-local.html">Why Local</a>
       <a class="mn-link" href="cities.html">Markets</a>
@@ -454,9 +458,9 @@ section.usp-sec + section.usp-sec{border-top:1px solid var(--line2,#EAF2EA)}
       <p>Filter by category, neighborhood, and how local their audience is. Every card carries the same things: <strong>the match score, the local % and the local follower count, the price shown once, what they accept, and the book button.</strong></p>
     </div>
 
-    <div class="appframe">
+    <div class="appframe edge-bleed">
       <div class="af-bar">
-        <span class="af-dot" style="background:#E5B7A6;"></span>
+        <span class="af-dot" style="background:#B2D9B8;"></span>
         <span class="af-dot" style="background:#EBD9A0;"></span>
         <span class="af-dot" style="background:#A9E8C9;"></span>
         <span class="af-url">app.magpielocal.com</span>
@@ -519,7 +523,7 @@ section.usp-sec + section.usp-sec{border-top:1px solid var(--line2,#EAF2EA)}
 
     <div class="appframe">
       <div class="af-bar">
-        <span class="af-dot" style="background:#E5B7A6;"></span>
+        <span class="af-dot" style="background:#B2D9B8;"></span>
         <span class="af-dot" style="background:#EBD9A0;"></span>
         <span class="af-dot" style="background:#A9E8C9;"></span>
         <span class="af-url">app.magpielocal.com</span>
@@ -1051,11 +1055,23 @@ section.usp-sec + section.usp-sec{border-top:1px solid var(--line2,#EAF2EA)}
 </div>
 
 </div>
+<div class="wrap">
+<div class="shop-band">
+      <a class="shop-band-img" href="shop/" aria-label="Visit the Magpie shop"><img src="assets/shop-hero-group.jpg" alt="Magpie creators wearing the Word of Mouth drop, backs and fronts" loading="lazy"></a>
+      <div class="shop-band-txt">
+        <h2>Word of Mouth — the Magpie shop</h2>
+        <p class="sb-line">Our creators wear it first.</p>
+        <a class="btn" href="shop/">Visit the shop</a>
+      </div>
+    </div>
+</div>
+
 <section class="final-cta">
   <div class="wrap">
     <h2>Apply for a <span class="grad-text">founding spot</span></h2>
     <p>Founding spots are limited per category and trade area. Markets open as rosters complete. Apply to hold your spot and lock founding pricing while subscribed.</p>
     <p><strong>Your first campaign is free.</strong> We take nothing on it, so you can see the counted receipt before you spend anything with us.</p>
+    <p class="form-hint" style="margin:0 0 16px">A few details, no payment collected here, reviewed in the order received.</p>
     <div class="form-wrap">
         <form name="business-application" data-netlify="true" netlify-honeypot="bot-field" data-signl-form="business_applications">
           <input type="hidden" name="lang" value="">
@@ -1251,21 +1267,76 @@ section.usp-sec + section.usp-sec{border-top:1px solid var(--line2,#EAF2EA)}
               <input id="b-phone" name="phone" type="tel" required autocomplete="tel">
             </div>
             <div>
-              <label for="b-city">Business city &amp; state</label>
-              <input id="b-city" name="city" type="text" required placeholder="e.g. Virginia Beach, VA">
+              <label for="b-city">Business city</label>
+              <select id="b-city" name="city" required>
+                <option value="" selected>Choose your city</option>
+                <option value="Virginia Beach">Virginia Beach</option>
+                <option value="Richmond">Richmond</option>
+                <option value="Washington DC">Washington DC</option>
+                <option value="Raleigh">Raleigh</option>
+                <option value="Charlotte">Charlotte</option>
+                <option value="Baltimore">Baltimore</option>
+                <option value="Atlanta">Atlanta</option>
+                <option value="Nashville">Nashville</option>
+                <option value="Austin">Austin</option>
+                <option value="Dallas">Dallas</option>
+                <option value="Chicago">Chicago</option>
+                <option value="Los Angeles">Los Angeles</option>
+                <option value="New York City">New York City</option>
+                <option value="Boston">Boston</option>
+                <option value="Charlottesville">Charlottesville</option>
+                <option value="San Diego">San Diego</option>
+                <option value="Seattle">Seattle</option>
+                <option value="Tampa">Tampa</option>
+                <option value="Phoenix">Phoenix</option>
+                <option value="Denver">Denver</option>
+                <option value="Minneapolis">Minneapolis</option>
+                <option value="Philadelphia">Philadelphia</option>
+                <option value="Pittsburgh">Pittsburgh</option>
+                <option value="Cincinnati">Cincinnati</option>
+                <option value="Columbus">Columbus</option>
+                <option value="New Orleans">New Orleans</option>
+                <option value="Orlando">Orlando</option>
+                <option value="Miami">Miami</option>
+                <option value="Houston">Houston</option>
+                <option value="San Antonio">San Antonio</option>
+                <option value="Las Vegas">Las Vegas</option>
+                <option value="Detroit">Detroit</option>
+                <option value="San Juan">San Juan</option>
+                <option value="London">London</option>
+                <option value="Manchester">Manchester</option>
+                <option value="Dublin">Dublin</option>
+                <option value="Amsterdam">Amsterdam</option>
+                <option value="Copenhagen">Copenhagen</option>
+                <option value="Mexico City">Mexico City</option>
+                <option value="Dubai">Dubai</option>
+                <option value="Paris">Paris</option>
+                <option value="Barcelona">Barcelona</option>
+                <option value="Lisbon">Lisbon</option>
+                <option value="Toronto">Toronto</option>
+                <option value="Montreal">Montreal</option>
+                <option value="Auckland">Auckland</option>
+                <option value="Wellington">Wellington</option>
+                <option value="Christchurch">Christchurch</option>
+                <option value="__add__">Add your city</option>
+              </select>
+            </div>
+            <div class="full" id="b-city-wrap" hidden>
+              <label for="b-city-custom">Type your city &amp; state</label>
+              <input id="b-city-custom" name="city" type="text" placeholder="e.g. Virginia Beach, VA" autocomplete="address-level2">
             </div>
             <div>
               <label for="b-tier">Tier interest</label>
               <select id="b-tier" name="tier_interest" required>
                 <option value="">Select…</option>
                 <option>Self-Service, $199/mo</option>
-                <option>Growth, $349/mo</option>
+                <option selected>Growth, $349/mo</option>
                 <option>Scale, $599/mo</option>
                 <option>Not sure yet, help me decide</option>
               </select>
             </div>
             <div class="full">
-              <button class="btn btn-block" type="submit">Submit founding application</button>
+              <button class="btn btn-block" type="submit">Submit application</button>
               <p class="form-hint">Founding applications are reviewed in order received, we'll be in touch by email. No payment is collected here.</p>
             </div>
           </div>
@@ -1275,6 +1346,32 @@ section.usp-sec + section.usp-sec{border-top:1px solid var(--line2,#EAF2EA)}
           <p>You're in the founding business queue. Category spots are held in application order, if your category in your trade area is still open, it's yours to claim at launch.</p>
         </div>
       </div>
+    <script>
+    /* City picker (UX laws pass, 2026-12-31): this form reuses the
+       homepage door form's market picker. "Add your city" reveals
+       the free-text field; on submit only the active field carries
+       the city, so the application records one clean value. This
+       listener registers before the shared handler in app.js. */
+    (function () {
+      var sel = document.getElementById('b-city');
+      var wrap = document.getElementById('b-city-wrap');
+      var inp = document.getElementById('b-city-custom');
+      if (!sel || !wrap || !inp) return;
+      function sync() {
+        var add = sel.value === '__add__';
+        wrap.hidden = !add;
+        inp.required = add;
+        if (add) inp.focus();
+      }
+      sel.addEventListener('change', sync);
+      sync();
+      var form = sel.closest('form');
+      if (form) form.addEventListener('submit', function () {
+        if (sel.value === '__add__') sel.disabled = true;
+        else inp.disabled = true;
+      });
+    })();
+    </script>
     <p class="fine">Nothing is charged today. Your plan begins when your market launches.</p>
   </div>
 </section>
@@ -1446,25 +1543,7 @@ section.usp-sec + section.usp-sec{border-top:1px solid var(--line2,#EAF2EA)}
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <style>
-.shop-band{display:grid;gap:24px;align-items:center;background:linear-gradient(125deg,#141A16,#0B0D0C 72%);border:1px solid #263028;border-radius:28px;padding:24px;margin-top:54px;box-shadow:0 30px 60px -30px rgba(0,0,0,.65)}
-.shop-band-img{display:block;border-radius:20px;overflow:hidden;line-height:0}
-.shop-band-img img{display:block;width:100%;height:230px;object-fit:cover;object-position:50% 38%}
-@media(min-width:900px){.shop-band{grid-template-columns:1.08fr 1fr;gap:42px;padding:32px}.shop-band-img img{height:296px}}
-.shop-band-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#8FD3AC;margin:0 0 14px;font-family:'Manrope',sans-serif}
-.shop-band h2{color:#fff;font-size:clamp(1.55rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.015em;line-height:1.12;margin:0 0 14px;font-family:'Manrope',sans-serif}
-.shop-band .sb-line{color:#A9B8AC;font-size:1rem;line-height:1.65;margin:0 0 26px;max-width:46ch;font-weight:500}
-.shop-band .btn{background:var(--mint);color:var(--ink);box-shadow:0 12px 26px -12px rgba(169,232,201,.5)}
-.site-foot .foot-grid{padding-top:48px}
-    </style>
-    <div class="shop-band">
-      <a class="shop-band-img" href="shop/" aria-label="Visit the Magpie shop"><img src="assets/shop-hero-group.jpg" alt="Magpie creators wearing the Word of Mouth drop, backs and fronts" loading="lazy"></a>
-      <div class="shop-band-txt">
-        <h2>Word of Mouth — the Magpie shop</h2>
-        <p class="sb-line">Our creators wear it first.</p>
-        <a class="btn" href="shop/">Visit the shop</a>
-      </div>
-    </div>
+
     <div class="foot-grid">
       <div>
         <a href="index.html"><img class="logo-img" src="assets/logo.png" alt="Magpie"></a>
