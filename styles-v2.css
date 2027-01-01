@@ -54,6 +54,11 @@ p{color:var(--ink2)}
 .grad-text{color:var(--mint-deep)}
 .num{font-family:'Manrope',sans-serif}
 
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);
+}
+.eyebrow::before{content:"\2014";color:var(--mint-deep);font-weight:800;letter-spacing:0}
 .lede{font-size:clamp(1.05rem,1.5vw,1.24rem);line-height:1.6;color:var(--ink2)}
 
 /* ---------- preview bar ---------- */
@@ -115,6 +120,12 @@ html[lang="es"] .site-head .mobile-nav.open{display:flex!important}
 /* ---------- hero ---------- */
 .hero{padding:78px 0 30px;position:relative;overflow:hidden}
 @media(min-width:900px){.hero{padding:104px 0 44px}}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(640px 340px at 88% -60px,rgba(1,155,252,.10),transparent 65%),
+    radial-gradient(560px 320px at -80px 30%,rgba(47,224,126,.08),transparent 65%);
+}
 .hero .wrap{position:relative}
 .hero h1{margin:24px 0 26px;max-width:940px}
 .hero .lede{max-width:620px;margin-bottom:38px}
@@ -159,6 +170,7 @@ section.tint{background:var(--bg2);border-top:1px solid var(--line2);border-bott
 .sec-head{max-width:780px;margin-bottom:52px}
 .sec-head h2{margin:16px 0 14px}
 .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
 
 /* ---------- stat band ---------- */
 .stat-band{
@@ -296,9 +308,18 @@ section.tint{background:var(--bg2);border-top:1px solid var(--line2);border-bott
 @media(min-width:1120px){.roster-note{margin-top:66px}}
 
 /* ---------- how it moves ---------- */
-.moves{display:grid;gap:0}
-.move{padding:28px 0;border-top:1px solid var(--line2)}
-.move h3{font-size:1.62rem;font-weight:800;margin:0 0 10px;line-height:1.12}
+.moves{display:grid;gap:22px}
+@media(min-width:960px){.moves{grid-template-columns:repeat(3,1fr)}}
+.move{
+  background:var(--card);border:1px solid var(--line2);border-radius:var(--r-lg);
+  box-shadow:var(--sh-md);padding:34px 30px 32px;position:relative;overflow:hidden;
+}
+.move::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad);opacity:.9}
+.move .m-num{
+  font-family:'Manrope',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.2em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.move h3{font-size:1.62rem;font-weight:800;margin:14px 0 10px;line-height:1.12}
 .move p{font-size:.97rem}
 
 /* ---------- thesis ---------- */
@@ -364,9 +385,11 @@ section.tint{background:var(--bg2);border-top:1px solid var(--line2);border-bott
   padding:56px 34px;position:relative;overflow:hidden;
 }
 @media(min-width:900px){.cta-panel{padding:76px 68px}}
+.cta-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 90% -40px,rgba(3,201,171,.20),transparent 65%),radial-gradient(520px 300px at 0% 120%,rgba(0,106,252,.18),transparent 65%)}
 .cta-panel .wrap-in{position:relative;max-width:760px}
 .cta-panel h2{color:#fff;margin:16px 0 16px}
 .cta-panel p{color:#CFC9BC}
+.cta-panel .eyebrow{color:#CFC9BC}
 .cta-panel .hero-ctas{margin-top:32px}
 .cta-panel .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);box-shadow:none}
 
@@ -391,9 +414,12 @@ section.tint{background:var(--bg2);border-top:1px solid var(--line2);border-bott
 .social-bar a:hover{color:#fff;border-color:rgba(255,255,255,.6);transform:translateY(-2px)}
 .social-bar svg{width:18px;height:18px;display:block}
 
-/* ---------- reveal (retired 2026-12-31: sections are simply on the page) ---------- */
+/* ---------- reveal (scroll experience: default visible; JS arms .sx-on pre-paint) ---------- */
 .reveal{opacity:1;transform:none;transition:none}
+html.sx-on .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+html.sx-on .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
 
@@ -517,10 +543,12 @@ section.tint{background:var(--bg2);border-top:1px solid var(--line2);border-bott
   position:absolute;inset:0;
   background:
     linear-gradient(180deg,rgba(8,8,10,.36),rgba(8,8,10,0) 30%),
-    linear-gradient(0deg,rgba(8,8,10,.80),rgba(8,8,10,.36) 46%,rgba(8,8,10,0) 72%);
+    linear-gradient(0deg,rgba(8,8,10,.80),rgba(8,8,10,.36) 46%,rgba(8,8,10,0) 72%),
+    radial-gradient(760px 460px at 10% 92%,rgba(0,106,252,.22),transparent 62%);
 }
 .hv-in{position:relative;z-index:2;width:100%;padding:136px 0 52px}
 @media(min-width:900px){.hv-in{padding:170px 0 88px}}
+.hero-video .eyebrow{color:rgba(255,255,255,.88)}
 .hero-video h1{color:#fff;margin:22px 0 24px;max-width:940px;text-shadow:0 2px 34px rgba(0,0,0,.28)}
 .hero-video .hero-sub{
   font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;
@@ -584,6 +612,7 @@ section.tint{background:var(--bg2);border-top:1px solid var(--line2);border-bott
     overflow-wrap:normal;word-break:normal;
     max-width:100%;margin:20px 0 20px;
   }
+  .hero-video .eyebrow{display:inline-flex;align-items:center;gap:10px;max-width:100%}
   .hero-video .hero-sub{font-size:clamp(1.45rem,6.2vw,2.2rem);max-width:100%;overflow-wrap:normal;margin:-4px 0 22px}
   .hero-video .lede{font-size:1.05rem;line-height:1.58;max-width:36ch;text-align:left;margin-bottom:30px}
   .hero-video .hv-note{max-width:36ch;text-align:left}
@@ -768,6 +797,10 @@ section.tint{background:var(--bg2);border-top:1px solid var(--line2);border-bott
   padding:30px 34px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;
   justify-content:space-between;box-shadow:var(--sh-md);position:relative;overflow:hidden;
 }
+.managed-strip::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(480px 220px at 92% -30px,rgba(3,201,171,.18),transparent 65%);
+}
 .managed-strip p{color:#CFC9BC;font-size:1.02rem;max-width:640px;position:relative}
 .managed-strip p strong{color:#fff}
 .managed-strip .btn{position:relative}
@@ -809,14 +842,24 @@ html.sx-on .rail-stack .rail-card.reveal{opacity:1;transform:none;transition:non
 html.sx-on .rail.rail-stack .rail-card:nth-child(3n+2){transform:none}
 @media(max-width:760px){html.sx-on .rail.rail-stack .rail-card{aspect-ratio:9/10.8}}
 
-/* creator cards: local-share bars (injected by JS) */
+/* creator cards: alternate gentle slide-in + local-share bars (injected by JS) */
+html.sx-on .creator-grid>.creator-card.reveal{transform:translateX(-30px)}
+html.sx-on .creator-grid>.creator-card.reveal:nth-child(even){transform:translateX(30px)}
+html.sx-on .creator-grid>.creator-card.reveal.in{transform:none}
 .cc-bar{margin-top:12px;height:6px;border-radius:99px;background:rgba(20,20,20,.10);overflow:hidden}
 .cc-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width 1s cubic-bezier(.22,.8,.3,1)}
 .cc-bar.go i{width:var(--w)}
 
-/* section headlines: lines wrapped by JS; no rise-in (retired 2026-12-31) */
+/* creators page: sample screens slide in from alternating sides */
+html.sx-on .ui-grid>.ui-panel.reveal{transform:translateX(-30px)}
+html.sx-on .ui-grid>.ui-panel.reveal:nth-child(even){transform:translateX(30px)}
+html.sx-on .ui-grid>.ui-panel.reveal.in{transform:none}
+
+/* section headlines: line-by-line rise (lines wrapped by JS only under sx-on) */
 .rl{display:block;overflow:hidden}
-.rl-in{display:block}
+.rl-in{display:block;will-change:transform}
+html.sx-on .rl-in{transform:translateY(110%);transition:transform .85s cubic-bezier(.22,.8,.3,1)}
+html.sx-on .rl.in .rl-in{transform:none}
 html.sx-on .sec-head.rl-host.reveal{transform:none}
 
 /* skyline parallax hooks (JS sets --ph / --sat from section progress) */
@@ -1245,8 +1288,10 @@ section.block.join{padding-top:0}
 .field-black{background:#0B0D0C;color:#fff}
 .field-black h2,.field-black h3{color:#fff}.field-black p{color:rgba(255,255,255,.72)}
 .field-black .grad-text{color:var(--mint)}
+.field-black .eyebrow{color:rgba(255,255,255,.66)}.field-black .eyebrow::before{color:var(--mint)}
 .field-mint{background:#A9E8C9;color:#0B0D0C}
 .field-mint p{color:#23402F}.field-mint .grad-text{color:#fff}
+.field-mint .eyebrow::before{color:#0B0D0C}
 .field-pale{background:#E3F5EA}
 .kick{font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
 .kick::before{content:"\2014\00A0";color:var(--mint-deep)}
@@ -1278,6 +1323,7 @@ section.block.join{padding-top:0}
 
 /* dark-surface accents: gradient text becomes solid mint over video/black */
 .hero-video .grad-text,.chapter .grad-text,.ch-head .grad-text,.ch-title .grad-text,.hero .grad-text{color:#A9E8C9}
+.chapter .eyebrow::before,.hero-video .eyebrow::before{color:#A9E8C9}
 
 /* ============ 2026-10-25 fix pass (Jeff's production screenshots) ============
    1) Mobile menu: the redesign block above put the panel on black, but the
@@ -1345,7 +1391,7 @@ section.block.join{padding-top:0}
 .pu-btn{color:#0B0D0C;box-shadow:0 10px 22px -10px rgba(11,13,12,.45)}
 
 /* wrapped eyebrows/labels: marker aligns to the first line, not the middle */
-.label,.kicker{align-items:flex-start}
+.eyebrow,.label,.kicker{align-items:flex-start}
 .label::before,.kicker::before{margin-top:4px}
 
 /* lane rows: one sentence + one short fragment line, never a paragraph */
@@ -1548,7 +1594,9 @@ body:has(.mobile-nav.open) .site-head{
 
 /* 1) one accent */
 .hero-video .grad-text,.chapter .grad-text,.ch-head .grad-text,.ch-title .grad-text,.hero .grad-text{color:#006AFC}
+.chapter .eyebrow::before,.hero-video .eyebrow::before{color:#006AFC}
 .field-black .grad-text{color:#006AFC}
+.field-black .eyebrow::before{color:#006AFC}
 .field-mint .grad-text{color:#006AFC}
 
 /* 2) one button */
