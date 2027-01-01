@@ -2361,5 +2361,15 @@
     "audience": "businesses",
     "dek": "Fishtown to South Philly: finding Philadelphia creators by neighborhood, ranked by local audience share.",
     "topic": "local-marketing"
+  },
+  "when-a-post-goes-local-viral-what-a-business-should-do.html": {
+    "audience": "businesses",
+    "topic": "local-marketing",
+    "dek": "A creator post is taking off locally: the first hour checklist, honoring the offer, working the comments, and rebooking the creator within 48 hours."
+  },
+  "how-to-find-micro-influencers-in-new-orleans.html": {
+    "audience": "businesses",
+    "dek": "New Orleans follows neighborhoods, from the Bywater to Uptown: find micro creators by neighborhood and category, ranked by local audience share over follower count.",
+    "topic": "local-marketing"
   }
 }
