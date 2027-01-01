@@ -194,23 +194,6 @@ if (CLARITY_ID && window.location.pathname.indexOf('/for/') !== 0) {
         if (error) error.style.display = 'none';
         form.style.display = 'none';
         if (success) {
-          // Ring to check (motion pass, 2026-12-31): a confirmed
-          // send earns one drawn check inside the success block.
-          // The CSS in styles-v2.css animates the draw when .show
-          // lands; reduced motion gets the static check.
-          if (!success.querySelector('.success-check')) {
-            var NS = 'http://www.w3.org/2000/svg';
-            var svg = document.createElementNS(NS, 'svg');
-            svg.setAttribute('class', 'success-check');
-            svg.setAttribute('viewBox', '0 0 52 52');
-            svg.setAttribute('aria-hidden', 'true');
-            var circ = document.createElementNS(NS, 'circle');
-            circ.setAttribute('cx', '26'); circ.setAttribute('cy', '26'); circ.setAttribute('r', '24');
-            var tick = document.createElementNS(NS, 'path');
-            tick.setAttribute('d', 'M15 27l7.5 7.5L37 20');
-            svg.appendChild(circ); svg.appendChild(tick);
-            success.insertBefore(svg, success.firstChild);
-          }
           success.classList.add('show');
           success.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
@@ -227,21 +210,7 @@ if (CLARITY_ID && window.location.pathname.indexOf('/for/') !== 0) {
       }
 
       form.setAttribute('data-sending', '1');
-      if (btn) {
-        // Ring to check (motion pass, 2026-12-31): the send in
-        // flight shows a spinning ring beside the Sending text.
-        btn.disabled = true;
-        btn.textContent = '';
-        var ringSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        ringSvg.setAttribute('class', 'btn-ring');
-        ringSvg.setAttribute('viewBox', '0 0 24 24');
-        ringSvg.setAttribute('aria-hidden', 'true');
-        var ringCirc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        ringCirc.setAttribute('cx', '12'); ringCirc.setAttribute('cy', '12'); ringCirc.setAttribute('r', '8');
-        ringSvg.appendChild(ringCirc);
-        btn.appendChild(ringSvg);
-        btn.appendChild(document.createTextNode('Sending...'));
-      }
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
       if (error) error.style.display = 'none';
 
       var body = new URLSearchParams();

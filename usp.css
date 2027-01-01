@@ -23,7 +23,7 @@ section.usp-sec{padding:64px 22px 8px;max-width:1240px;margin:0 auto}
 .usp-free p strong{color:var(--ink,#0B0D0C)}
 .usp-local p{font-size:17px;line-height:1.65;color:var(--ink2,#3C443C);max-width:820px;margin:0 0 14px}
 .usp-local p strong{color:var(--ink,#0B0D0C)}
-.usp-sec .usp-chart{margin-top:28px;border:1px solid var(--line2,#EAF2EA);border-radius:18px;overflow:hidden;background:var(--card,#fff);box-shadow:var(--sh-md,0 2px 4px rgba(11,13,12,.04),0 20px 40px -16px rgba(11,13,12,.16))}
+.usp-sec .usp-chart{margin-top:28px;border:1px solid var(--line2,#EAF2EA);border-radius:18px;overflow:hidden;background:var(--card,#fff);box-shadow:var(--sh-md,0 2px 4px rgba(26,23,18,.04),0 20px 40px -16px rgba(26,23,18,.16))}
 .usp-chead{display:none}
 .usp-chart .usp-row{border-top:1px solid var(--line2,#EAF2EA);padding:20px}
 .usp-chart .usp-row:first-child{border-top:none}
@@ -36,7 +36,7 @@ section.usp-sec{padding:64px 22px 8px;max-width:1240px;margin:0 auto}
 /* Local-numbers card (Jeff, 2026-12-10): the three bare paragraphs ran as
    loose text on the page background; they now sit in one card segment,
    with the other-platforms contrast set apart by a hairline. */
-.usp-local .usp-local-card{background:var(--card,#fff);border:1px solid var(--line2,#EAF2EA);border-radius:18px;box-shadow:var(--sh-md,0 2px 4px rgba(11,13,12,.04),0 20px 40px -16px rgba(11,13,12,.16));padding:24px;margin-top:4px}
+.usp-local .usp-local-card{background:var(--card,#fff);border:1px solid var(--line2,#EAF2EA);border-radius:18px;box-shadow:var(--sh-md,0 2px 4px rgba(26,23,18,.04),0 20px 40px -16px rgba(26,23,18,.16));padding:24px;margin-top:4px}
 .usp-local-card p:last-child{margin-bottom:0}
 .usp-local .usp-local-alt{border-top:1px solid var(--line2,#EAF2EA);margin-top:16px;padding-top:16px}
 /* Comparison accordions (Jeff, 2026-12-10): below 900px the stacked chart

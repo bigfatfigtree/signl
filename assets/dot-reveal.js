@@ -26,44 +26,6 @@
       for (var j = 0; j < pct && j < 100; j++) dots[order[j]].classList.add('lit');
       if (countEl) countEl.textContent = fmt(target);
     }
-    /* Odometer (motion pass, 2026-12-31): same fixed-column roll as
-       the homepage counter — digit strips roll vertically and settle
-       exactly on the final number. */
-    function buildOdometer(str) {
-      countEl.textContent = '';
-      countEl.classList.add('odo', 'odo-rolling');
-      countEl.setAttribute('aria-label', str);
-      var digits = str.replace(/[^\d]/g, '');
-      var totalDigits = digits.length;
-      var cols = [];
-      var digitIdx = 0;
-      for (var i = 0; i < str.length; i++) {
-        var ch = str.charAt(i);
-        if (ch === ',') {
-          var sep = document.createElement('span');
-          sep.className = 'odo-sep';
-          sep.textContent = ',';
-          countEl.appendChild(sep);
-        } else {
-          var col = document.createElement('span');
-          col.className = 'odo-col';
-          var strip = document.createElement('span');
-          strip.className = 'odo-strip';
-          for (var rep = 0; rep < 3; rep++) {
-            for (var dgt = 0; dgt <= 9; dgt++) {
-              var s = document.createElement('span');
-              s.textContent = dgt;
-              strip.appendChild(s);
-            }
-          }
-          col.appendChild(strip);
-          countEl.appendChild(col);
-          cols.push({ strip: strip, digit: parseInt(digits.charAt(digitIdx), 10), place: totalDigits - 1 - digitIdx });
-          digitIdx++;
-        }
-      }
-      return cols;
-    }
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || !('IntersectionObserver' in window)) { setFinal(); return; }
     var done = false;
@@ -73,32 +35,15 @@
         done = true;
         io.disconnect();
         var dur = 1500, t0 = null;
-        var cols = countEl ? buildOdometer(fmt(target)) : null;
-        var SPINS = 2, STAGGER = 40;
-        var maxDelay = cols && cols.length ? cols[0].place * STAGGER : 0;
+        if (countEl) countEl.textContent = '0';
         function frame(ts) {
           if (!t0) t0 = ts;
-          var elapsed = ts - t0;
-          var p = Math.min(elapsed / dur, 1);
+          var p = Math.min((ts - t0) / dur, 1);
           var ez = 1 - Math.pow(1 - p, 3);
           var lit = Math.round(pct * ez);
           for (var j = 0; j < lit; j++) dots[order[j]].classList.add('lit');
-          if (cols) {
-            for (var c = 0; c < cols.length; c++) {
-              var colP = Math.min(Math.max((elapsed - cols[c].place * STAGGER) / (dur - maxDelay), 0), 1);
-              var colEz = 1 - Math.pow(1 - colP, 3);
-              var off = (SPINS * 10 + cols[c].digit) * colEz;
-              cols[c].strip.style.transform = 'translateY(' + (-off) + 'em)';
-            }
-          } else if (countEl) {
-            countEl.textContent = fmt(target * ez);
-          }
-          if (p < 1) requestAnimationFrame(frame);
-          else {
-            for (var j2 = 0; j2 < pct && j2 < 100; j2++) dots[order[j2]].classList.add('lit');
-            if (countEl) countEl.classList.remove('odo-rolling');
-            if (!cols && countEl) countEl.textContent = fmt(target);
-          }
+          if (countEl) countEl.textContent = fmt(target * ez);
+          if (p < 1) requestAnimationFrame(frame); else setFinal();
         }
         requestAnimationFrame(frame);
       });
