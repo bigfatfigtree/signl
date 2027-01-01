@@ -2336,5 +2336,10 @@
   "audience": "businesses",
   "topic": "working-with-creators",
   "dek": "ApexDrop is a managed product gifting agency: its team runs campaigns end to end and creators post for free product, never cash, at quoted campaign pricing. Magpie is a self serve local platform with creators ranked by local reach."
+ },
+ "magpie-vs-kolsquare.html": {
+  "audience": "businesses",
+  "topic": "working-with-creators",
+  "dek": "Kolsquare is a European influencer marketing platform for brand and agency teams: creator discovery across six social platforms, a creator CRM, campaign management and integrated creator payments, sold per user on annual contracts through a demo. Magpie is a self serve local platform with creators ranked by local reach."
  }
 }
