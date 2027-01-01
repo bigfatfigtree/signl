@@ -34,7 +34,7 @@
       '<p class="tag">' + esc(p.tagline) + "</p>" +
       '<p class="meta">' + esc(meta) + "</p>" +
       '<div class="pcard-row"><span class="pcard-price">' + money(p.price) + "</span>" +
-      '<span class="pcard-go">View \u2192</span></div></div></a>';
+      '<span class="pcard-go">View</span></div></div></a>';
   }
 
   function renderGrid(el, products, skipSlug) {
@@ -57,7 +57,7 @@
     var p = null;
     catalog.products.forEach(function (x) { if (x.slug === slug) p = x; });
     if (!p) {
-      root.innerHTML = '<p class="pdesc" style="color:var(--ink2)">That piece is not in this drop. <a href="index.html" style="text-decoration:underline">Back to the shop \u2192</a></p>';
+      root.innerHTML = '<p class="pdesc" style="color:var(--ink2)">That piece is not in this drop. <a href="index.html" style="text-decoration:underline">Back to the shop</a></p>';
       return;
     }
     document.title = p.name + " \u2014 Magpie Shop";

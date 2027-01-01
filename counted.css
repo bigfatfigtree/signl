@@ -37,7 +37,6 @@
 @media(min-width:720px){.ovc-steps{grid-template-columns:1fr 1fr}}
 @media(min-width:1080px){.ovc-steps{grid-template-columns:repeat(4,1fr)}}
 .ovc-step{background:var(--card,#fff);border:1px solid var(--line2,#EAF2EA);border-radius:16px;padding:18px}
-.ovc-step .n{font-size:13px;font-weight:800;color:#006AFC;letter-spacing:.06em}
 .ovc-step h3{font-size:17px;font-weight:700;margin:8px 0 6px;letter-spacing:-.01em}
 .ovc-step p{font-size:14.5px;line-height:1.55;color:#5C564C}
 /* Homepage band: three-up mini dot reveals */

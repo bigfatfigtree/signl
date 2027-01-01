@@ -51,11 +51,6 @@
 }
 .shopx .avatar-creator{background:var(--signal)!important;}
 .shopx .pagehead{padding:44px 0 8px;}
-.shopx .eyebrow{
-  font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--signal-deep);
-  display:flex;align-items:center;gap:10px;
-}
-.shopx .eyebrow::after{content:"";height:1px;width:64px;background:var(--signal);opacity:.5;}
 .shopx .pagehead h1,.shopx .pagehead h2{
   font-size:52px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:14px 0 12px;max-width:16em;
 }
@@ -232,8 +227,6 @@
 .shopx .tray{
   margin:56px 0 0;background:var(--ink);color:var(--paper);border-radius:26px;padding:34px 36px 30px;
 }
-.shopx .tray .eyebrow{color:var(--mint);}
-.shopx .tray .eyebrow::after{background:var(--mint);}
 .shopx .tray h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:10px 0 4px;}
 .shopx .tray .sub{color:#CFC8BA;font-size:15px;font-weight:500;}
 .shopx .tray-grid{display:grid;grid-template-columns:130px repeat(3,1fr);gap:0 26px;margin-top:26px;}
@@ -525,7 +518,6 @@
 .shopx .sec-head p{font-size:18.5px;color:var(--ink-2);font-weight:500;line-height:1.55;max-width:60ch;}
 .shopx .sec-head p strong{color:var(--ink);}
 .shopx .sec-head.center{margin:0 auto;text-align:center;}
-.shopx .sec-head.center .eyebrow{justify-content:center;}
 .shopx .sec-head.center p{margin:0 auto;}
 .shopx .sec-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
 .shopx .sec-cta .note{font-size:14px;color:var(--ink-3);font-weight:600;}
@@ -547,8 +539,6 @@
 .shopx .hv-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,12,.72) 0%,rgba(8,10,12,.34) 26%,rgba(8,10,12,.14) 50%,rgba(8,10,12,.42) 72%,rgba(8,10,12,.82) 100%),linear-gradient(90deg,rgba(8,10,12,.48) 0%,rgba(8,10,12,.22) 55%,rgba(8,10,12,0) 100%);}
 .shopx .hv-in{position:relative;flex:1;width:100%;max-width:1360px;margin:0 auto;padding:48svh 40px 152px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;}
 .shopx .hv-bottom .cta-row{margin-top:0;}
-.shopx .hv .eyebrow{color:var(--mint);}
-.shopx .hv .eyebrow::after{background:var(--mint);}
 .shopx .hv h1{font-size:64px;line-height:1.02;font-weight:800;letter-spacing:-.033em;margin:16px 0 18px;max-width:12em;}
 .shopx .hv h1 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .shopx .hv .lede{font-size:20px;color:#EDE8DB;font-weight:500;line-height:1.55;max-width:34em;}
@@ -631,11 +621,7 @@
 .shopx .af-body .crumbs{padding-top:0;}
 .shopx .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px;}
 .shopx .step-card{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 24px;
-}
-.shopx .step-card .num{
-  width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-bottom:14px;
+  border-top:2px solid var(--ink);padding:20px 0 0;
 }
 .shopx .step-card b{font-size:18px;font-weight:800;display:block;letter-spacing:-.01em;}
 .shopx .step-card p{font-size:15px;color:var(--ink-2);font-weight:500;margin-top:6px;line-height:1.55;}
@@ -1031,7 +1017,6 @@
 .shopx .tile .photo-name .meta svg{color:#35D465;}
 .shopx .tile:not(.biz-tile) .badge{background:transparent;color:#fff;text-shadow:0 1px 7px rgba(0,0,0,.65);padding:0;border-radius:0;font-size:11px;font-weight:900;letter-spacing:.10em;text-transform:uppercase;gap:8px;}
 .shopx .tile:not(.biz-tile) .badge svg{display:none;}
-.shopx .tile:not(.biz-tile) .badge::before{content:"\2726";flex:none;width:25px;height:25px;border-radius:50%;border:2px solid transparent;background:linear-gradient(165deg,#0E4066,#062137) padding-box,linear-gradient(135deg,#0A9BDB,#00C2A8 55%,#35D465) border-box;display:inline-flex;align-items:center;justify-content:center;color:#35D465;font-size:11px;line-height:1;text-shadow:none;}
 .shopx .tile .localnum{font-size:34px;font-weight:900;letter-spacing:-.02em;}
 .shopx .tile .localcap .cap b.pct{display:block;font-size:14.5px;font-weight:900;background:linear-gradient(92deg,#0A9BDB,#00C2A8 55%,#35D465);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .shopx .tile .localcap .cap span{display:block;margin-top:1px;font-size:12.5px;font-weight:600;color:var(--ink-2);}
@@ -1045,8 +1030,6 @@
 /* Shortlist tray (W5): deep blue band, count headline, gradient % */
 .shopx .tray{background:linear-gradient(165deg,#0E4066 0%,#0A2E4A 52%,#062137 100%);color:#fff;position:relative;overflow:hidden;}
 .shopx .tray::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(92deg,#0A9BDB,#00C2A8 55%,#35D465);}
-.shopx .tray .eyebrow{color:#A9C6DE;}
-.shopx .tray .eyebrow::after{background:#35D465;}
 .shopx .tray .sub{color:rgba(255,255,255,.72);}
 .shopx .tray-grid .lab{color:#A9C6DE;border-top-color:rgba(255,255,255,.15);}
 .shopx .tray-grid .cell{border-top-color:rgba(255,255,255,.15);}
